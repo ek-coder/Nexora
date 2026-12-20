@@ -40,7 +40,7 @@ export function CategoryGrid({ activeCategory, onSelectCategory, products }) {
       </div>
 
       {/* Horizontal scroll rail on mobile, bold 5-card photographic strip on desktop */}
-      <div className="no-scrollbar -mx-5 flex gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 lg:grid-cols-5">
+      <div className="no-scrollbar -mx-5 flex gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 md:grid-cols-3 lg:grid-cols-6">
         {/* All Products Tile */}
         <button
           type="button"

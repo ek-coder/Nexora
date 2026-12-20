@@ -30,7 +30,7 @@ export function Footer({ onSelectCategory, onOpenInfo, onScrollToSection }) {
               Shop
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
-              {['Mobiles', 'Laptops', 'Audio', 'Wearables'].map(
+              {['Mobiles', 'Laptops', 'Audio', 'Wearables', 'Accessories'].map(
                 (cat) => (
                   <li key={cat}>
                     <button

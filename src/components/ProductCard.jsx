@@ -14,6 +14,7 @@ const CATEGORY_BACKDROPS = {
   Laptops: 'from-[#EEF2FF] via-[#F4F6FA] to-[#E0E7FF]/70',
   Audio: 'from-[#F1F5F9] via-[#E8EDF5] to-[#DBEAFE]/65',
   Wearables: 'from-[#FFFBEB] via-[#F4F6FA] to-[#FEF3C7]/75',
+  Accessories: 'from-[#F1F5F9] via-[#E2E8F0]/70 to-[#DBEAFE]/55',
 };
 
 /* ==========================================================================

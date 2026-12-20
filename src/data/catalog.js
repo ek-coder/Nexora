@@ -104,8 +104,14 @@ export const CATEGORIES = [
   {
     name: 'Wearables',
     image: '/images/banners/hero-smarthome.jpg',
-    tagline: 'Smart Watches',
+    tagline: 'Watches & Bands',
     tint: 'from-[#0B1220]/90 via-[#451A03]/40 to-[#F59E0B]/35',
+  },
+  {
+    name: 'Accessories',
+    image: '/images/products/mech-keyboard.jpg',
+    tagline: 'Gaming & Power',
+    tint: 'from-[#0B1220]/90 via-[#1E1B4B]/45 to-[#2563EB]/35',
   },
 ];
 
@@ -154,17 +160,17 @@ export const SORT_OPTIONS = [
 
 export const RATING_OPTIONS = [
   { value: 0, label: 'Any Rating' },
-  { value: 4.7, label: '4.7★ & above' },
+  { value: 4.6, label: '4.6★ & above' },
   { value: 4.8, label: '4.8★ & above' },
   { value: 4.9, label: '4.9★ Top Picks' },
 ];
 
 export const PRICE_TIERS = [
   { id: 'all', label: 'All Prices', min: 0, max: Infinity },
-  { id: 'under-35k', label: 'Under ₹35K', min: 0, max: 35000 },
-  { id: '35k-75k', label: '₹35K – ₹75K', min: 35000, max: 75000 },
-  { id: '75k-120k', label: '₹75K – ₹1.2L', min: 75000, max: 120000 },
-  { id: 'above-120k', label: '₹1.2L+', min: 120000, max: Infinity },
+  { id: 'under-5k', label: 'Under ₹5K', min: 0, max: 5000 },
+  { id: '5k-30k', label: '₹5K – ₹30K', min: 5000, max: 30000 },
+  { id: '30k-75k', label: '₹30K – ₹75K', min: 30000, max: 75000 },
+  { id: 'above-75k', label: '₹75K+', min: 75000, max: Infinity },
 ];
 
 export const INFO_MODALS = {
