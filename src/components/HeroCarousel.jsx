@@ -73,10 +73,10 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
       onMouseLeave={() => setPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="mx-auto max-w-[1800px] px-4 pt-4 sm:px-6 sm:pt-6 lg:px-10 xl:px-14"
+      className="mx-auto max-w-[1600px] px-5 pt-5 sm:px-8 sm:pt-7 lg:px-12"
     >
-      <div className="relative overflow-hidden rounded-[28px] bg-[#0B1220] shadow-2xl shadow-slate-900/15">
-        <div className="relative min-h-[430px] sm:min-h-[480px] lg:min-h-[540px] xl:min-h-[600px]">
+      <div className="relative overflow-hidden rounded-[32px] bg-[#0B1220] shadow-2xl shadow-slate-900/20">
+        <div className="relative min-h-[460px] sm:min-h-[520px] lg:min-h-[580px] xl:min-h-[630px]">
           <AnimatePresence mode="wait">
             <motion.div
               key={slide.id}
@@ -123,7 +123,7 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
           </AnimatePresence>
 
           {/* Foreground Copy & CTA */}
-          <div className="relative z-10 flex min-h-[430px] flex-col justify-end px-6 pb-16 pt-12 sm:min-h-[480px] sm:justify-center sm:px-12 sm:pb-12 lg:min-h-[540px] lg:px-16 xl:min-h-[600px] xl:px-20">
+          <div className="relative z-10 flex min-h-[460px] flex-col justify-end px-7 pb-18 pt-12 sm:min-h-[520px] sm:justify-center sm:px-14 sm:pb-12 lg:min-h-[580px] lg:px-20 xl:min-h-[630px] xl:px-24">
             <AnimatePresence mode="wait">
               <motion.div
                 key={slide.id}
@@ -143,27 +143,27 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
                   </span>
                 </div>
 
-                <h1 className="font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl">
+                <h1 className="font-display text-4xl font-extrabold leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl">
                   {slide.title}
                 </h1>
-                <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-300 sm:text-base">
+                <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-300 sm:text-lg">
                   {slide.subtitle}
                 </p>
 
-                <div className="mt-7 flex flex-wrap items-center gap-3">
+                <div className="mt-8 flex flex-wrap items-center gap-3.5">
                   <button
                     type="button"
                     onClick={() => onExploreSlide(slide)}
-                    className="group inline-flex items-center gap-2 rounded-full bg-[#2563EB] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#2563EB]/30 transition hover:bg-[#1D4ED8]"
+                    className="group inline-flex items-center gap-2 rounded-full bg-[#2563EB] px-7 py-4 text-base font-bold text-white shadow-xl shadow-[#2563EB]/35 transition hover:bg-[#1D4ED8]"
                   >
                     {slide.ctaLabel}
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                    <ArrowRight className="h-4.5 w-4.5 transition-transform group-hover:translate-x-0.5" />
                   </button>
                   {slide.featuredProductId && (
                     <button
                       type="button"
                       onClick={() => onQuickViewById(slide.featuredProductId)}
-                      className="inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-3.5 text-sm font-semibold text-white ring-1 ring-white/20 backdrop-blur-sm transition hover:bg-white/20"
+                      className="inline-flex items-center gap-2 rounded-full bg-white/10 px-6 py-4 text-base font-semibold text-white ring-1 ring-white/25 backdrop-blur-sm transition hover:bg-white/20"
                     >
                       Quick View
                     </button>
@@ -209,7 +209,7 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
 
           {/* Pagination Indicators */}
           <div
-            className="absolute bottom-6 left-6 z-20 flex items-center gap-2 sm:left-12 lg:left-16 xl:left-20"
+            className="absolute bottom-7 left-7 z-20 flex items-center gap-2 sm:left-14 lg:left-20 xl:left-24"
             role="tablist"
             aria-label="Hero slides"
           >

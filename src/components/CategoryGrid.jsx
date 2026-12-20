@@ -1,24 +1,29 @@
-import { Grid2X2 } from 'lucide-react';
+import { ArrowRight, Grid2X2 } from 'lucide-react';
 import { CATEGORIES } from '../data/catalog';
 
 /* ==========================================================================
    CategoryGrid
-   Section 4: Shop by Category with rounded photography tiles, hover zoom,
-   active highlight, mobile horizontal rail, and Clear All option.
+   Section 4: Bold photographic Shop by Category showcase cards with hover
+   zoom, active ring highlight, and mobile horizontal rail.
    ========================================================================== */
-export function CategoryGrid({ activeCategory, onSelectCategory }) {
+export function CategoryGrid({ activeCategory, onSelectCategory, products }) {
+  const countFor = (name) =>
+    name === 'All'
+      ? products.length
+      : products.filter((p) => p.category === name).length;
+
   return (
     <section
       id="categories"
       aria-label="Shop by Category"
-      className="mx-auto max-w-[1800px] scroll-mt-40 px-4 pt-12 sm:px-6 lg:px-10 xl:px-14"
+      className="mx-auto max-w-[1600px] scroll-mt-32 px-5 pt-14 sm:px-8 lg:px-12"
     >
-      <div className="mb-6 flex items-end justify-between gap-4">
+      <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
+          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#2563EB]">
             Browse Essentials
           </p>
-          <h2 className="mt-1 font-display text-2xl font-extrabold text-[#0B1220] sm:text-3xl">
+          <h2 className="mt-1.5 font-display text-3xl font-extrabold text-[#0B1220] sm:text-4xl">
             Shop by Category
           </h2>
         </div>
@@ -27,39 +32,50 @@ export function CategoryGrid({ activeCategory, onSelectCategory }) {
           <button
             type="button"
             onClick={() => onSelectCategory('All', false)}
-            className="shrink-0 rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#2563EB] shadow-sm ring-1 ring-slate-200/80 transition hover:bg-blue-50"
+            className="shrink-0 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#2563EB] shadow-sm ring-1 ring-slate-200/80 transition hover:bg-blue-50"
           >
-            Clear filter
+            Show All Categories
           </button>
         )}
       </div>
 
-      {/* Horizontally scrollable rail on mobile, clean grid on desktop */}
-      <div className="no-scrollbar -mx-4 flex gap-3.5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-5 sm:gap-4 sm:overflow-visible sm:px-0">
-        {/* All Categories Tile */}
+      {/* Horizontal scroll on mobile, generous bold showcase cards on desktop */}
+      <div className="no-scrollbar -mx-5 flex gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 lg:grid-cols-5">
+        {/* All Products Tile */}
         <button
           type="button"
           onClick={() => onSelectCategory('All', false)}
-          className={`group flex w-28 shrink-0 flex-col items-center rounded-3xl border bg-white p-3.5 text-center transition duration-200 sm:w-auto ${
+          className={`group flex w-44 shrink-0 items-center gap-4 rounded-[26px] border p-4 text-left transition duration-200 sm:w-auto lg:flex-col lg:items-start lg:justify-between lg:p-5 ${
             activeCategory === 'All'
-              ? 'border-[#2563EB] shadow-md shadow-[#2563EB]/12 ring-2 ring-[#2563EB]/15'
-              : 'border-slate-200/70 shadow-xs hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md'
+              ? 'border-[#2563EB] bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] text-white shadow-lg shadow-[#2563EB]/25'
+              : 'border-slate-200/80 bg-white text-[#0B1220] shadow-xs hover:-translate-y-1 hover:border-slate-300 hover:shadow-lg'
           }`}
         >
           <span
-            className={`grid h-16 w-16 place-items-center rounded-2xl transition-colors sm:h-20 sm:w-20 lg:h-24 lg:w-24 ${
+            className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl transition lg:h-16 lg:w-16 ${
               activeCategory === 'All'
-                ? 'bg-[#2563EB] text-white'
-                : 'bg-[#F4F6FA] text-[#0B1220] group-hover:bg-blue-50 group-hover:text-[#2563EB]'
+                ? 'bg-white/20 text-white'
+                : 'bg-[#F4F6FA] text-[#2563EB] group-hover:bg-blue-50'
             }`}
           >
             <Grid2X2 className="h-7 w-7" />
           </span>
-          <span className="mt-3 text-sm font-bold text-[#0B1220]">All</span>
-          <span className="text-[11px] text-slate-500">Everything</span>
+          <div className="min-w-0 lg:mt-4">
+            <span className="block font-display text-lg font-extrabold">
+              All Gear
+            </span>
+            <span
+              className={`mt-0.5 inline-flex items-center gap-1 text-xs font-medium ${
+                activeCategory === 'All' ? 'text-blue-100' : 'text-slate-500'
+              }`}
+            >
+              {countFor('All')} products
+              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+            </span>
+          </div>
         </button>
 
-        {/* Individual Category Tiles */}
+        {/* Individual Category Cards */}
         {CATEGORIES.map((category) => {
           const isActive = activeCategory === category.name;
           return (
@@ -67,30 +83,39 @@ export function CategoryGrid({ activeCategory, onSelectCategory }) {
               key={category.name}
               type="button"
               onClick={() => onSelectCategory(category.name)}
-              className={`group flex w-28 shrink-0 flex-col items-center rounded-3xl border bg-white p-3.5 text-center transition duration-200 sm:w-auto ${
+              className={`group flex w-48 shrink-0 items-center gap-4 rounded-[26px] border bg-white p-3.5 text-left transition duration-200 sm:w-auto lg:flex-col lg:items-stretch lg:p-4 ${
                 isActive
-                  ? 'border-[#2563EB] shadow-md shadow-[#2563EB]/12 ring-2 ring-[#2563EB]/15'
-                  : 'border-slate-200/70 shadow-xs hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md'
+                  ? 'border-[#2563EB] shadow-lg shadow-[#2563EB]/15 ring-2 ring-[#2563EB]/20'
+                  : 'border-slate-200/80 shadow-xs hover:-translate-y-1 hover:border-slate-300 hover:shadow-xl hover:shadow-slate-900/8'
               }`}
             >
-              <div className="h-16 w-16 overflow-hidden rounded-2xl bg-[#F4F6FA] sm:h-20 sm:w-20 lg:h-24 lg:w-24">
+              <div className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-[#F3F5F9] lg:aspect-[16/10] lg:h-auto lg:w-full">
                 <img
                   src={category.image}
                   alt={category.name}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-108"
                 />
               </div>
-              <span
-                className={`mt-3 text-sm font-bold ${
-                  isActive ? 'text-[#2563EB]' : 'text-[#0B1220]'
-                }`}
-              >
-                {category.name}
-              </span>
-              <span className="text-[11px] text-slate-500">
-                {category.tagline}
-              </span>
+              <div className="flex min-w-0 items-end justify-between gap-2 lg:mt-3.5">
+                <div className="min-w-0">
+                  <span
+                    className={`block truncate font-display text-lg font-extrabold ${
+                      isActive ? 'text-[#2563EB]' : 'text-[#0B1220]'
+                    }`}
+                  >
+                    {category.name}
+                  </span>
+                  <span className="block truncate text-xs font-medium text-slate-500">
+                    {category.tagline} · {countFor(category.name)}
+                  </span>
+                </div>
+                <ArrowRight
+                  className={`hidden h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 lg:block ${
+                    isActive ? 'text-[#2563EB]' : 'text-slate-400'
+                  }`}
+                />
+              </div>
             </button>
           );
         })}

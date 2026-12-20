@@ -26,9 +26,13 @@ export function DealBanner({
     <section
       id="featured-deals"
       aria-label="Featured Deals"
-      className="mt-14 scroll-mt-40 bg-[#0B1220] py-14"
+      className="relative mt-16 scroll-mt-32 overflow-hidden bg-[#0B1220] py-16 lg:py-20"
     >
-      <div className="mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-10 xl:px-14">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 top-0 h-96 w-96 rounded-full bg-[#2563EB]/20 blur-3xl"
+      />
+      <div className="relative mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-5 lg:grid-cols-12">
           {/* Left: Vibrant Blue Deal of the Day Spotlight */}
           <div className="relative flex flex-col justify-between overflow-hidden rounded-[28px] bg-gradient-to-br from-[#2563EB] via-[#1D4ED8] to-[#0F172A] p-7 text-white shadow-2xl lg:col-span-4 lg:p-8">
@@ -49,36 +53,45 @@ export function DealBanner({
               </p>
             </div>
 
-            <div className="relative z-10 mt-8 rounded-2xl bg-white/12 p-5 ring-1 ring-white/20 backdrop-blur-sm">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-blue-100">
-                Biggest Spotlight
-              </p>
-              <h3 className="mt-1.5 font-display text-xl font-extrabold text-white">
-                {spotlight.name}
-              </h3>
-              <p className="mt-1 text-sm font-medium text-blue-100">
-                {spotlightDiscount}% off · now{' '}
-                <strong className="text-white">
-                  {formatINR(spotlight.price)}
-                </strong>
-              </p>
-              <div className="mt-4 flex flex-wrap gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => onAddToCart(spotlight)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#F59E0B] px-5 py-2.5 text-sm font-bold text-[#0B1220] shadow-md transition hover:bg-[#FBBF24]"
-                >
-                  Shop Now
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onQuickView(spotlight)}
-                  className="rounded-full bg-white/15 px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/25"
-                >
-                  Specs
-                </button>
+            <div className="relative z-10 mt-6 flex items-center gap-4 rounded-2xl bg-white/12 p-5 ring-1 ring-white/20 backdrop-blur-sm">
+              <img
+                src={spotlight.image}
+                alt={spotlight.name}
+                loading="lazy"
+                className="h-24 w-24 shrink-0 rounded-2xl bg-white object-cover shadow-lg sm:h-28 sm:w-28"
+              />
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-blue-100">
+                  Spotlight Pick
+                </p>
+                <h3 className="mt-1 font-display text-xl font-extrabold text-white">
+                  {spotlight.name}
+                </h3>
+                <p className="mt-1 text-sm font-medium text-blue-100">
+                  {spotlightDiscount}% off ·{' '}
+                  <strong className="text-lg text-white">
+                    {formatINR(spotlight.price)}
+                  </strong>
+                </p>
               </div>
+            </div>
+
+            <div className="relative z-10 mt-6 flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={() => onAddToCart(spotlight)}
+                className="inline-flex items-center gap-2 rounded-full bg-[#F59E0B] px-6 py-3 text-sm font-bold text-[#0B1220] shadow-lg transition hover:bg-[#FBBF24]"
+              >
+                Shop Now
+                <ArrowRight className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onQuickView(spotlight)}
+                className="rounded-full bg-white/15 px-5 py-3 text-sm font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/25"
+              >
+                View Specs
+              </button>
             </div>
 
             <button

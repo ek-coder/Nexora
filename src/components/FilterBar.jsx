@@ -183,7 +183,7 @@ export function FilterBar({
               key={name}
               type="button"
               onClick={() => onSelectCategory(name, false)}
-              className={`shrink-0 rounded-full px-4.5 py-2 text-sm font-semibold transition duration-200 ${
+              className={`shrink-0 rounded-full px-5 py-2.5 text-sm font-bold transition duration-200 ${
                 isActive
                   ? 'bg-[#2563EB] text-white shadow-md shadow-[#2563EB]/25'
                   : 'border border-slate-200/80 bg-white text-slate-700 hover:border-[#2563EB]/40 hover:text-[#2563EB]'
@@ -200,7 +200,7 @@ export function FilterBar({
       </div>
 
       {/* Row 2: Unified Surface Toolbar (Price Slider + Custom Sort + Rating) */}
-      <div className="flex flex-col gap-4 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-xs lg:flex-row lg:items-center lg:justify-between lg:px-5 lg:py-3.5">
+      <div className="flex flex-col gap-4 rounded-3xl border border-slate-200/80 bg-white p-4.5 shadow-sm lg:flex-row lg:items-center lg:justify-between lg:px-6 lg:py-4">
         {/* Price Range Slider */}
         <div className="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
           <div className="flex items-center justify-between gap-2 sm:justify-start">

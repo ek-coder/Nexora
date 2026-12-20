@@ -297,6 +297,7 @@ export default function App() {
         <CategoryGrid
           activeCategory={activeCategory}
           onSelectCategory={handleSelectCategory}
+          products={productsData}
         />
 
         {/* Section 5: Featured Deals (Dark Midnight Band) */}
@@ -317,18 +318,18 @@ export default function App() {
         <section
           id="catalogue"
           aria-label="Product Catalogue"
-          className="mx-auto max-w-[1800px] scroll-mt-40 px-4 pt-16 sm:px-6 lg:px-10 xl:px-14"
+          className="mx-auto max-w-[1600px] scroll-mt-32 px-5 pt-18 sm:px-8 lg:px-12"
         >
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
+              <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#2563EB]">
                 {activeCollection
                   ? `Collection · ${activeCollection}`
                   : activeCategory === 'All'
                     ? 'The Full Range'
                     : `Category · ${activeCategory}`}
               </p>
-              <h2 className="mt-1 font-display text-2xl font-extrabold text-[#0B1220] sm:text-3xl">
+              <h2 className="mt-1.5 font-display text-3xl font-extrabold text-[#0B1220] sm:text-4xl">
                 {searchQuery.trim()
                   ? `Results for "${searchQuery.trim()}"`
                   : activeCollection ||
@@ -358,7 +359,7 @@ export default function App() {
           />
 
           {filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:gap-5">
+            <div className="grid grid-cols-1 gap-5 min-[440px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:gap-6">
               {filteredProducts.map((product) => (
                 <ProductCard
                   key={product.id}
@@ -396,24 +397,24 @@ export default function App() {
         <section
           id="collections"
           aria-label="Shop by Collection"
-          className="mx-auto max-w-[1800px] scroll-mt-40 px-4 pt-16 sm:px-6 lg:px-10 xl:px-14"
+          className="mx-auto max-w-[1600px] scroll-mt-32 px-5 pt-18 sm:px-8 lg:px-12"
         >
-          <div className="mb-6">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
+          <div className="mb-7">
+            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#2563EB]">
               Curated For You
             </p>
-            <h2 className="mt-1 font-display text-2xl font-extrabold text-[#0B1220] sm:text-3xl">
+            <h2 className="mt-1.5 font-display text-3xl font-extrabold text-[#0B1220] sm:text-4xl">
               Shop by Collection
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {COLLECTIONS.map((col) => (
               <button
                 key={col.name}
                 type="button"
                 onClick={() => handleSelectCollection(col.name)}
-                className={`group relative flex h-64 flex-col justify-end overflow-hidden rounded-[26px] bg-[#0B1220] p-7 text-left text-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-2xl xl:h-72 ${col.span}`}
+                className={`group relative flex h-72 flex-col justify-end overflow-hidden rounded-[28px] bg-[#0B1220] p-8 text-left text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-2xl lg:h-80 ${col.span}`}
               >
                 <img
                   src={col.banner || col.image}
@@ -424,13 +425,13 @@ export default function App() {
                 <div
                   className={`absolute inset-0 bg-gradient-to-tr ${col.gradient} transition-opacity duration-300 group-hover:opacity-90`}
                 />
-                <div className="relative z-10 max-w-sm">
-                  <h3 className="font-display text-2xl font-extrabold tracking-tight">
+                <div className="relative z-10 max-w-md">
+                  <h3 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
                     {col.name}
                   </h3>
-                  <p className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-slate-200">
+                  <p className="mt-2 inline-flex items-center gap-2 text-sm font-medium text-slate-200 sm:text-base">
                     <span>{col.subtitle}</span>
-                    <ArrowRight className="h-4 w-4 shrink-0 text-[#F59E0B] transition-transform group-hover:translate-x-1" />
+                    <ArrowRight className="h-4.5 w-4.5 shrink-0 text-[#F59E0B] transition-transform group-hover:translate-x-1" />
                   </p>
                 </div>
               </button>
@@ -442,23 +443,23 @@ export default function App() {
         <section
           id="trending"
           aria-label="Trending Products"
-          className="mx-auto max-w-[1800px] scroll-mt-40 px-4 pt-16 sm:px-6 lg:px-10 xl:px-14"
+          className="mx-auto max-w-[1600px] scroll-mt-32 px-5 pt-18 sm:px-8 lg:px-12"
         >
-          <div className="mb-6 flex items-center gap-2.5">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-amber-50 text-[#F59E0B]">
-              <TrendingUp className="h-5 w-5" />
+          <div className="mb-7 flex items-center gap-3">
+            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-amber-50 text-[#F59E0B]">
+              <TrendingUp className="h-5.5 w-5.5" />
             </span>
             <div>
-              <h2 className="font-display text-2xl font-extrabold text-[#0B1220]">
+              <h2 className="font-display text-3xl font-extrabold text-[#0B1220]">
                 Trending Products
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-sm text-slate-500">
                 Most popular picks across the Nexora marketplace
               </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 lg:grid-cols-4 xl:gap-5">
+          <div className="grid grid-cols-1 gap-5 min-[440px]:grid-cols-2 lg:grid-cols-4 xl:gap-6">
             {trendingProducts.map((product) => (
               <ProductCard
                 key={`trend-${product.id}`}
@@ -474,24 +475,24 @@ export default function App() {
         {/* Recommended for You */}
         <section
           aria-label="Recommended for You"
-          className="mx-auto max-w-[1800px] px-4 pt-16 sm:px-6 lg:px-10 xl:px-14"
+          className="mx-auto max-w-[1600px] px-5 pt-18 sm:px-8 lg:px-12"
         >
-          <div className="mb-6 flex items-center gap-2.5">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-50 text-[#2563EB]">
-              <Sparkles className="h-5 w-5" />
+          <div className="mb-7 flex items-center gap-3">
+            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-blue-50 text-[#2563EB]">
+              <Sparkles className="h-5.5 w-5.5" />
             </span>
             <div>
-              <h2 className="font-display text-2xl font-extrabold text-[#0B1220]">
+              <h2 className="font-display text-3xl font-extrabold text-[#0B1220]">
                 Recommended for You
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-sm text-slate-500">
                 Tailored to your recently explored categories (
                 {exploredCategories.join(', ')})
               </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 lg:grid-cols-4 xl:gap-5">
+          <div className="grid grid-cols-1 gap-5 min-[440px]:grid-cols-2 lg:grid-cols-4 xl:gap-6">
             {recommendedProducts.map((product) => (
               <ProductCard
                 key={`rec-${product.id}`}
@@ -508,23 +509,23 @@ export default function App() {
         {recentlyViewed.length > 0 && (
           <section
             aria-label="Recently Viewed"
-            className="mx-auto max-w-[1800px] px-4 pt-16 sm:px-6 lg:px-10 xl:px-14"
+            className="mx-auto max-w-[1600px] px-5 pt-18 sm:px-8 lg:px-12"
           >
-            <div className="mb-6 flex items-center gap-2.5">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-slate-200/70 text-[#0B1220]">
-                <Clock className="h-5 w-5" />
+            <div className="mb-7 flex items-center gap-3">
+              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-slate-200/70 text-[#0B1220]">
+                <Clock className="h-5.5 w-5.5" />
               </span>
               <div>
-                <h2 className="font-display text-2xl font-extrabold text-[#0B1220]">
+                <h2 className="font-display text-3xl font-extrabold text-[#0B1220]">
                   Recently Viewed
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-sm text-slate-500">
                   Pick up right where you left off
                 </p>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 lg:grid-cols-4 xl:gap-5">
+            <div className="grid grid-cols-1 gap-5 min-[440px]:grid-cols-2 lg:grid-cols-4 xl:gap-6">
               {recentlyViewed.map((product) => (
                 <ProductCard
                   key={`recent-${product.id}`}
@@ -541,19 +542,19 @@ export default function App() {
         {/* Section 7: Customer Trust Strip */}
         <section
           aria-label="Customer Trust Guarantees"
-          className="mx-auto max-w-[1800px] px-4 pt-16 sm:px-6 lg:px-10 xl:px-14"
+          className="mx-auto max-w-[1600px] px-5 pt-18 sm:px-8 lg:px-12"
         >
-          <div className="grid gap-4 rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-xs sm:grid-cols-2 lg:grid-cols-4 lg:p-8">
+          <div className="grid gap-6 rounded-[30px] border border-slate-200/80 bg-white p-7 shadow-sm sm:grid-cols-2 lg:grid-cols-4 lg:p-10">
             {TRUST_ITEMS.map(({ icon: Icon, title, subtitle }) => (
               <div key={title} className="flex items-center gap-4">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#F4F6FA] text-[#2563EB]">
-                  <Icon className="h-5.5 w-5.5" />
+                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[#F4F6FA] text-[#2563EB]">
+                  <Icon className="h-6 w-6" />
                 </span>
                 <div>
-                  <h3 className="font-display text-sm font-bold text-[#0B1220]">
+                  <h3 className="font-display text-base font-extrabold text-[#0B1220]">
                     {title}
                   </h3>
-                  <p className="text-xs text-slate-500">{subtitle}</p>
+                  <p className="text-sm text-slate-500">{subtitle}</p>
                 </div>
               </div>
             ))}

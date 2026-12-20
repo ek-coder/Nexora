@@ -114,8 +114,8 @@ export function ProductCard({
       </div>
 
       {/* Content Area */}
-      <div className="flex flex-1 flex-col p-4">
-        <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex items-center justify-between gap-2 text-xs font-bold">
           <span className="uppercase tracking-wider text-[#2563EB]">
             {product.category}
           </span>
@@ -140,11 +140,11 @@ export function ProductCard({
           onClick={() => onQuickView(product)}
           className="mt-1.5 text-left"
         >
-          <h3 className="line-clamp-1 font-display text-base font-extrabold text-[#0B1220] transition group-hover:text-[#2563EB]">
+          <h3 className="line-clamp-1 font-display text-lg font-extrabold text-[#0B1220] transition group-hover:text-[#2563EB]">
             {product.name}
           </h3>
         </button>
-        <p className="mt-0.5 line-clamp-1 text-xs text-slate-500">
+        <p className="mt-1 line-clamp-1 text-sm text-slate-500">
           {product.subtitle}
         </p>
 
@@ -171,20 +171,20 @@ export function ProductCard({
 
         {/* Price, Delivery Cue & Vibrant Primary Blue CTA */}
         <div className="mt-auto pt-3.5">
-          <div className="flex flex-wrap items-baseline gap-2">
-            <span className="font-display text-lg font-extrabold text-[#0B1220]">
+          <div className="flex flex-wrap items-baseline gap-2.5">
+            <span className="font-display text-2xl font-extrabold text-[#0B1220]">
               {formatINR(product.price)}
             </span>
             {product.originalPrice > product.price && (
-              <span className="text-xs text-slate-400 line-through">
+              <span className="text-sm text-slate-400 line-through">
                 {formatINR(product.originalPrice)}
               </span>
             )}
           </div>
 
           {isFreeDelivery && (
-            <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600">
-              <Truck className="h-3 w-3" />
+            <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600">
+              <Truck className="h-3.5 w-3.5" />
               Free delivery
             </p>
           )}
@@ -192,7 +192,7 @@ export function ProductCard({
           <button
             type="button"
             onClick={handleAdd}
-            className={`mt-3 flex h-10.5 w-full items-center justify-center gap-1.5 rounded-full text-sm font-bold text-white shadow-sm transition duration-200 active:scale-[0.98] ${
+            className={`mt-4 flex h-11.5 w-full items-center justify-center gap-2 rounded-full text-sm font-bold text-white shadow-sm transition duration-200 active:scale-[0.98] ${
               added
                 ? 'bg-emerald-600 shadow-emerald-600/20'
                 : 'bg-[#2563EB] shadow-[#2563EB]/25 hover:bg-[#1D4ED8]'

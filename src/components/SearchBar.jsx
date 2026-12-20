@@ -63,7 +63,7 @@ export function SearchBar({
     <div ref={containerRef} className={`relative w-full ${className}`}>
       <form onSubmit={handleSubmit} role="search" aria-label="Search products">
         <div className="relative flex items-center">
-          <Search className="pointer-events-none absolute left-3.5 h-4 w-4 text-slate-400" />
+          <Search className="pointer-events-none absolute left-4 h-4.5 w-4.5 text-slate-400" />
           <input
             type="text"
             value={query}
@@ -75,7 +75,7 @@ export function SearchBar({
             }}
             placeholder={placeholder}
             aria-label="Search products"
-            className="h-10.5 w-full rounded-full border border-slate-200/90 bg-[#F4F6FA] pl-10 pr-10 text-sm text-[#0B1220] placeholder-slate-400 outline-none transition focus:border-[#2563EB] focus:bg-white focus:ring-4 focus:ring-[#2563EB]/10"
+            className="h-11 w-full rounded-full border border-slate-200/90 bg-[#F4F6FA] pl-11 pr-10 text-sm text-[#0B1220] placeholder-slate-400 outline-none transition focus:border-[#2563EB] focus:bg-white focus:ring-4 focus:ring-[#2563EB]/10"
           />
           {query && (
             <button
