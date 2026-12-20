@@ -317,7 +317,7 @@ export default function App() {
         <section
           id="catalogue"
           aria-label="Product Catalogue"
-          className="mx-auto max-w-7xl scroll-mt-38 px-4 pt-16 sm:px-6 lg:px-8"
+          className="mx-auto max-w-[1800px] scroll-mt-40 px-4 pt-16 sm:px-6 lg:px-10 xl:px-14"
         >
           <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -396,7 +396,7 @@ export default function App() {
         <section
           id="collections"
           aria-label="Shop by Collection"
-          className="mx-auto max-w-7xl scroll-mt-38 px-4 pt-16 sm:px-6 lg:px-8"
+          className="mx-auto max-w-[1800px] scroll-mt-40 px-4 pt-16 sm:px-6 lg:px-10 xl:px-14"
         >
           <div className="mb-6">
             <p className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
@@ -413,7 +413,7 @@ export default function App() {
                 key={col.name}
                 type="button"
                 onClick={() => handleSelectCollection(col.name)}
-                className={`group relative flex h-56 flex-col justify-end overflow-hidden rounded-[26px] bg-[#0B1220] p-6 text-left text-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-2xl ${col.span}`}
+                className={`group relative flex h-64 flex-col justify-end overflow-hidden rounded-[26px] bg-[#0B1220] p-7 text-left text-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-2xl xl:h-72 ${col.span}`}
               >
                 <img
                   src={col.banner || col.image}
@@ -442,7 +442,7 @@ export default function App() {
         <section
           id="trending"
           aria-label="Trending Products"
-          className="mx-auto max-w-7xl scroll-mt-38 px-4 pt-16 sm:px-6 lg:px-8"
+          className="mx-auto max-w-[1800px] scroll-mt-40 px-4 pt-16 sm:px-6 lg:px-10 xl:px-14"
         >
           <div className="mb-6 flex items-center gap-2.5">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-amber-50 text-[#F59E0B]">
@@ -474,7 +474,7 @@ export default function App() {
         {/* Recommended for You */}
         <section
           aria-label="Recommended for You"
-          className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8"
+          className="mx-auto max-w-[1800px] px-4 pt-16 sm:px-6 lg:px-10 xl:px-14"
         >
           <div className="mb-6 flex items-center gap-2.5">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-50 text-[#2563EB]">
@@ -508,7 +508,7 @@ export default function App() {
         {recentlyViewed.length > 0 && (
           <section
             aria-label="Recently Viewed"
-            className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8"
+            className="mx-auto max-w-[1800px] px-4 pt-16 sm:px-6 lg:px-10 xl:px-14"
           >
             <div className="mb-6 flex items-center gap-2.5">
               <span className="grid h-9 w-9 place-items-center rounded-xl bg-slate-200/70 text-[#0B1220]">
@@ -541,7 +541,7 @@ export default function App() {
         {/* Section 7: Customer Trust Strip */}
         <section
           aria-label="Customer Trust Guarantees"
-          className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8"
+          className="mx-auto max-w-[1800px] px-4 pt-16 sm:px-6 lg:px-10 xl:px-14"
         >
           <div className="grid gap-4 rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-xs sm:grid-cols-2 lg:grid-cols-4 lg:p-8">
             {TRUST_ITEMS.map(({ icon: Icon, title, subtitle }) => (

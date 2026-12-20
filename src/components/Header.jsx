@@ -84,7 +84,7 @@ export function Header({
           Section 1: Slim Rotating Announcement Bar with Pause Toggle
           ------------------------------------------------------------------ */}
       <div className="bg-[#0B1220] text-white">
-        <div className="mx-auto flex h-9 max-w-7xl items-center justify-center gap-3 px-4">
+        <div className="mx-auto flex h-9 max-w-[1800px] items-center justify-center gap-3 px-4 sm:px-6 lg:px-10 xl:px-14">
           <AnimatePresence mode="wait">
             <motion.button
               key={currentAnnouncement.id}
@@ -132,7 +132,7 @@ export function Header({
         }`}
       >
         {/* Row 1: Logo · Generous Search · Wishlist & Cart */}
-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:gap-8 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-[1800px] items-center gap-4 px-4 sm:px-6 lg:gap-8 lg:px-10 xl:px-14">
           <div className="flex items-center gap-2.5">
             <button
               type="button"
@@ -157,7 +157,7 @@ export function Header({
           </div>
 
           {/* Spacious Desktop Search */}
-          <div className="hidden flex-1 md:block md:max-w-2xl">
+          <div className="hidden flex-1 md:block md:max-w-3xl">
             <SearchBar
               products={products}
               query={searchQuery}
@@ -213,7 +213,7 @@ export function Header({
 
         {/* Row 2: Desktop Category Sub-nav with Blue "All Categories" Pill */}
         <div className="hidden border-t border-slate-100/90 lg:block">
-          <div className="mx-auto flex h-12 max-w-7xl items-center gap-2 px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto flex h-12 max-w-[1800px] items-center gap-2 px-4 sm:px-6 lg:px-10 xl:px-14">
             <div
               className="relative"
               onMouseEnter={() => setMegaOpen(true)}

@@ -11,7 +11,7 @@ export function CategoryGrid({ activeCategory, onSelectCategory }) {
     <section
       id="categories"
       aria-label="Shop by Category"
-      className="mx-auto max-w-7xl scroll-mt-38 px-4 pt-12 sm:px-6 lg:px-8"
+      className="mx-auto max-w-[1800px] scroll-mt-40 px-4 pt-12 sm:px-6 lg:px-10 xl:px-14"
     >
       <div className="mb-6 flex items-end justify-between gap-4">
         <div>
@@ -47,7 +47,7 @@ export function CategoryGrid({ activeCategory, onSelectCategory }) {
           }`}
         >
           <span
-            className={`grid h-16 w-16 place-items-center rounded-2xl transition-colors sm:h-18 sm:w-18 ${
+            className={`grid h-16 w-16 place-items-center rounded-2xl transition-colors sm:h-20 sm:w-20 lg:h-24 lg:w-24 ${
               activeCategory === 'All'
                 ? 'bg-[#2563EB] text-white'
                 : 'bg-[#F4F6FA] text-[#0B1220] group-hover:bg-blue-50 group-hover:text-[#2563EB]'
@@ -73,7 +73,7 @@ export function CategoryGrid({ activeCategory, onSelectCategory }) {
                   : 'border-slate-200/70 shadow-xs hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md'
               }`}
             >
-              <div className="h-16 w-16 overflow-hidden rounded-2xl bg-[#F4F6FA] sm:h-18 sm:w-18">
+              <div className="h-16 w-16 overflow-hidden rounded-2xl bg-[#F4F6FA] sm:h-20 sm:w-20 lg:h-24 lg:w-24">
                 <img
                   src={category.image}
                   alt={category.name}

@@ -26,9 +26,9 @@ export function DealBanner({
     <section
       id="featured-deals"
       aria-label="Featured Deals"
-      className="mt-14 scroll-mt-38 bg-[#0B1220] py-14"
+      className="mt-14 scroll-mt-40 bg-[#0B1220] py-14"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1800px] px-4 sm:px-6 lg:px-10 xl:px-14">
         <div className="grid gap-5 lg:grid-cols-12">
           {/* Left: Vibrant Blue Deal of the Day Spotlight */}
           <div className="relative flex flex-col justify-between overflow-hidden rounded-[28px] bg-gradient-to-br from-[#2563EB] via-[#1D4ED8] to-[#0F172A] p-7 text-white shadow-2xl lg:col-span-4 lg:p-8">

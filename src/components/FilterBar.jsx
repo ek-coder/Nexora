@@ -213,7 +213,7 @@ export function FilterBar({
             </span>
           </div>
 
-          <div className="relative flex flex-1 items-center sm:max-w-xs">
+          <div className="relative flex flex-1 items-center sm:max-w-md lg:max-w-lg">
             <input
               type="range"
               aria-label="Maximum price filter"
