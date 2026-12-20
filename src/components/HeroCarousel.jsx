@@ -173,35 +173,27 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
             </AnimatePresence>
           </div>
 
-          {/* Video Controls Pill (shown when local hero MP4 video is playing) */}
-          {hasVideo && videoReady && (
-            <div className="absolute right-5 top-5 z-20 flex items-center gap-1.5 rounded-full bg-[#0B1220]/65 px-2 py-1 text-white ring-1 ring-white/15 backdrop-blur-md">
-              <span className="flex items-center gap-1.5 pl-1.5 pr-1 text-[10px] font-bold uppercase tracking-wider text-slate-200">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#F59E0B]" />
-                Showcase Reel
-              </span>
+          {/* Grouped Bottom-Right Controls: Play/Pause + Prev / Next */}
+          <div className="absolute bottom-5 right-5 z-20 flex items-center gap-2 sm:bottom-6 sm:right-6">
+            {hasVideo && videoReady && (
               <button
                 type="button"
                 onClick={toggleVideoPlay}
                 aria-label={videoPaused ? 'Play hero video' : 'Pause hero video'}
-                className="grid h-7 w-7 place-items-center rounded-full transition hover:bg-white/15"
+                className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/20 backdrop-blur-md transition hover:bg-white hover:text-[#0B1220]"
               >
                 {videoPaused ? (
-                  <Play className="h-3.5 w-3.5" />
+                  <Play className="h-4 w-4" />
                 ) : (
-                  <Pause className="h-3.5 w-3.5" />
+                  <Pause className="h-4 w-4" />
                 )}
               </button>
-            </div>
-          )}
-
-          {/* Previous / Next Controls */}
-          <div className="absolute bottom-5 right-5 z-20 hidden items-center gap-2 sm:flex">
+            )}
             <button
               type="button"
               onClick={goPrev}
               aria-label="Previous slide"
-              className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/20 backdrop-blur-md transition hover:bg-white hover:text-[#0B1220]"
+              className="hidden h-10 w-10 place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/20 backdrop-blur-md transition hover:bg-white hover:text-[#0B1220] sm:grid"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -209,7 +201,7 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
               type="button"
               onClick={goNext}
               aria-label="Next slide"
-              className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/20 backdrop-blur-md transition hover:bg-white hover:text-[#0B1220]"
+              className="hidden h-10 w-10 place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/20 backdrop-blur-md transition hover:bg-white hover:text-[#0B1220] sm:grid"
             >
               <ChevronRight className="h-5 w-5" />
             </button>

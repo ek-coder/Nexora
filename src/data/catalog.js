@@ -94,25 +94,33 @@ export const COLLECTIONS = [
     name: 'Gaming Essentials',
     subtitle: 'High-refresh OLED power & sustained flagship speed',
     image: '/images/products/asus-rog-zephyrus-g14.jpg',
-    gradient: 'from-[#0B1220] via-[#172554] to-[#2563EB]',
+    banner: '/images/banners/hero-laptops.jpg',
+    gradient: 'from-[#0B1220]/90 via-[#172554]/65 to-[#2563EB]/35',
+    span: 'lg:col-span-2',
   },
   {
     name: 'Work From Anywhere',
     subtitle: 'Silent laptops, flagship phones & all-day battery',
     image: '/images/products/macbook-air-m3.jpg',
-    gradient: 'from-[#0B1220] via-[#1E293B] to-[#334155]',
+    banner: '/images/banners/hero-mobiles.jpg',
+    gradient: 'from-[#0B1220]/90 via-[#1E293B]/65 to-[#334155]/35',
+    span: 'lg:col-span-1',
   },
   {
     name: 'Smart Home',
     subtitle: 'Sculptural audio & connected everyday wearables',
     image: '/images/products/marshall-acton-iii.jpg',
-    gradient: 'from-[#111827] via-[#1E3A5F] to-[#0F766E]',
+    banner: '/images/banners/hero-smarthome.jpg',
+    gradient: 'from-[#0B1220]/90 via-[#78350F]/45 to-[#F59E0B]/35',
+    span: 'lg:col-span-1',
   },
   {
     name: 'Premium Audio',
     subtitle: 'Immersive noise cancellation & rich studio acoustics',
     image: '/images/products/sony-wh-1000xm5.jpg',
-    gradient: 'from-[#0B1220] via-[#1E1B4B] to-[#2563EB]',
+    banner: '/images/banners/hero-audio.jpg',
+    gradient: 'from-[#0B1220]/90 via-[#1E1B4B]/65 to-[#2563EB]/40',
+    span: 'lg:col-span-2',
   },
 ];
 
@@ -124,13 +132,14 @@ export const SORT_OPTIONS = [
   { value: 'discount', label: 'Biggest Discount' },
 ];
 
-export const PRICE_RANGES = [
-  { id: 'all', label: 'All Prices', min: 0, max: Infinity },
-  { id: 'under-30k', label: 'Under ₹30,000', min: 0, max: 30000 },
-  { id: '30k-75k', label: '₹30,000 – ₹75,000', min: 30000, max: 75000 },
-  { id: '75k-120k', label: '₹75,000 – ₹1,20,000', min: 75000, max: 120000 },
-  { id: 'above-120k', label: 'Above ₹1,20,000', min: 120000, max: Infinity },
+export const RATING_OPTIONS = [
+  { value: 0, label: 'Any Rating' },
+  { value: 4.7, label: '4.7★ & above' },
+  { value: 4.8, label: '4.8★ & above' },
+  { value: 4.9, label: '4.9★ Top Picks' },
 ];
+
+export const PRICE_LIMIT = 180000;
 
 export const INFO_MODALS = {
   about: {

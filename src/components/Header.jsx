@@ -2,10 +2,13 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   ChevronDown,
+  Grid2X2,
   Heart,
   Menu,
+  Pause,
+  Play,
   Search,
-  ShoppingBag,
+  ShoppingCart,
   Sparkles,
   X,
 } from 'lucide-react';
@@ -20,13 +23,13 @@ const NAV_LINKS = [
   { label: 'Laptops', type: 'category', value: 'Laptops' },
   { label: 'Audio', type: 'category', value: 'Audio' },
   { label: 'Wearables', type: 'category', value: 'Wearables' },
-  { label: 'Deals', type: 'scroll', value: 'featured-deals' },
+  { label: 'Deals', type: 'scroll', value: 'featured-deals', accent: true },
 ];
 
 /* ==========================================================================
    Header
-   Section 1 (Rotating Announcement Bar) + Section 2 (Sticky Navbar,
-   Mega Menu, Search, Wishlist & Cart Counts, Mobile Menu).
+   Section 1 (Pausable Rotating Announcement Bar) + Section 2 (Refined
+   Two-Tier Commercial Navbar inspired by JioMart & Reliance Digital).
    ========================================================================== */
 export function Header({
   products,
@@ -44,20 +47,21 @@ export function Header({
   const { wishlistCount } = useWishlist();
 
   const [tickerIdx, setTickerIdx] = useState(0);
+  const [tickerPaused, setTickerPaused] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  // Rotate top announcement bar smoothly every 4.5 seconds
+  // Rotate top announcement bar smoothly unless paused
   useEffect(() => {
+    if (tickerPaused) return;
     const timer = setInterval(() => {
       setTickerIdx((prev) => (prev + 1) % ANNOUNCEMENTS.length);
     }, 4500);
     return () => clearInterval(timer);
-  }, []);
+  }, [tickerPaused]);
 
-  // Elevate header shadow subtly after scrolling past hero top
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -77,10 +81,10 @@ export function Header({
   return (
     <div className="sticky top-0 z-40">
       {/* ------------------------------------------------------------------
-          Section 1: Slim Rotating Announcement Bar
+          Section 1: Slim Rotating Announcement Bar with Pause Toggle
           ------------------------------------------------------------------ */}
       <div className="bg-[#0B1220] text-white">
-        <div className="mx-auto flex h-9 max-w-7xl items-center justify-center px-4">
+        <div className="mx-auto flex h-9 max-w-7xl items-center justify-center gap-3 px-4">
           <AnimatePresence mode="wait">
             <motion.button
               key={currentAnnouncement.id}
@@ -89,7 +93,7 @@ export function Header({
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.28 }}
+              transition={{ duration: 0.25 }}
               className="flex items-center gap-2 truncate text-xs font-medium text-slate-200 transition hover:text-white"
             >
               <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#F59E0B]" />
@@ -99,11 +103,26 @@ export function Header({
               </span>
             </motion.button>
           </AnimatePresence>
+
+          <button
+            type="button"
+            onClick={() => setTickerPaused((prev) => !prev)}
+            aria-label={
+              tickerPaused ? 'Resume announcements' : 'Pause announcements'
+            }
+            className="grid h-5.5 w-5.5 shrink-0 place-items-center rounded-full text-slate-400 transition hover:bg-white/10 hover:text-white"
+          >
+            {tickerPaused ? (
+              <Play className="h-3 w-3" />
+            ) : (
+              <Pause className="h-3 w-3" />
+            )}
+          </button>
         </div>
       </div>
 
       {/* ------------------------------------------------------------------
-          Section 2: Main Sticky Navigation Bar
+          Section 2: Two-Tier Commercial Navigation Bar
           ------------------------------------------------------------------ */}
       <header
         className={`border-b transition-all duration-200 ${
@@ -112,8 +131,8 @@ export function Header({
             : 'border-slate-200/60 bg-white'
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
-          {/* Mobile Menu Trigger + Brand Logo */}
+        {/* Row 1: Logo · Generous Search · Wishlist & Cart */}
+        <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:gap-8 lg:px-8">
           <div className="flex items-center gap-2.5">
             <button
               type="button"
@@ -137,8 +156,8 @@ export function Header({
             </a>
           </div>
 
-          {/* Desktop Search Bar */}
-          <div className="hidden flex-1 md:block md:max-w-md lg:max-w-lg">
+          {/* Spacious Desktop Search */}
+          <div className="hidden flex-1 md:block md:max-w-2xl">
             <SearchBar
               products={products}
               query={searchQuery}
@@ -148,8 +167,53 @@ export function Header({
             />
           </div>
 
-          {/* Desktop Navigation + Mega Menu */}
-          <nav className="ml-auto hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+          {/* Utility Icons */}
+          <div className="ml-auto flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setMobileSearchOpen((prev) => !prev)}
+              aria-label="Toggle search bar"
+              className="grid h-10 w-10 place-items-center rounded-full text-[#0B1220] transition hover:bg-[#F4F6FA] md:hidden"
+            >
+              {mobileSearchOpen ? (
+                <X className="h-5 w-5" />
+              ) : (
+                <Search className="h-5 w-5" />
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={onOpenWishlist}
+              aria-label={`Open wishlist (${wishlistCount} saved)`}
+              className="relative grid h-10 w-10 place-items-center rounded-full text-[#0B1220] transition hover:bg-[#F4F6FA]"
+            >
+              <Heart className="h-5 w-5" />
+              {wishlistCount > 0 && (
+                <span className="absolute right-0.5 top-0.5 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-[#F59E0B] px-1 text-[10px] font-bold text-[#0B1220] shadow-sm">
+                  {wishlistCount}
+                </span>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={onOpenCart}
+              aria-label={`Open cart (${itemCount} items)`}
+              className="relative flex h-10 items-center gap-2 rounded-full bg-[#0B1220] px-3.5 text-sm font-semibold text-white transition hover:bg-[#2563EB]"
+            >
+              <ShoppingCart className="h-4.5 w-4.5" />
+              <span className="hidden sm:inline">Cart</span>
+              <span className="grid h-5 min-w-5 place-items-center rounded-full bg-white/20 px-1.5 text-[11px] font-bold text-white">
+                {itemCount}
+              </span>
+            </button>
+          </div>
+        </div>
+
+        {/* Row 2: Desktop Category Sub-nav with Blue "All Categories" Pill */}
+        <div className="hidden border-t border-slate-100/90 lg:block">
+          <div className="mx-auto flex h-12 max-w-7xl items-center gap-2 px-4 sm:px-6 lg:px-8">
             <div
               className="relative"
               onMouseEnter={() => setMegaOpen(true)}
@@ -159,11 +223,12 @@ export function Header({
                 type="button"
                 onClick={() => setMegaOpen((prev) => !prev)}
                 aria-expanded={megaOpen}
-                className="flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-semibold text-[#0B1220] transition hover:bg-[#F4F6FA] hover:text-[#2563EB]"
+                className="flex h-8.5 items-center gap-2 rounded-full bg-[#2563EB] px-4 text-xs font-bold text-white shadow-sm shadow-[#2563EB]/25 transition hover:bg-[#1D4ED8]"
               >
+                <Grid2X2 className="h-3.5 w-3.5" />
                 All Categories
                 <ChevronDown
-                  className={`h-4 w-4 transition-transform duration-200 ${
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
                     megaOpen ? 'rotate-180' : ''
                   }`}
                 />
@@ -176,7 +241,7 @@ export function Header({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 6 }}
                     transition={{ duration: 0.18 }}
-                    className="absolute right-0 top-[calc(100%+0.25rem)] w-[540px] rounded-3xl border border-slate-200/80 bg-white p-5 shadow-2xl shadow-slate-900/12"
+                    className="absolute left-0 top-[calc(100%+0.45rem)] w-[500px] rounded-3xl border border-slate-200/80 bg-white p-5 shadow-2xl shadow-slate-900/12"
                   >
                     <div className="mb-3 flex items-center justify-between">
                       <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
@@ -229,71 +294,35 @@ export function Header({
               </AnimatePresence>
             </div>
 
-            {NAV_LINKS.map((link) => {
-              const isActive =
-                link.type === 'category' && activeCategory === link.value;
-              return (
-                <button
-                  key={link.label}
-                  type="button"
-                  onClick={() =>
-                    link.type === 'category'
-                      ? onSelectCategory(link.value)
-                      : onScrollToSection(link.value)
-                  }
-                  className={`rounded-full px-3.5 py-2 text-sm font-semibold transition ${
-                    isActive
-                      ? 'bg-blue-50 text-[#2563EB]'
-                      : 'text-slate-600 hover:bg-[#F4F6FA] hover:text-[#0B1220]'
-                  }`}
-                >
-                  {link.label}
-                </button>
-              );
-            })}
-          </nav>
-
-          {/* Utility Actions: Mobile Search, Wishlist, Cart */}
-          <div className="ml-auto flex items-center gap-1.5 lg:ml-2">
-            <button
-              type="button"
-              onClick={() => setMobileSearchOpen((prev) => !prev)}
-              aria-label="Toggle search bar"
-              className="grid h-10 w-10 place-items-center rounded-full text-[#0B1220] transition hover:bg-[#F4F6FA] md:hidden"
-            >
-              {mobileSearchOpen ? (
-                <X className="h-5 w-5" />
-              ) : (
-                <Search className="h-5 w-5" />
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={onOpenWishlist}
-              aria-label={`Open wishlist (${wishlistCount} saved)`}
-              className="relative grid h-10 w-10 place-items-center rounded-full text-[#0B1220] transition hover:bg-[#F4F6FA]"
-            >
-              <Heart className="h-5 w-5" />
-              {wishlistCount > 0 && (
-                <span className="absolute right-0.5 top-0.5 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-[#F59E0B] px-1 text-[10px] font-bold text-[#0B1220] shadow-sm">
-                  {wishlistCount}
-                </span>
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={onOpenCart}
-              aria-label={`Open cart (${itemCount} items)`}
-              className="relative flex h-10 items-center gap-2 rounded-full bg-[#0B1220] px-3.5 text-sm font-semibold text-white transition hover:bg-[#2563EB]"
-            >
-              <ShoppingBag className="h-4.5 w-4.5" />
-              <span className="hidden sm:inline">Cart</span>
-              <span className="grid h-5 min-w-5 place-items-center rounded-full bg-white/20 px-1.5 text-[11px] font-bold text-white">
-                {itemCount}
-              </span>
-            </button>
+            <nav className="ml-2 flex items-center gap-1" aria-label="Primary categories">
+              {NAV_LINKS.map((link) => {
+                const isActive =
+                  link.type === 'category' && activeCategory === link.value;
+                return (
+                  <button
+                    key={link.label}
+                    type="button"
+                    onClick={() =>
+                      link.type === 'category'
+                        ? onSelectCategory(link.value)
+                        : onScrollToSection(link.value)
+                    }
+                    className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
+                      isActive
+                        ? 'bg-blue-50 text-[#2563EB]'
+                        : link.accent
+                          ? 'text-[#0B1220] hover:bg-amber-50'
+                          : 'text-slate-600 hover:bg-[#F4F6FA] hover:text-[#0B1220]'
+                    }`}
+                  >
+                    {link.accent && (
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" />
+                    )}
+                    {link.label}
+                  </button>
+                );
+              })}
+            </nav>
           </div>
         </div>
 
@@ -326,9 +355,7 @@ export function Header({
         </AnimatePresence>
       </header>
 
-      {/* ------------------------------------------------------------------
-          Mobile Navigation Drawer
-          ------------------------------------------------------------------ */}
+      {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <>
@@ -343,7 +370,7 @@ export function Header({
               initial={{ x: '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
-              transition={{ type: 'spring', damping: 28, stiffness: 280 }}
+              transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
               aria-label="Mobile menu"
               className="fixed bottom-0 left-0 top-0 z-50 flex w-[82vw] max-w-xs flex-col bg-white shadow-2xl lg:hidden"
             >
