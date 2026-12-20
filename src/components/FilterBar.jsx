@@ -4,24 +4,20 @@ import {
   Check,
   ChevronDown,
   RotateCcw,
-  SlidersHorizontal,
   Star,
   X,
 } from 'lucide-react';
-import { CATEGORIES, RATING_OPTIONS, SORT_OPTIONS } from '../data/catalog';
-import { formatINR } from '../utils/format';
+import { CATEGORIES, PRICE_TIERS, RATING_OPTIONS, SORT_OPTIONS } from '../data/catalog';
 
 /* ==========================================================================
    FilterBar
-   Redesigned commercial filter & sort toolbar with:
-   - Scrollable blue active category pills
-   - Custom styled Sort dropdown popover (no clunky native <select>)
-   - Custom interactive Price Range slider with blue progress fill
-   - Custom Rating filter popover
-   - Clear active filter chips row
+   Clean, laptop-friendly filter & sort toolbar featuring:
+   - Bold category pills
+   - Segmented Budget Tier selector (replaces awkward range slider)
+   - Animated custom Rating & Sort dropdown popovers
+   - Dismissible active filter chips with Clear All
    ========================================================================== */
 
-/** Reusable animated custom dropdown replacing native <select> */
 function CustomSelect({ label, icon: Icon, value, options, onChange, align = 'left' }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
@@ -51,7 +47,7 @@ function CustomSelect({ label, icon: Icon, value, options, onChange, align = 'le
         onClick={() => setOpen((prev) => !prev)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className={`flex h-10.5 items-center gap-2 rounded-full border bg-white px-4 text-sm font-semibold transition ${
+        className={`flex h-11.5 items-center gap-2 rounded-full border bg-white px-4.5 text-sm font-semibold transition ${
           open
             ? 'border-[#2563EB] text-[#2563EB] ring-4 ring-[#2563EB]/10'
             : 'border-slate-200/90 text-[#0B1220] shadow-xs hover:border-slate-300 hover:bg-slate-50/70'
@@ -61,9 +57,7 @@ function CustomSelect({ label, icon: Icon, value, options, onChange, align = 'le
         <span className="hidden text-xs font-medium text-slate-400 sm:inline">
           {label}:
         </span>
-        <span className="whitespace-nowrap text-xs sm:text-sm">
-          {selected.label}
-        </span>
+        <span className="whitespace-nowrap">{selected.label}</span>
         <ChevronDown
           className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 ${
             open ? 'rotate-180 text-[#2563EB]' : ''
@@ -79,7 +73,7 @@ function CustomSelect({ label, icon: Icon, value, options, onChange, align = 'le
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.97 }}
             transition={{ duration: 0.16, ease: 'easeOut' }}
-            className={`absolute top-[calc(100%+0.5rem)] z-30 min-w-[210px] overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-xl shadow-slate-900/12 ${
+            className={`absolute top-[calc(100%+0.5rem)] z-30 min-w-[225px] overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-2xl shadow-slate-900/14 ${
               align === 'right' ? 'right-0' : 'left-0'
             }`}
           >
@@ -95,7 +89,7 @@ function CustomSelect({ label, icon: Icon, value, options, onChange, align = 'le
                       onChange(opt.value);
                       setOpen(false);
                     }}
-                    className={`flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm transition ${
+                    className={`flex w-full items-center justify-between gap-3 rounded-xl px-4 py-2.5 text-left text-sm transition ${
                       isSelected
                         ? 'bg-blue-50 font-bold text-[#2563EB]'
                         : 'font-medium text-[#0B1220] hover:bg-[#F4F6FA]'
@@ -118,23 +112,20 @@ export function FilterBar({
   activeCategory,
   activeCollection,
   searchQuery,
-  maxPrice,
-  priceLimit,
+  priceTierId,
   minRating,
   sortBy,
   resultCount,
   onSelectCategory,
   onClearCollection,
   onClearSearch,
-  onMaxPriceChange,
+  onPriceTierChange,
   onMinRatingChange,
   onSortChange,
   onResetAll,
 }) {
-  const MIN_PRICE = 25000;
-  const pricePercent = ((maxPrice - MIN_PRICE) / (priceLimit - MIN_PRICE)) * 100;
+  const activeTier = PRICE_TIERS.find((t) => t.id === priceTierId) || PRICE_TIERS[0];
 
-  // Build active filter chips so users always see & dismiss applied filters easily
   const chips = [];
   if (activeCategory !== 'All') {
     chips.push({
@@ -157,11 +148,11 @@ export function FilterBar({
       onRemove: onClearSearch,
     });
   }
-  if (maxPrice < priceLimit) {
+  if (priceTierId !== 'all') {
     chips.push({
       id: 'price',
-      label: `Under ${formatINR(maxPrice)}`,
-      onRemove: () => onMaxPriceChange(priceLimit),
+      label: activeTier.label,
+      onRemove: () => onPriceTierChange('all'),
     });
   }
   if (minRating > 0) {
@@ -173,9 +164,9 @@ export function FilterBar({
   }
 
   return (
-    <div className="mb-7 space-y-4">
+    <div className="mb-8 space-y-4">
       {/* Row 1: Category Quick Pills */}
-      <div className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+      <div className="no-scrollbar -mx-5 flex items-center gap-2.5 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
         {['All', ...CATEGORIES.map((c) => c.name)].map((name) => {
           const isActive = activeCategory === name && !activeCollection;
           return (
@@ -183,7 +174,7 @@ export function FilterBar({
               key={name}
               type="button"
               onClick={() => onSelectCategory(name, false)}
-              className={`shrink-0 rounded-full px-5 py-2.5 text-sm font-bold transition duration-200 ${
+              className={`shrink-0 rounded-full px-5.5 py-2.5 text-sm font-bold transition duration-200 ${
                 isActive
                   ? 'bg-[#2563EB] text-white shadow-md shadow-[#2563EB]/25'
                   : 'border border-slate-200/80 bg-white text-slate-700 hover:border-[#2563EB]/40 hover:text-[#2563EB]'
@@ -194,48 +185,37 @@ export function FilterBar({
           );
         })}
 
-        <span className="ml-auto hidden shrink-0 text-xs font-semibold text-slate-500 sm:inline">
-          {resultCount} {resultCount === 1 ? 'product' : 'products'}
+        <span className="ml-auto hidden shrink-0 text-sm font-semibold text-slate-500 sm:inline">
+          Showing <strong className="text-[#0B1220]">{resultCount}</strong>{' '}
+          {resultCount === 1 ? 'product' : 'products'}
         </span>
       </div>
 
-      {/* Row 2: Unified Surface Toolbar (Price Slider + Custom Sort + Rating) */}
-      <div className="flex flex-col gap-4 rounded-3xl border border-slate-200/80 bg-white p-4.5 shadow-sm lg:flex-row lg:items-center lg:justify-between lg:px-6 lg:py-4">
-        {/* Price Range Slider */}
-        <div className="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-          <div className="flex items-center justify-between gap-2 sm:justify-start">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
-              <SlidersHorizontal className="h-3.5 w-3.5 text-[#2563EB]" />
-              Price up to
-            </span>
-            <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-extrabold text-[#2563EB] sm:hidden">
-              {maxPrice >= priceLimit ? 'Any' : formatINR(maxPrice)}
-            </span>
-          </div>
-
-          <div className="relative flex flex-1 items-center sm:max-w-md lg:max-w-lg">
-            <input
-              type="range"
-              aria-label="Maximum price filter"
-              min={MIN_PRICE}
-              max={priceLimit}
-              step={5000}
-              value={maxPrice}
-              onChange={(e) => onMaxPriceChange(Number(e.target.value))}
-              style={{
-                background: `linear-gradient(to right, #2563EB 0%, #2563EB ${pricePercent}%, #E2E8F0 ${pricePercent}%, #E2E8F0 100%)`,
-              }}
-              className="nexora-slider w-full"
-            />
-          </div>
-
-          <span className="hidden min-w-[92px] rounded-full bg-blue-50 px-3 py-1 text-center text-xs font-extrabold text-[#2563EB] sm:inline-block">
-            {maxPrice >= priceLimit ? 'Any Price' : formatINR(maxPrice)}
-          </span>
+      {/* Row 2: Elevated Toolbar (Budget Segmented Control + Custom Dropdowns) */}
+      <div className="flex flex-col gap-4 rounded-[26px] border border-slate-200/80 bg-white p-4 shadow-sm lg:flex-row lg:items-center lg:justify-between lg:px-5 lg:py-4">
+        {/* Segmented Budget Selector */}
+        <div className="no-scrollbar flex items-center gap-1 overflow-x-auto rounded-2xl bg-[#F4F6FA] p-1.5">
+          {PRICE_TIERS.map((tier) => {
+            const isSelected = priceTierId === tier.id;
+            return (
+              <button
+                key={tier.id}
+                type="button"
+                onClick={() => onPriceTierChange(tier.id)}
+                className={`shrink-0 rounded-xl px-4 py-2 text-sm font-bold transition duration-200 ${
+                  isSelected
+                    ? 'bg-[#0B1220] text-white shadow-sm'
+                    : 'text-slate-600 hover:bg-white/70 hover:text-[#0B1220]'
+                }`}
+              >
+                {tier.label}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Custom Dropdowns: Rating & Sort */}
-        <div className="flex flex-wrap items-center gap-2.5 border-t border-slate-100 pt-3 lg:border-t-0 lg:pt-0">
+        {/* Custom Rating & Sort Dropdowns */}
+        <div className="flex flex-wrap items-center gap-3 border-t border-slate-100 pt-3 lg:border-t-0 lg:pt-0">
           <CustomSelect
             label="Rating"
             icon={Star}
@@ -255,25 +235,25 @@ export function FilterBar({
 
       {/* Row 3: Active Filter Chips */}
       {chips.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 pt-0.5 text-xs">
+        <div className="flex flex-wrap items-center gap-2.5 pt-0.5 text-sm">
           <span className="font-semibold text-slate-400">Active filters:</span>
           {chips.map((chip) => (
             <button
               key={chip.id}
               type="button"
               onClick={chip.onRemove}
-              className="group inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 font-semibold text-[#2563EB] ring-1 ring-[#2563EB]/20 transition hover:bg-blue-100"
+              className="group inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3.5 py-1.5 text-xs font-bold text-[#2563EB] ring-1 ring-[#2563EB]/20 transition hover:bg-blue-100"
             >
               <span>{chip.label}</span>
-              <X className="h-3 w-3 opacity-70 group-hover:opacity-100" />
+              <X className="h-3.5 w-3.5 opacity-70 group-hover:opacity-100" />
             </button>
           ))}
           <button
             type="button"
             onClick={onResetAll}
-            className="ml-1 inline-flex items-center gap-1 font-bold text-slate-500 transition hover:text-[#0B1220] hover:underline"
+            className="ml-1 inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 transition hover:text-[#0B1220] hover:underline"
           >
-            <RotateCcw className="h-3 w-3" />
+            <RotateCcw className="h-3.5 w-3.5" />
             Clear all
           </button>
         </div>

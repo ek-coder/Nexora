@@ -76,7 +76,7 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
       className="mx-auto max-w-[1600px] px-5 pt-5 sm:px-8 sm:pt-7 lg:px-12"
     >
       <div className="relative overflow-hidden rounded-[32px] bg-[#0B1220] shadow-2xl shadow-slate-900/20">
-        <div className="relative min-h-[460px] sm:min-h-[520px] lg:min-h-[580px] xl:min-h-[630px]">
+        <div className="relative min-h-[500px] sm:min-h-[580px] lg:min-h-[680px] xl:min-h-[730px]">
           <AnimatePresence mode="wait">
             <motion.div
               key={slide.id}
@@ -123,7 +123,7 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
           </AnimatePresence>
 
           {/* Foreground Copy & CTA */}
-          <div className="relative z-10 flex min-h-[460px] flex-col justify-end px-7 pb-18 pt-12 sm:min-h-[520px] sm:justify-center sm:px-14 sm:pb-12 lg:min-h-[580px] lg:px-20 xl:min-h-[630px] xl:px-24">
+          <div className="relative z-10 flex min-h-[500px] flex-col justify-end px-7 pb-20 pt-14 sm:min-h-[580px] sm:justify-center sm:px-14 sm:pb-14 lg:min-h-[680px] lg:px-20 xl:min-h-[730px] xl:px-24">
             <AnimatePresence mode="wait">
               <motion.div
                 key={slide.id}
@@ -143,10 +143,10 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
                   </span>
                 </div>
 
-                <h1 className="font-display text-4xl font-extrabold leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl">
+                <h1 className="font-display text-4xl font-extrabold leading-[1.03] tracking-tight text-white sm:text-6xl lg:text-7xl xl:text-[5rem]">
                   {slide.title}
                 </h1>
-                <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-300 sm:text-lg">
+                <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg lg:text-xl">
                   {slide.subtitle}
                 </p>
 

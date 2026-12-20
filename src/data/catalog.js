@@ -139,7 +139,13 @@ export const RATING_OPTIONS = [
   { value: 4.9, label: '4.9★ Top Picks' },
 ];
 
-export const PRICE_LIMIT = 180000;
+export const PRICE_TIERS = [
+  { id: 'all', label: 'All Prices', min: 0, max: Infinity },
+  { id: 'under-35k', label: 'Under ₹35K', min: 0, max: 35000 },
+  { id: '35k-75k', label: '₹35K – ₹75K', min: 35000, max: 75000 },
+  { id: '75k-120k', label: '₹75K – ₹1.2L', min: 75000, max: 120000 },
+  { id: 'above-120k', label: '₹1.2L+', min: 120000, max: Infinity },
+];
 
 export const INFO_MODALS = {
   about: {

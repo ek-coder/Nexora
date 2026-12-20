@@ -87,43 +87,6 @@
   animation: ambientGlow 10s ease-in-out infinite;
 }
 
-/* Custom styled price range slider */
-.nexora-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 6px;
-  border-radius: 9999px;
-  outline: none;
-  cursor: pointer;
-}
-
-.nexora-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 9999px;
-  background: #FFFFFF;
-  border: 2.5px solid #2563EB;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.nexora-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
-  box-shadow: 0 3px 12px rgba(37, 99, 235, 0.48);
-}
-
-.nexora-slider::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
-  border-radius: 9999px;
-  background: #FFFFFF;
-  border: 2.5px solid #2563EB;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
-  cursor: pointer;
-}
-
 /* Respect user reduced-motion preference globally */
 @media (prefers-reduced-motion: reduce) {
   .animate-ken-burns,

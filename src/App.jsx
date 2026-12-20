@@ -11,7 +11,7 @@ import {
   Truck,
 } from 'lucide-react';
 import productsData from './data/products.json';
-import { COLLECTIONS, PRICE_LIMIT } from './data/catalog';
+import { COLLECTIONS, PRICE_TIERS } from './data/catalog';
 import { useCart } from './context/CartContext';
 import { useWishlist } from './context/WishlistContext';
 import { useLocalStorage } from './hooks/useLocalStorage';
@@ -78,7 +78,7 @@ export default function App() {
   const [activeCollection, setActiveCollection] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('popular');
-  const [maxPrice, setMaxPrice] = useState(PRICE_LIMIT);
+  const [priceTierId, setPriceTierId] = useState('all');
   const [minRating, setMinRating] = useState(0);
 
   // Overlay state
@@ -190,13 +190,14 @@ export default function App() {
     setActiveCategory('All');
     setActiveCollection(null);
     setSearchQuery('');
-    setMaxPrice(PRICE_LIMIT);
+    setPriceTierId('all');
     setMinRating(0);
     setSortBy('popular');
   };
 
   // Filtered & sorted catalogue
   const filteredProducts = useMemo(() => {
+    const tier = PRICE_TIERS.find((t) => t.id === priceTierId) || PRICE_TIERS[0];
     const query = searchQuery.trim().toLowerCase();
 
     const list = productsData.filter((product) => {
@@ -209,7 +210,7 @@ export default function App() {
       ) {
         return false;
       }
-      if (product.price > maxPrice) {
+      if (product.price < tier.min || product.price > tier.max) {
         return false;
       }
       if (product.rating < minRating) {
@@ -245,7 +246,7 @@ export default function App() {
         sorted.sort((a, b) => b.reviews - a.reviews);
     }
     return sorted;
-  }, [activeCategory, activeCollection, searchQuery, maxPrice, minRating, sortBy]);
+  }, [activeCategory, activeCollection, searchQuery, priceTierId, minRating, sortBy]);
 
   // Curated homepage sections
   const deals = useMemo(
@@ -344,22 +345,21 @@ export default function App() {
             activeCategory={activeCategory}
             activeCollection={activeCollection}
             searchQuery={searchQuery}
-            maxPrice={maxPrice}
-            priceLimit={PRICE_LIMIT}
+            priceTierId={priceTierId}
             minRating={minRating}
             sortBy={sortBy}
             resultCount={filteredProducts.length}
             onSelectCategory={handleSelectCategory}
             onClearCollection={() => setActiveCollection(null)}
             onClearSearch={() => setSearchQuery('')}
-            onMaxPriceChange={setMaxPrice}
+            onPriceTierChange={setPriceTierId}
             onMinRatingChange={setMinRating}
             onSortChange={setSortBy}
             onResetAll={resetFilters}
           />
 
           {filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-1 gap-5 min-[440px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:gap-6">
+            <div className="grid grid-cols-1 gap-6 min-[520px]:grid-cols-2 lg:grid-cols-3">
               {filteredProducts.map((product) => (
                 <ProductCard
                   key={product.id}
@@ -459,8 +459,8 @@ export default function App() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 min-[440px]:grid-cols-2 lg:grid-cols-4 xl:gap-6">
-            {trendingProducts.map((product) => (
+          <div className="grid grid-cols-1 gap-6 min-[520px]:grid-cols-2 lg:grid-cols-3">
+            {trendingProducts.slice(0, 3).map((product) => (
               <ProductCard
                 key={`trend-${product.id}`}
                 product={product}
@@ -492,8 +492,8 @@ export default function App() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 min-[440px]:grid-cols-2 lg:grid-cols-4 xl:gap-6">
-            {recommendedProducts.map((product) => (
+          <div className="grid grid-cols-1 gap-6 min-[520px]:grid-cols-2 lg:grid-cols-3">
+            {recommendedProducts.slice(0, 3).map((product) => (
               <ProductCard
                 key={`rec-${product.id}`}
                 product={product}
@@ -525,7 +525,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 min-[440px]:grid-cols-2 lg:grid-cols-4 xl:gap-6">
+            <div className="grid grid-cols-1 gap-6 min-[520px]:grid-cols-2 lg:grid-cols-3">
               {recentlyViewed.map((product) => (
                 <ProductCard
                   key={`recent-${product.id}`}
