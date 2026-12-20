@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Nexora Design System Tokens
+   ========================================================================== */
+@theme {
+  --color-midnight: #0B1220;
+  --color-primary: #2563EB;
+  --color-primary-hover: #1D4ED8;
+  --color-accent: #F59E0B;
+  --color-background: #F4F6FA;
+  --color-surface: #FFFFFF;
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Manrope", "Inter", system-ui, sans-serif;
+}
+
+/* ==========================================================================
+   Base Styles & Accessibility
+   ========================================================================== */
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    background-color: var(--color-background);
+    color: var(--color-midnight);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+}
+
+/* ==========================================================================
+   Utility Helpers
+   ========================================================================== */
+/* Hide scrollbars cleanly for horizontal category / collection rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle cinematic motion for hero banner imagery (fallback alongside video) */
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1.5%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: heroKenBurns 18s ease-in-out infinite;
+}
+
+/* Subtle animated ambient sheen across hero video/image */
+@keyframes ambientGlow {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: translate3d(4%, 2%, 0) scale(1.1);
+  }
+}
+
+.animate-ambient-glow {
+  animation: ambientGlow 10s ease-in-out infinite;
+}
+
+/* Respect user reduced-motion preference globally */
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-ambient-glow {
+    animation: none !important;
+  }
+}
