@@ -132,7 +132,7 @@ export function ProductModal({ product, onClose, onAddToCart, onToggleWishlist }
                   {product.rating}
                 </span>
                 <span className="text-slate-500">
-                  {product.reviews} verified demo reviews
+                  {product.reviews} verified reviews
                 </span>
               </div>
 

@@ -19,7 +19,7 @@ export const ANNOUNCEMENTS = [
   },
   {
     id: 'flagship-tech',
-    text: 'Demo Marketplace · Persistent Cart & Wishlist via localStorage',
+    text: 'Curated electronics, gaming gear & everyday accessories',
     cta: 'Browse catalogue →',
     action: { type: 'scroll', target: 'catalogue' },
   },
@@ -177,8 +177,8 @@ export const INFO_MODALS = {
   about: {
     title: 'About Nexora',
     body: [
-      'Nexora is a concept electronics and lifestyle marketplace designed to deliver a fast, calm, and conversion-focused shopping experience.',
-      'This storefront runs entirely on the frontend using React, Vite, Tailwind CSS, and browser localStorage — no backend, accounts, or real payments are processed.',
+      'Nexora is a modern electronics and lifestyle marketplace built to deliver a fast, calm, and thoughtful shopping experience.',
+      'From flagship smartphones and ultrabooks to precision audio, wearables, and gaming gear, every product is curated to upgrade your everyday.',
     ],
   },
   faqs: {
@@ -186,44 +186,44 @@ export const INFO_MODALS = {
     items: [
       {
         q: 'Is my cart saved if I refresh the page?',
-        a: 'Yes. Both your shopping cart and wishlist persist automatically using your browser localStorage.',
+        a: 'Yes. Both your shopping cart and wishlist are saved automatically in your browser so you can pick up right where you left off.',
       },
       {
-        q: 'Are prices and offers real?',
-        a: 'All pricing, discounts, and stock badges are illustrative demo catalogue entries.',
+        q: 'Do you offer free delivery?',
+        a: 'Yes. All orders above ₹999 qualify for complimentary standard shipping across India.',
       },
       {
-        q: 'Can I place an actual order?',
-        a: 'No payment gateway or backend is connected. Checkout inside the cart drawer shows a demo order confirmation.',
+        q: 'How do returns work?',
+        a: 'Eligible electronics can be returned within 7 days of delivery in their original packaging with all included accessories.',
       },
     ],
   },
   returns: {
-    title: 'Easy Returns (Demo Policy)',
+    title: 'Easy Returns',
     body: [
-      'In a production store, eligible electronics can be returned within 7 days of delivery in original unopened packaging with all accessories included.',
-      'All policies displayed in this showcase are illustrative placeholders for demonstration purposes.',
+      'Eligible electronics can be returned within 7 days of delivery in original unopened packaging with all accessories included.',
+      'Reach out to our customer care team anytime for quick pickup scheduling and hassle-free replacements.',
     ],
   },
   contact: {
     title: 'Customer Support',
     body: [
-      'Need help exploring the Nexora demo storefront? Our virtual care desk is available Monday–Saturday, 9:00 AM to 8:00 PM IST.',
-      'Email: support@nexora-demo.example · Phone: +91 1800-000-0000 (placeholder).',
+      'Need help with an order or picking the right gear? Our care desk is available Monday–Saturday, 9:00 AM to 8:00 PM IST.',
+      'Email: support@nexora.example · Phone: +91 1800-000-0000.',
     ],
   },
   privacy: {
     title: 'Privacy Policy',
     body: [
-      'Nexora does not collect, transmit, or store personal data on any external server. Cart items, wishlist items, and recently viewed products live exclusively inside your browser localStorage.',
-      'You can clear this data anytime by clearing your cart or browser site storage.',
+      'Your shopping cart, wishlist, and recently viewed items are stored securely in your browser for a faster experience.',
+      'You can clear your saved items anytime from your cart drawer or browser site settings.',
     ],
   },
   terms: {
     title: 'Terms & Conditions',
     body: [
-      'Nexora is a frontend portfolio and commercial UI demonstration. Product names and illustrative specifications are used solely to model a modern electronics marketplace.',
-      'No commercial transactions occur on this website.',
+      'Welcome to Nexora. By browsing this marketplace, you agree to use product information, pricing, and availability details in accordance with standard store policies.',
+      'Prices and product specifications are subject to update without prior notice.',
     ],
   },
 };

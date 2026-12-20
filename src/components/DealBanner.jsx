@@ -44,7 +44,7 @@ export function DealBanner({
           <div>
             <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#F59E0B]">
               <Tag className="h-3.5 w-3.5" />
-              Demo Offer · Featured Deals
+              Featured Deals
             </p>
             <h2 className="mt-1.5 font-display text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
               Deal of the Day

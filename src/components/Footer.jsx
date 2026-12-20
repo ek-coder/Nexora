@@ -18,10 +18,6 @@ export function Footer({ onSelectCategory, onOpenInfo, onScrollToSection }) {
               Upgrade your everyday with a smarter, calmer electronics and
               lifestyle shopping experience.
             </p>
-            <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-slate-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" />
-              Frontend Demo Storefront
-            </p>
           </div>
 
           {/* Shop */}

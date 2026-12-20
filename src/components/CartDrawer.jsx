@@ -14,9 +14,9 @@ import { FREE_DELIVERY_THRESHOLD, formatINR } from '../utils/format';
 /* ==========================================================================
    CartDrawer
    Section 3: Slide-over shopping cart with quantity controls, item removal,
-   savings summary, free delivery progress bar, Clear Cart & demo checkout.
+   savings summary, free delivery progress bar, Clear Cart & checkout CTA.
    ========================================================================== */
-export function CartDrawer({ isOpen, onClose, onDemoCheckout }) {
+export function CartDrawer({ isOpen, onClose, onCheckout }) {
   const {
     items,
     itemCount,
@@ -253,10 +253,10 @@ export function CartDrawer({ isOpen, onClose, onDemoCheckout }) {
 
                 <button
                   type="button"
-                  onClick={onDemoCheckout}
+                  onClick={onCheckout}
                   className="mt-4 h-12 w-full rounded-full bg-[#2563EB] text-sm font-bold text-white shadow-lg shadow-[#2563EB]/25 transition hover:bg-[#1D4ED8]"
                 >
-                  Place Demo Order
+                  Place Order
                 </button>
                 <button
                   type="button"

@@ -444,7 +444,7 @@ export function Header({
                 </div>
               </div>
               <div className="border-t border-slate-100 p-4 text-xs text-slate-500">
-                Upgrade Your Everyday · Nexora Demo Store
+                Upgrade Your Everyday · Nexora
               </div>
             </motion.aside>
           </>

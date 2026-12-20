@@ -3,7 +3,7 @@ import { CheckCircle2, Heart, Info, X } from 'lucide-react';
 
 /* ==========================================================================
    Toast Notification
-   Slim slide-in feedback banner for cart, wishlist, and demo actions.
+   Slim slide-in feedback banner for cart, wishlist, and order actions.
    ========================================================================== */
 export function Toast({ toast, onClose }) {
   const Icon =

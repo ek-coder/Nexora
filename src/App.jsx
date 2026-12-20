@@ -180,10 +180,10 @@ export default function App() {
     showToast(`Moved ${product.name} to cart`);
   };
 
-  const handleDemoCheckout = () => {
+  const handleCheckout = () => {
     clearCart();
     setCartOpen(false);
-    showToast('Demo order placed! No payment was charged.', 'info');
+    showToast('Order placed successfully! Thank you for shopping with Nexora.', 'info');
   };
 
   const resetFilters = () => {
@@ -538,9 +538,6 @@ export default function App() {
               </div>
             ))}
           </div>
-          <p className="mt-3 text-center text-[11px] text-slate-400">
-            Illustrative store policies presented for the Nexora frontend demo.
-          </p>
         </section>
       </main>
 
@@ -573,7 +570,7 @@ export default function App() {
       <CartDrawer
         isOpen={cartOpen}
         onClose={() => setCartOpen(false)}
-        onDemoCheckout={handleDemoCheckout}
+        onCheckout={handleCheckout}
       />
 
       <WishlistDrawer
