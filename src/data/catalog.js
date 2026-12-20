@@ -83,10 +83,30 @@ export const HERO_SLIDES = [
 ];
 
 export const CATEGORIES = [
-  { name: 'Mobiles', image: '/images/products/samsung-galaxy-s24.jpg', tagline: '5G Flagships' },
-  { name: 'Laptops', image: '/images/products/macbook-air-m3.jpg', tagline: 'Ultra & OLED' },
-  { name: 'Audio', image: '/images/products/sony-wh-1000xm5.jpg', tagline: 'ANC & Hi-Fi' },
-  { name: 'Wearables', image: '/images/products/apple-watch-series-10.jpg', tagline: 'Smart Watches' },
+  {
+    name: 'Mobiles',
+    image: '/images/banners/hero-mobiles.jpg',
+    tagline: '5G Flagships',
+    tint: 'from-[#0B1220]/90 via-[#0F172A]/45 to-[#2563EB]/30',
+  },
+  {
+    name: 'Laptops',
+    image: '/images/banners/hero-laptops.jpg',
+    tagline: 'Ultra & OLED',
+    tint: 'from-[#0B1220]/90 via-[#1E1B4B]/45 to-[#2563EB]/30',
+  },
+  {
+    name: 'Audio',
+    image: '/images/banners/hero-audio.jpg',
+    tagline: 'ANC & Hi-Fi',
+    tint: 'from-[#0B1220]/90 via-[#0F172A]/40 to-[#F59E0B]/25',
+  },
+  {
+    name: 'Wearables',
+    image: '/images/banners/hero-smarthome.jpg',
+    tagline: 'Smart Watches',
+    tint: 'from-[#0B1220]/90 via-[#451A03]/40 to-[#F59E0B]/35',
+  },
 ];
 
 export const COLLECTIONS = [

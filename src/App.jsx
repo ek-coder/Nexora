@@ -7,7 +7,6 @@ import {
   SearchX,
   ShieldCheck,
   Sparkles,
-  TrendingUp,
   Truck,
 } from 'lucide-react';
 import productsData from './data/products.json';
@@ -22,6 +21,7 @@ import { HeroCarousel } from './components/HeroCarousel';
 import { CategoryGrid } from './components/CategoryGrid';
 import { DealBanner } from './components/DealBanner';
 import { FilterBar } from './components/FilterBar';
+import { TrendingCarousel } from './components/TrendingCarousel';
 import { ProductCard } from './components/ProductCard';
 import { ProductModal } from './components/ProductModal';
 import { CartDrawer } from './components/CartDrawer';
@@ -253,8 +253,12 @@ export default function App() {
     () => productsData.filter((p) => p.isDeal).slice(0, 5),
     []
   );
+  // Order trending slider with featured/popular items first (full 9-item rail for smooth 4.5-card sliding)
   const trendingProducts = useMemo(
-    () => productsData.filter((p) => p.isTrending).slice(0, 4),
+    () =>
+      [...productsData].sort(
+        (a, b) => Number(b.isTrending) - Number(a.isTrending) || b.reviews - a.reviews
+      ),
     []
   );
   const recommendedProducts = useMemo(() => {
@@ -319,7 +323,7 @@ export default function App() {
         <section
           id="catalogue"
           aria-label="Product Catalogue"
-          className="mx-auto max-w-[1600px] scroll-mt-32 px-5 pt-18 sm:px-8 lg:px-12"
+          className="mx-auto max-w-[1680px] scroll-mt-32 px-5 pt-18 sm:px-8 lg:px-10"
         >
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -359,7 +363,7 @@ export default function App() {
           />
 
           {filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-1 gap-6 min-[520px]:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 min-[460px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
               {filteredProducts.map((product) => (
                 <ProductCard
                   key={product.id}
@@ -397,7 +401,7 @@ export default function App() {
         <section
           id="collections"
           aria-label="Shop by Collection"
-          className="mx-auto max-w-[1600px] scroll-mt-32 px-5 pt-18 sm:px-8 lg:px-12"
+          className="mx-auto max-w-[1680px] scroll-mt-32 px-5 pt-18 sm:px-8 lg:px-10"
         >
           <div className="mb-7">
             <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#2563EB]">
@@ -439,43 +443,18 @@ export default function App() {
           </div>
         </section>
 
-        {/* Trending Products */}
-        <section
-          id="trending"
-          aria-label="Trending Products"
-          className="mx-auto max-w-[1600px] scroll-mt-32 px-5 pt-18 sm:px-8 lg:px-12"
-        >
-          <div className="mb-7 flex items-center gap-3">
-            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-amber-50 text-[#F59E0B]">
-              <TrendingUp className="h-5.5 w-5.5" />
-            </span>
-            <div>
-              <h2 className="font-display text-3xl font-extrabold text-[#0B1220]">
-                Trending Products
-              </h2>
-              <p className="text-sm text-slate-500">
-                Most popular picks across the Nexora marketplace
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 min-[520px]:grid-cols-2 lg:grid-cols-3">
-            {trendingProducts.slice(0, 3).map((product) => (
-              <ProductCard
-                key={`trend-${product.id}`}
-                product={product}
-                onAddToCart={handleAddToCart}
-                onQuickView={handleQuickView}
-                onToggleWishlist={handleToggleWishlist}
-              />
-            ))}
-          </div>
-        </section>
+        {/* Trending Products — Manual Horizontal Slider (4.5 visible on desktop) */}
+        <TrendingCarousel
+          products={trendingProducts}
+          onAddToCart={handleAddToCart}
+          onQuickView={handleQuickView}
+          onToggleWishlist={handleToggleWishlist}
+        />
 
         {/* Recommended for You */}
         <section
           aria-label="Recommended for You"
-          className="mx-auto max-w-[1600px] px-5 pt-18 sm:px-8 lg:px-12"
+          className="mx-auto max-w-[1680px] px-5 pt-18 sm:px-8 lg:px-10"
         >
           <div className="mb-7 flex items-center gap-3">
             <span className="grid h-11 w-11 place-items-center rounded-2xl bg-blue-50 text-[#2563EB]">
@@ -492,8 +471,8 @@ export default function App() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 min-[520px]:grid-cols-2 lg:grid-cols-3">
-            {recommendedProducts.slice(0, 3).map((product) => (
+          <div className="grid grid-cols-1 gap-5 min-[460px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            {recommendedProducts.map((product) => (
               <ProductCard
                 key={`rec-${product.id}`}
                 product={product}
@@ -509,7 +488,7 @@ export default function App() {
         {recentlyViewed.length > 0 && (
           <section
             aria-label="Recently Viewed"
-            className="mx-auto max-w-[1600px] px-5 pt-18 sm:px-8 lg:px-12"
+            className="mx-auto max-w-[1680px] px-5 pt-18 sm:px-8 lg:px-10"
           >
             <div className="mb-7 flex items-center gap-3">
               <span className="grid h-11 w-11 place-items-center rounded-2xl bg-slate-200/70 text-[#0B1220]">
@@ -525,7 +504,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 min-[520px]:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 min-[460px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
               {recentlyViewed.map((product) => (
                 <ProductCard
                   key={`recent-${product.id}`}
@@ -542,7 +521,7 @@ export default function App() {
         {/* Section 7: Customer Trust Strip */}
         <section
           aria-label="Customer Trust Guarantees"
-          className="mx-auto max-w-[1600px] px-5 pt-18 sm:px-8 lg:px-12"
+          className="mx-auto max-w-[1680px] px-5 pt-18 sm:px-8 lg:px-10"
         >
           <div className="grid gap-6 rounded-[30px] border border-slate-200/80 bg-white p-7 shadow-sm sm:grid-cols-2 lg:grid-cols-4 lg:p-10">
             {TRUST_ITEMS.map(({ icon: Icon, title, subtitle }) => (

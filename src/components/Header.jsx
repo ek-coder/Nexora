@@ -80,7 +80,7 @@ export function Header({
     <div className="sticky top-0 z-40">
       {/* Section 1: Slim Midnight Announcement Bar */}
       <div className="bg-[#0B1220] text-white">
-        <div className="mx-auto flex h-9.5 max-w-[1600px] items-center justify-center gap-3 px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto flex h-9.5 max-w-[1680px] items-center justify-center gap-3 px-5 sm:px-8 lg:px-10">
           <AnimatePresence mode="wait">
             <motion.button
               key={currentAnnouncement.id}
@@ -125,7 +125,7 @@ export function Header({
             : 'border-slate-200/70 bg-white/95 backdrop-blur-md'
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-[1600px] items-center gap-2 px-3 sm:h-18 sm:gap-5 sm:px-8 lg:gap-7 lg:px-12">
+        <div className="mx-auto flex h-16 max-w-[1680px] items-center gap-2 px-3 sm:h-18 sm:gap-5 sm:px-8 lg:gap-7 lg:px-10">
           {/* Mobile Trigger + Brand Logo */}
           <div className="flex items-center gap-2 sm:gap-3">
             <button

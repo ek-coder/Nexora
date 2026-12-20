@@ -3,8 +3,8 @@ import { CATEGORIES } from '../data/catalog';
 
 /* ==========================================================================
    CategoryGrid
-   Section 4: Bold photographic Shop by Category showcase cards with hover
-   zoom, active ring highlight, and mobile horizontal rail.
+   Section 4: Dramatic full-bleed dark studio photography category cards
+   with glowing color-tinted overlays, hover zoom, and live product counts.
    ========================================================================== */
 export function CategoryGrid({ activeCategory, onSelectCategory, products }) {
   const countFor = (name) =>
@@ -16,7 +16,7 @@ export function CategoryGrid({ activeCategory, onSelectCategory, products }) {
     <section
       id="categories"
       aria-label="Shop by Category"
-      className="mx-auto max-w-[1600px] scroll-mt-32 px-5 pt-14 sm:px-8 lg:px-12"
+      className="mx-auto max-w-[1680px] scroll-mt-32 px-5 pt-14 sm:px-8 lg:px-10"
     >
       <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -39,43 +39,43 @@ export function CategoryGrid({ activeCategory, onSelectCategory, products }) {
         )}
       </div>
 
-      {/* Horizontal scroll on mobile, generous bold showcase cards on desktop */}
+      {/* Horizontal scroll rail on mobile, bold 5-card photographic strip on desktop */}
       <div className="no-scrollbar -mx-5 flex gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 lg:grid-cols-5">
         {/* All Products Tile */}
         <button
           type="button"
           onClick={() => onSelectCategory('All', false)}
-          className={`group flex w-44 shrink-0 items-center gap-4 rounded-[26px] border p-4 text-left transition duration-200 sm:w-auto lg:flex-col lg:items-start lg:justify-between lg:p-5 ${
+          className={`group relative flex h-44 w-56 shrink-0 flex-col justify-between overflow-hidden rounded-[26px] p-5 text-left transition duration-300 sm:w-auto lg:h-48 ${
             activeCategory === 'All'
-              ? 'border-[#2563EB] bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] text-white shadow-lg shadow-[#2563EB]/25'
-              : 'border-slate-200/80 bg-white text-[#0B1220] shadow-xs hover:-translate-y-1 hover:border-slate-300 hover:shadow-lg'
+              ? 'bg-gradient-to-br from-[#2563EB] via-[#1D4ED8] to-[#0B1220] text-white shadow-xl shadow-[#2563EB]/25 ring-2 ring-[#2563EB]/40'
+              : 'bg-white text-[#0B1220] shadow-xs ring-1 ring-slate-200/80 hover:-translate-y-1 hover:shadow-xl'
           }`}
         >
           <span
-            className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl transition lg:h-16 lg:w-16 ${
+            className={`grid h-12 w-12 place-items-center rounded-2xl transition ${
               activeCategory === 'All'
-                ? 'bg-white/20 text-white'
+                ? 'bg-white/20 text-white backdrop-blur-xs'
                 : 'bg-[#F4F6FA] text-[#2563EB] group-hover:bg-blue-50'
             }`}
           >
-            <Grid2X2 className="h-7 w-7" />
+            <Grid2X2 className="h-6 w-6" />
           </span>
-          <div className="min-w-0 lg:mt-4">
-            <span className="block font-display text-lg font-extrabold">
+          <div>
+            <span className="block font-display text-xl font-extrabold">
               All Gear
             </span>
             <span
-              className={`mt-0.5 inline-flex items-center gap-1 text-xs font-medium ${
+              className={`mt-1 inline-flex items-center gap-1 text-xs font-semibold ${
                 activeCategory === 'All' ? 'text-blue-100' : 'text-slate-500'
               }`}
             >
-              {countFor('All')} products
+              {countFor('All')} flagship items
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
             </span>
           </div>
         </button>
 
-        {/* Individual Category Cards */}
+        {/* Full-Bleed Dark Studio Photographic Category Cards */}
         {CATEGORIES.map((category) => {
           const isActive = activeCategory === category.name;
           return (
@@ -83,38 +83,38 @@ export function CategoryGrid({ activeCategory, onSelectCategory, products }) {
               key={category.name}
               type="button"
               onClick={() => onSelectCategory(category.name)}
-              className={`group flex w-48 shrink-0 items-center gap-4 rounded-[26px] border bg-white p-3.5 text-left transition duration-200 sm:w-auto lg:flex-col lg:items-stretch lg:p-4 ${
+              className={`group relative flex h-44 w-60 shrink-0 flex-col justify-end overflow-hidden rounded-[26px] bg-[#0B1220] p-5 text-left text-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-2xl sm:w-auto lg:h-48 ${
                 isActive
-                  ? 'border-[#2563EB] shadow-lg shadow-[#2563EB]/15 ring-2 ring-[#2563EB]/20'
-                  : 'border-slate-200/80 shadow-xs hover:-translate-y-1 hover:border-slate-300 hover:shadow-xl hover:shadow-slate-900/8'
+                  ? 'ring-3 ring-[#2563EB] ring-offset-2 ring-offset-[#F4F6FA]'
+                  : 'ring-1 ring-white/10'
               }`}
             >
-              <div className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-[#F3F5F9] lg:aspect-[16/10] lg:h-auto lg:w-full">
-                <img
-                  src={category.image}
-                  alt={category.name}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-108"
-                />
-              </div>
-              <div className="flex min-w-0 items-end justify-between gap-2 lg:mt-3.5">
-                <div className="min-w-0">
-                  <span
-                    className={`block truncate font-display text-lg font-extrabold ${
-                      isActive ? 'text-[#2563EB]' : 'text-[#0B1220]'
-                    }`}
-                  >
+              <img
+                src={category.image}
+                alt={category.name}
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover object-right transition-transform duration-700 ease-out group-hover:scale-112"
+              />
+              <div
+                className={`absolute inset-0 bg-gradient-to-tr ${category.tint} transition-opacity duration-300 group-hover:opacity-85`}
+              />
+
+              <span className="absolute right-4 top-4 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-white ring-1 ring-white/25 backdrop-blur-sm">
+                {countFor(category.name)}
+              </span>
+
+              <div className="relative z-10 flex items-end justify-between gap-2">
+                <div>
+                  <span className="block font-display text-xl font-extrabold tracking-tight">
                     {category.name}
                   </span>
-                  <span className="block truncate text-xs font-medium text-slate-500">
-                    {category.tagline} · {countFor(category.name)}
+                  <span className="text-xs font-medium text-slate-200/90">
+                    {category.tagline}
                   </span>
                 </div>
-                <ArrowRight
-                  className={`hidden h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 lg:block ${
-                    isActive ? 'text-[#2563EB]' : 'text-slate-400'
-                  }`}
-                />
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-sm transition group-hover:bg-[#F59E0B] group-hover:text-[#0B1220] group-hover:ring-[#F59E0B]">
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </span>
               </div>
             </button>
           );

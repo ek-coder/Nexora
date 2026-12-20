@@ -73,7 +73,7 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
       onMouseLeave={() => setPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="mx-auto max-w-[1600px] px-5 pt-5 sm:px-8 sm:pt-7 lg:px-12"
+      className="mx-auto max-w-[1680px] px-5 pt-5 sm:px-8 sm:pt-7 lg:px-10"
     >
       <div className="relative overflow-hidden rounded-[32px] bg-[#0B1220] shadow-2xl shadow-slate-900/20">
         <div className="relative min-h-[500px] sm:min-h-[580px] lg:min-h-[680px] xl:min-h-[730px]">

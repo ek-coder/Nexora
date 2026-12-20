@@ -8,10 +8,18 @@ import {
   getDiscountPercent,
 } from '../utils/format';
 
+/* Category-specific studio spotlight tints to make every card thumbnail pop */
+const CATEGORY_BACKDROPS = {
+  Mobiles: 'from-[#EFF6FF] via-[#F4F6FA] to-[#DBEAFE]/70',
+  Laptops: 'from-[#EEF2FF] via-[#F4F6FA] to-[#E0E7FF]/70',
+  Audio: 'from-[#F1F5F9] via-[#E8EDF5] to-[#DBEAFE]/65',
+  Wearables: 'from-[#FFFBEB] via-[#F4F6FA] to-[#FEF3C7]/75',
+};
+
 /* ==========================================================================
    ProductCard
-   Vibrant, high-conversion card with amber discount pill, curated label,
-   5-star rating strip, free delivery cue, and Primary Blue Add to Cart CTA.
+   Vibrant, high-conversion card with rich studio-lit thumbnail backdrop,
+   amber discount pill, curated label, 5-star strip, and Primary Blue CTA.
    ========================================================================== */
 export function ProductCard({
   product,
@@ -50,19 +58,23 @@ export function ProductCard({
       transition={{ duration: 0.26 }}
       className="group flex h-full flex-col overflow-hidden rounded-[26px] border border-slate-200/75 bg-white shadow-xs transition duration-300 hover:-translate-y-1 hover:border-slate-300/90 hover:shadow-xl hover:shadow-slate-900/8"
     >
-      {/* Image Area */}
-      <div className="relative aspect-square overflow-hidden bg-[#F3F5F9]">
+      {/* Image Area with Subtle Category-Tinted Studio Spotlight */}
+      <div
+        className={`relative aspect-[4/3.8] overflow-hidden bg-gradient-to-br ${
+          CATEGORY_BACKDROPS[product.category] || 'from-[#F1F5F9] to-[#E2E8F0]'
+        }`}
+      >
         <button
           type="button"
           onClick={() => onQuickView(product)}
           aria-label={`Quick view ${product.name}`}
-          className="block h-full w-full"
+          className="block h-full w-full p-2"
         >
           <img
             src={product.image}
             alt={product.name}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-107"
+            className="h-full w-full rounded-[18px] object-cover shadow-xs transition-transform duration-500 ease-out group-hover:scale-106"
           />
         </button>
 
@@ -114,7 +126,7 @@ export function ProductCard({
       </div>
 
       {/* Content Area */}
-      <div className="flex flex-1 flex-col p-5.5 sm:p-6">
+      <div className="flex flex-1 flex-col p-4.5 sm:p-5">
         <div className="flex items-center justify-between gap-2 text-xs font-extrabold">
           <span className="uppercase tracking-wider text-[#2563EB]">
             {product.category}
@@ -140,7 +152,7 @@ export function ProductCard({
           onClick={() => onQuickView(product)}
           className="mt-1.5 text-left"
         >
-          <h3 className="line-clamp-1 font-display text-xl font-extrabold text-[#0B1220] transition group-hover:text-[#2563EB]">
+          <h3 className="line-clamp-1 font-display text-lg font-extrabold text-[#0B1220] transition group-hover:text-[#2563EB]">
             {product.name}
           </h3>
         </button>
@@ -172,7 +184,7 @@ export function ProductCard({
         {/* Price, Delivery Cue & Vibrant Primary Blue CTA */}
         <div className="mt-auto pt-4">
           <div className="flex flex-wrap items-baseline gap-2.5">
-            <span className="font-display text-[26px] font-extrabold leading-none text-[#0B1220]">
+            <span className="font-display text-2xl font-extrabold leading-none text-[#0B1220]">
               {formatINR(product.price)}
             </span>
             {product.originalPrice > product.price && (
@@ -192,7 +204,7 @@ export function ProductCard({
           <button
             type="button"
             onClick={handleAdd}
-            className={`mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-full text-[15px] font-bold text-white shadow-sm transition duration-200 active:scale-[0.98] ${
+            className={`mt-3.5 flex h-11 w-full items-center justify-center gap-2 rounded-full text-sm font-bold text-white shadow-sm transition duration-200 active:scale-[0.98] ${
               added
                 ? 'bg-emerald-600 shadow-emerald-600/20'
                 : 'bg-[#2563EB] shadow-[#2563EB]/25 hover:bg-[#1D4ED8]'

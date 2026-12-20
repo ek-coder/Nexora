@@ -38,7 +38,7 @@ export function DealBanner({
         className="pointer-events-none absolute -right-24 bottom-0 h-[360px] w-[360px] rounded-full bg-[#F59E0B]/12 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
+      <div className="relative mx-auto max-w-[1680px] px-5 sm:px-8 lg:px-10">
         {/* Section Heading */}
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -142,9 +142,9 @@ export function DealBanner({
           </div>
         </div>
 
-        {/* 3 Generous, Full-Size Secondary Deal Cards */}
-        <div className="mt-7 grid grid-cols-1 gap-6 min-[560px]:grid-cols-2 lg:grid-cols-3">
-          {rest.slice(0, 3).map((product) => (
+        {/* 4 Full-Size Secondary Deal Cards */}
+        <div className="mt-7 grid grid-cols-1 gap-5 min-[520px]:grid-cols-2 lg:grid-cols-4">
+          {rest.slice(0, 4).map((product) => (
             <ProductCard
               key={`deal-${product.id}`}
               product={product}
