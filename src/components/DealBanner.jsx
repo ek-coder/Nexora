@@ -27,7 +27,7 @@ export function DealBanner({
     <section
       id="featured-deals"
       aria-label="Featured Deals"
-      className="relative mt-18 scroll-mt-36 overflow-hidden bg-[#0B1220] py-18 lg:py-22"
+      className="relative mt-12 scroll-mt-28 overflow-hidden bg-[#0B1220] py-12 lg:py-14"
     >
       <div
         aria-hidden="true"
@@ -38,15 +38,15 @@ export function DealBanner({
         className="pointer-events-none absolute -right-24 bottom-0 h-[360px] w-[360px] rounded-full bg-[#F59E0B]/12 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-[1680px] px-5 sm:px-8 lg:px-10">
+      <div className="relative mx-auto max-w-[1520px] px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#F59E0B]">
+            <p className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#F59E0B]">
               <Tag className="h-3.5 w-3.5" />
               Featured Deals
             </p>
-            <h2 className="mt-1.5 font-display text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
+            <h2 className="mt-1 font-display text-2xl font-extrabold text-white sm:text-3xl lg:text-4xl">
               Deal of the Day
             </h2>
           </div>
@@ -61,27 +61,27 @@ export function DealBanner({
         </div>
 
         {/* Grand Horizontal Deal of the Day Spotlight Card */}
-        <div className="group grid items-center gap-8 overflow-hidden rounded-[32px] bg-gradient-to-br from-[#2563EB] via-[#1D4ED8] to-[#0F172A] p-7 text-white shadow-2xl ring-1 ring-white/15 sm:p-10 lg:grid-cols-12 lg:p-12">
+        <div className="group grid items-center gap-6 overflow-hidden rounded-[26px] bg-gradient-to-br from-[#2563EB] via-[#1D4ED8] to-[#0F172A] p-6 text-white shadow-2xl ring-1 ring-white/15 sm:p-8 lg:grid-cols-12 lg:p-9">
           <div className="lg:col-span-7">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F59E0B] px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0B1220]">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F59E0B] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0B1220]">
                 <Sparkles className="h-3.5 w-3.5" />
                 {spotlight.dealTag || 'Deal of the Day'}
               </span>
-              <span className="rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-bold text-white ring-1 ring-white/25">
+              <span className="rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold text-white ring-1 ring-white/25">
                 Save {formatINR(savingsAmount)} ({spotlightDiscount}% OFF)
               </span>
             </div>
 
-            <h3 className="mt-5 font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+            <h3 className="mt-4 font-display text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl lg:text-4xl">
               {spotlight.name}
             </h3>
-            <p className="mt-3 max-w-xl text-base leading-relaxed text-blue-100/95 sm:text-lg">
+            <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-blue-100/95 sm:text-base">
               {spotlight.description}
             </p>
 
             {/* Quick Spec Highlights */}
-            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-blue-100">
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-medium text-blue-100 sm:text-sm">
               <span className="inline-flex items-center gap-1.5">
                 <Check className="h-4 w-4 text-[#FCD34D]" />
                 {spotlight.subtitle}
@@ -97,28 +97,28 @@ export function DealBanner({
             </div>
 
             {/* Price & Big CTAs */}
-            <div className="mt-7 flex flex-wrap items-baseline gap-3.5">
-              <span className="font-display text-4xl font-extrabold text-white sm:text-5xl">
+            <div className="mt-5 flex flex-wrap items-baseline gap-3">
+              <span className="font-display text-3xl font-extrabold text-white sm:text-4xl">
                 {formatINR(spotlight.price)}
               </span>
-              <span className="text-xl text-blue-200/80 line-through">
+              <span className="text-lg text-blue-200/80 line-through">
                 {formatINR(spotlight.originalPrice)}
               </span>
             </div>
 
-            <div className="mt-7 flex flex-wrap gap-3.5">
+            <div className="mt-5 flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => onAddToCart(spotlight)}
-                className="inline-flex items-center gap-2 rounded-full bg-[#F59E0B] px-7 py-4 text-base font-extrabold text-[#0B1220] shadow-xl transition hover:bg-[#FBBF24]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#F59E0B] px-6 py-3 text-sm font-extrabold text-[#0B1220] shadow-lg transition hover:bg-[#FBBF24]"
               >
                 Shop Now
-                <ArrowRight className="h-4.5 w-4.5" />
+                <ArrowRight className="h-4 w-4" />
               </button>
               <button
                 type="button"
                 onClick={() => onQuickView(spotlight)}
-                className="rounded-full bg-white/15 px-6 py-4 text-base font-bold text-white ring-1 ring-white/25 backdrop-blur-sm transition hover:bg-white/25"
+                className="rounded-full bg-white/15 px-5 py-3 text-sm font-bold text-white ring-1 ring-white/25 backdrop-blur-sm transition hover:bg-white/25"
               >
                 View Full Specs
               </button>
@@ -130,20 +130,20 @@ export function DealBanner({
               type="button"
               onClick={() => onQuickView(spotlight)}
               aria-label={`Quick view ${spotlight.name}`}
-              className="overflow-hidden rounded-[28px] bg-white p-4 shadow-2xl transition-transform duration-500 group-hover:scale-[1.03] sm:p-5"
+              className="overflow-hidden rounded-[22px] bg-white p-3.5 shadow-2xl transition-transform duration-500 group-hover:scale-[1.03]"
             >
               <img
                 src={spotlight.image}
                 alt={spotlight.name}
                 loading="lazy"
-                className="h-64 w-64 rounded-2xl object-cover sm:h-72 sm:w-72 lg:h-80 lg:w-80"
+                className="h-52 w-52 rounded-2xl object-cover sm:h-60 sm:w-60 lg:h-64 lg:w-64"
               />
             </button>
           </div>
         </div>
 
         {/* 4 Full-Size Secondary Deal Cards */}
-        <div className="mt-7 grid grid-cols-1 gap-5 min-[520px]:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-5 grid grid-cols-1 gap-4 min-[520px]:grid-cols-2 lg:grid-cols-4">
           {rest.slice(0, 4).map((product) => (
             <ProductCard
               key={`deal-${product.id}`}

@@ -16,14 +16,14 @@ export function CategoryGrid({ activeCategory, onSelectCategory, products }) {
     <section
       id="categories"
       aria-label="Shop by Category"
-      className="mx-auto max-w-[1680px] scroll-mt-36 px-5 pt-14 sm:px-8 lg:px-10"
+      className="mx-auto max-w-[1520px] scroll-mt-28 px-4 pt-10 sm:px-6 lg:px-8"
     >
-      <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#2563EB]">
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#2563EB]">
             Browse Essentials
           </p>
-          <h2 className="mt-1.5 font-display text-3xl font-extrabold text-[#0B1220] sm:text-4xl">
+          <h2 className="mt-1 font-display text-2xl font-extrabold text-[#0B1220] sm:text-3xl">
             Shop by Category
           </h2>
         </div>
@@ -40,12 +40,12 @@ export function CategoryGrid({ activeCategory, onSelectCategory, products }) {
       </div>
 
       {/* Horizontal scroll rail on mobile, bold 5-card photographic strip on desktop */}
-      <div className="no-scrollbar -mx-5 flex gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 md:grid-cols-3 lg:grid-cols-6">
+      <div className="no-scrollbar -mx-4 flex gap-3.5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 md:grid-cols-3 lg:grid-cols-6">
         {/* All Products Tile */}
         <button
           type="button"
           onClick={() => onSelectCategory('All', false)}
-          className={`group relative flex h-44 w-56 shrink-0 flex-col justify-between overflow-hidden rounded-[26px] p-5 text-left transition duration-300 sm:w-auto lg:h-48 ${
+          className={`group relative flex h-36 w-48 shrink-0 flex-col justify-between overflow-hidden rounded-[22px] p-4 text-left transition duration-300 sm:w-auto lg:h-40 ${
             activeCategory === 'All'
               ? 'bg-gradient-to-br from-[#2563EB] via-[#1D4ED8] to-[#0B1220] text-white shadow-xl shadow-[#2563EB]/25 ring-2 ring-[#2563EB]/40'
               : 'bg-white text-[#0B1220] shadow-xs ring-1 ring-slate-200/80 hover:-translate-y-1 hover:shadow-xl'
@@ -83,7 +83,7 @@ export function CategoryGrid({ activeCategory, onSelectCategory, products }) {
               key={category.name}
               type="button"
               onClick={() => onSelectCategory(category.name)}
-              className={`group relative flex h-44 w-60 shrink-0 flex-col justify-end overflow-hidden rounded-[26px] bg-[#0B1220] p-5 text-left text-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-2xl sm:w-auto lg:h-48 ${
+              className={`group relative flex h-36 w-52 shrink-0 flex-col justify-end overflow-hidden rounded-[22px] bg-[#0B1220] p-4 text-left text-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:w-auto lg:h-40 ${
                 isActive
                   ? 'ring-3 ring-[#2563EB] ring-offset-2 ring-offset-[#F4F6FA]'
                   : 'ring-1 ring-white/10'

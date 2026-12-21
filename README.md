@@ -2,6 +2,9 @@
 
 A modern electronics and lifestyle marketplace built with **React**, **Vite**, **Tailwind CSS v4**, **Lucide React**, and **Motion**.
 
+**[Live Demo — nexora-livid-one.vercel.app](https://nexora-livid-one.vercel.app/)**
+
+[![Live on Vercel](https://img.shields.io/badge/Live_Site-nexora--livid--one.vercel.app-0B1220?style=flat&logo=vercel)](https://nexora-livid-one.vercel.app/)
 ![Design System](https://img.shields.io/badge/Palette-Midnight_%230B1220_%7C_Blue_%232563EB_%7C_Amber_%23F59E0B-0B1220)
 ![Products](https://img.shields.io/badge/Catalogue-32_Products_·_5_Categories-2563EB)
 ![Stack](https://img.shields.io/badge/React_19-Vite_6_·_Tailwind_v4-F59E0B)

@@ -323,18 +323,18 @@ export default function App() {
         <section
           id="catalogue"
           aria-label="Product Catalogue"
-          className="mx-auto max-w-[1680px] scroll-mt-36 px-5 pt-18 sm:px-8 lg:px-10"
+          className="mx-auto max-w-[1520px] scroll-mt-28 px-4 pt-12 sm:px-6 lg:px-8"
         >
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#2563EB]">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#2563EB]">
                 {activeCollection
                   ? `Collection · ${activeCollection}`
                   : activeCategory === 'All'
                     ? 'The Full Range'
                     : `Category · ${activeCategory}`}
               </p>
-              <h2 className="mt-1.5 font-display text-3xl font-extrabold text-[#0B1220] sm:text-4xl">
+              <h2 className="mt-1 font-display text-2xl font-extrabold text-[#0B1220] sm:text-3xl">
                 {searchQuery.trim()
                   ? `Results for "${searchQuery.trim()}"`
                   : activeCollection ||
@@ -363,7 +363,7 @@ export default function App() {
           />
 
           {filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-1 gap-5 min-[460px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 min-[460px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
               {filteredProducts.map((product) => (
                 <ProductCard
                   key={product.id}
@@ -401,24 +401,24 @@ export default function App() {
         <section
           id="collections"
           aria-label="Shop by Collection"
-          className="mx-auto max-w-[1680px] scroll-mt-36 px-5 pt-18 sm:px-8 lg:px-10"
+          className="mx-auto max-w-[1520px] scroll-mt-28 px-4 pt-12 sm:px-6 lg:px-8"
         >
-          <div className="mb-7">
-            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#2563EB]">
+          <div className="mb-5">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#2563EB]">
               Curated For You
             </p>
-            <h2 className="mt-1.5 font-display text-3xl font-extrabold text-[#0B1220] sm:text-4xl">
+            <h2 className="mt-1 font-display text-2xl font-extrabold text-[#0B1220] sm:text-3xl">
               Shop by Collection
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {COLLECTIONS.map((col) => (
               <button
                 key={col.name}
                 type="button"
                 onClick={() => handleSelectCollection(col.name)}
-                className={`group relative flex h-72 flex-col justify-end overflow-hidden rounded-[28px] bg-[#0B1220] p-8 text-left text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-2xl lg:h-80 ${col.span}`}
+                className={`group relative flex h-56 flex-col justify-end overflow-hidden rounded-[24px] bg-[#0B1220] p-6 text-left text-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl lg:h-64 ${col.span}`}
               >
                 <img
                   src={col.banner || col.image}
@@ -454,24 +454,24 @@ export default function App() {
         {/* Recommended for You */}
         <section
           aria-label="Recommended for You"
-          className="mx-auto max-w-[1680px] px-5 pt-18 sm:px-8 lg:px-10"
+          className="mx-auto max-w-[1520px] px-4 pt-12 sm:px-6 lg:px-8"
         >
-          <div className="mb-7 flex items-center gap-3">
-            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-blue-50 text-[#2563EB]">
-              <Sparkles className="h-5.5 w-5.5" />
+          <div className="mb-5 flex items-center gap-3">
+            <span className="grid h-10 w-10 place-items-center rounded-2xl bg-blue-50 text-[#2563EB]">
+              <Sparkles className="h-5 w-5" />
             </span>
             <div>
-              <h2 className="font-display text-3xl font-extrabold text-[#0B1220]">
+              <h2 className="font-display text-2xl font-extrabold text-[#0B1220] sm:text-3xl">
                 Recommended for You
               </h2>
-              <p className="text-sm text-slate-500">
+              <p className="text-xs text-slate-500 sm:text-sm">
                 Tailored to your recently explored categories (
                 {exploredCategories.join(', ')})
               </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 min-[460px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 min-[460px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {recommendedProducts.map((product) => (
               <ProductCard
                 key={`rec-${product.id}`}
@@ -488,23 +488,23 @@ export default function App() {
         {recentlyViewed.length > 0 && (
           <section
             aria-label="Recently Viewed"
-            className="mx-auto max-w-[1680px] px-5 pt-18 sm:px-8 lg:px-10"
+            className="mx-auto max-w-[1520px] px-4 pt-12 sm:px-6 lg:px-8"
           >
-            <div className="mb-7 flex items-center gap-3">
-              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-slate-200/70 text-[#0B1220]">
-                <Clock className="h-5.5 w-5.5" />
+            <div className="mb-5 flex items-center gap-3">
+              <span className="grid h-10 w-10 place-items-center rounded-2xl bg-slate-200/70 text-[#0B1220]">
+                <Clock className="h-5 w-5" />
               </span>
               <div>
-                <h2 className="font-display text-3xl font-extrabold text-[#0B1220]">
+                <h2 className="font-display text-2xl font-extrabold text-[#0B1220] sm:text-3xl">
                   Recently Viewed
                 </h2>
-                <p className="text-sm text-slate-500">
+                <p className="text-xs text-slate-500 sm:text-sm">
                   Pick up right where you left off
                 </p>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 min-[460px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 min-[460px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
               {recentlyViewed.map((product) => (
                 <ProductCard
                   key={`recent-${product.id}`}
@@ -521,9 +521,9 @@ export default function App() {
         {/* Section 7: Customer Trust Strip */}
         <section
           aria-label="Customer Trust Guarantees"
-          className="mx-auto max-w-[1680px] px-5 pt-18 sm:px-8 lg:px-10"
+          className="mx-auto max-w-[1520px] px-4 pt-12 sm:px-6 lg:px-8"
         >
-          <div className="grid gap-6 rounded-[30px] border border-slate-200/80 bg-white p-7 shadow-sm sm:grid-cols-2 lg:grid-cols-4 lg:p-10">
+          <div className="grid gap-5 rounded-[26px] border border-slate-200/80 bg-white p-6 shadow-sm sm:grid-cols-2 lg:grid-cols-4 lg:p-8">
             {TRUST_ITEMS.map(({ icon: Icon, title, subtitle }) => (
               <div key={title} className="flex items-center gap-4">
                 <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[#F4F6FA] text-[#2563EB]">

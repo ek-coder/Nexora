@@ -57,10 +57,10 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
       onMouseLeave={() => setPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="mx-auto max-w-[1680px] px-5 pt-5 sm:px-8 sm:pt-7 lg:px-10"
+      className="mx-auto max-w-[1520px] px-4 pt-3 sm:px-6 sm:pt-4 lg:px-8"
     >
-      <div className="relative overflow-hidden rounded-[32px] bg-[#0B1220] shadow-2xl shadow-slate-900/20">
-        <div className="relative min-h-[500px] sm:min-h-[580px] lg:min-h-[680px] xl:min-h-[730px]">
+      <div className="relative overflow-hidden rounded-[26px] bg-[#0B1220] shadow-xl shadow-slate-900/18 sm:rounded-[30px]">
+        <div className="relative h-[440px] sm:h-[490px] lg:h-[min(calc(100svh-140px),560px)] xl:h-[min(calc(100svh-140px),600px)]">
           <AnimatePresence mode="wait">
             <motion.div
               key={slide.id}
@@ -107,7 +107,7 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
           </AnimatePresence>
 
           {/* Foreground Copy & CTA */}
-          <div className="relative z-10 flex min-h-[500px] flex-col justify-end px-7 pb-20 pt-14 sm:min-h-[580px] sm:justify-center sm:px-14 sm:pb-14 lg:min-h-[680px] lg:px-20 xl:min-h-[730px] xl:px-24">
+          <div className="relative z-10 flex h-full flex-col justify-end px-6 pb-16 pt-10 sm:justify-center sm:px-12 sm:pb-12 lg:px-16 xl:px-20">
             <AnimatePresence mode="wait">
               <motion.div
                 key={slide.id}
@@ -127,27 +127,27 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
                   </span>
                 </div>
 
-                <h1 className="font-display text-4xl font-extrabold leading-[1.03] tracking-tight text-white sm:text-6xl lg:text-7xl xl:text-[5rem]">
+                <h1 className="font-display text-3xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[3.5rem] xl:text-6xl">
                   {slide.title}
                 </h1>
-                <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg lg:text-xl">
+                <p className="mt-4 max-w-lg text-sm leading-relaxed text-slate-300 sm:text-base lg:text-[17px]">
                   {slide.subtitle}
                 </p>
 
-                <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                <div className="mt-6 flex flex-wrap items-center gap-3">
                   <button
                     type="button"
                     onClick={() => onExploreSlide(slide)}
-                    className="group inline-flex items-center gap-2 rounded-full bg-[#2563EB] px-7 py-4 text-base font-bold text-white shadow-xl shadow-[#2563EB]/35 transition hover:bg-[#1D4ED8]"
+                    className="group inline-flex items-center gap-2 rounded-full bg-[#2563EB] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-[#2563EB]/30 transition hover:bg-[#1D4ED8] sm:px-7 sm:py-3.5 sm:text-[15px]"
                   >
                     {slide.ctaLabel}
-                    <ArrowRight className="h-4.5 w-4.5 transition-transform group-hover:translate-x-0.5" />
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </button>
                   {slide.featuredProductId && (
                     <button
                       type="button"
                       onClick={() => onQuickViewById(slide.featuredProductId)}
-                      className="inline-flex items-center gap-2 rounded-full bg-white/10 px-6 py-4 text-base font-semibold text-white ring-1 ring-white/25 backdrop-blur-sm transition hover:bg-white/20"
+                      className="inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-3 text-sm font-semibold text-white ring-1 ring-white/25 backdrop-blur-sm transition hover:bg-white/20 sm:px-6 sm:py-3.5 sm:text-[15px]"
                     >
                       Quick View
                     </button>
@@ -179,7 +179,7 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
 
           {/* Pagination Indicators */}
           <div
-            className="absolute bottom-7 left-7 z-20 flex items-center gap-2 sm:left-14 lg:left-20 xl:left-24"
+            className="absolute bottom-6 left-6 z-20 flex items-center gap-2 sm:left-12 lg:left-16 xl:left-20"
             role="tablist"
             aria-label="Hero slides"
           >

@@ -80,7 +80,7 @@ export function Header({
     <div className="sticky top-0 z-40">
       {/* Section 1: Slim Midnight Announcement Bar */}
       <div className="bg-[#0B1220] text-white">
-        <div className="mx-auto flex h-9.5 max-w-[1680px] items-center justify-center gap-3 px-5 sm:px-8 lg:px-10">
+        <div className="mx-auto flex h-9 max-w-[1520px] items-center justify-center gap-3 px-4 sm:px-6 lg:px-8">
           <AnimatePresence mode="wait">
             <motion.button
               key={currentAnnouncement.id}
@@ -125,7 +125,7 @@ export function Header({
             : 'border-slate-200/80 bg-white/90 backdrop-blur-xl backdrop-saturate-150'
         }`}
       >
-        <div className="mx-auto flex h-17 max-w-[1680px] items-center gap-2 px-3 sm:h-20 sm:gap-5 sm:px-8 lg:gap-8 lg:px-10">
+        <div className="mx-auto flex h-15.5 max-w-[1520px] items-center gap-2 px-3 sm:h-17 sm:gap-5 sm:px-6 lg:gap-7 lg:px-8">
           {/* Mobile Trigger + Brand Logo */}
           <div className="flex items-center gap-2 sm:gap-3">
             <button
@@ -175,7 +175,7 @@ export function Header({
                 type="button"
                 onClick={() => setMegaOpen((prev) => !prev)}
                 aria-expanded={megaOpen}
-                className="flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[15px] font-semibold text-[#0B1220] transition hover:bg-[#F4F6FA] hover:text-[#2563EB]"
+                className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-[#0B1220] transition hover:bg-[#F4F6FA] hover:text-[#2563EB]"
               >
                 All Categories
                 <ChevronDown
@@ -257,7 +257,7 @@ export function Header({
                       ? onSelectCategory(link.value)
                       : onScrollToSection(link.value)
                   }
-                  className={`flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[15px] font-semibold transition ${
+                  className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold transition ${
                     isActive
                       ? 'bg-blue-50 text-[#2563EB]'
                       : link.accent
@@ -293,7 +293,7 @@ export function Header({
               type="button"
               onClick={onOpenWishlist}
               aria-label={`Open wishlist (${wishlistCount} saved)`}
-              className="relative grid h-9 w-9 place-items-center rounded-full text-[#0B1220] transition hover:bg-[#F4F6FA] sm:h-11 sm:w-11"
+              className="relative grid h-9 w-9 place-items-center rounded-full text-[#0B1220] transition hover:bg-[#F4F6FA] sm:h-10 sm:w-10"
             >
               <Heart className="h-5 w-5" />
               {wishlistCount > 0 && (
@@ -307,7 +307,7 @@ export function Header({
               type="button"
               onClick={onOpenCart}
               aria-label={`Open cart (${itemCount} items)`}
-              className="relative flex h-9.5 items-center gap-1.5 rounded-full bg-[#0B1220] px-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#2563EB] sm:h-11 sm:gap-2.5 sm:px-4.5"
+              className="relative flex h-9.5 items-center gap-1.5 rounded-full bg-[#0B1220] px-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#2563EB] sm:h-10 sm:gap-2 sm:px-4"
             >
               <ShoppingBag className="h-4.5 w-4.5" />
               <span className="hidden sm:inline">Cart</span>

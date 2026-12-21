@@ -14,7 +14,7 @@ export function SearchBar({
   onQueryChange,
   onSelectProduct,
   onSubmitSearch,
-  placeholder = 'Search phones, laptops, audio...',
+  placeholder = 'Search products...',
   autoFocus = false,
   className = '',
 }) {
@@ -75,7 +75,7 @@ export function SearchBar({
             }}
             placeholder={placeholder}
             aria-label="Search products"
-            className="h-12 w-full rounded-full border border-slate-300/90 bg-slate-100/95 pl-11.5 pr-11 text-sm font-medium text-[#0B1220] placeholder-slate-500 shadow-xs outline-none transition duration-200 hover:border-slate-400/90 hover:bg-white focus:border-[#2563EB] focus:bg-white focus:shadow-sm focus:ring-4 focus:ring-[#2563EB]/15"
+            className="h-10.5 w-full rounded-full border border-slate-300/90 bg-slate-100/95 pl-11 pr-10 text-sm font-medium text-[#0B1220] placeholder-slate-500 shadow-xs outline-none transition duration-200 hover:border-slate-400/90 hover:bg-white focus:border-[#2563EB] focus:bg-white focus:shadow-sm focus:ring-4 focus:ring-[#2563EB]/15"
           />
           {query && (
             <button

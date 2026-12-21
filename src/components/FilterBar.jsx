@@ -47,7 +47,7 @@ function CustomSelect({ label, icon: Icon, value, options, onChange, align = 'le
         onClick={() => setOpen((prev) => !prev)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className={`flex h-11.5 items-center gap-2 rounded-full border bg-white px-4.5 text-sm font-semibold transition ${
+        className={`flex h-10 items-center gap-2 rounded-full border bg-white px-4 text-sm font-semibold transition ${
           open
             ? 'border-[#2563EB] text-[#2563EB] ring-4 ring-[#2563EB]/10'
             : 'border-slate-200/90 text-[#0B1220] shadow-xs hover:border-slate-300 hover:bg-slate-50/70'
@@ -174,7 +174,7 @@ export function FilterBar({
               key={name}
               type="button"
               onClick={() => onSelectCategory(name, false)}
-              className={`shrink-0 rounded-full px-5.5 py-2.5 text-sm font-bold transition duration-200 ${
+              className={`shrink-0 rounded-full px-4.5 py-2 text-sm font-bold transition duration-200 ${
                 isActive
                   ? 'bg-[#2563EB] text-white shadow-md shadow-[#2563EB]/25'
                   : 'border border-slate-200/80 bg-white text-slate-700 hover:border-[#2563EB]/40 hover:text-[#2563EB]'
@@ -192,7 +192,7 @@ export function FilterBar({
       </div>
 
       {/* Row 2: Elevated Toolbar (Budget Segmented Control + Custom Dropdowns) */}
-      <div className="flex flex-col gap-4 rounded-[26px] border border-slate-200/80 bg-white p-4 shadow-sm lg:flex-row lg:items-center lg:justify-between lg:px-5 lg:py-4">
+      <div className="flex flex-col gap-3 rounded-[22px] border border-slate-200/80 bg-white p-3 shadow-sm lg:flex-row lg:items-center lg:justify-between lg:px-4 lg:py-3">
         {/* Segmented Budget Selector */}
         <div className="no-scrollbar flex items-center gap-1 overflow-x-auto rounded-2xl bg-[#F4F6FA] p-1.5">
           {PRICE_TIERS.map((tier) => {

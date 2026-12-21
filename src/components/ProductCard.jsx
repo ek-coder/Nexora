@@ -61,7 +61,7 @@ export function ProductCard({
     >
       {/* Image Area with Subtle Category-Tinted Studio Spotlight */}
       <div
-        className={`relative aspect-[4/3.8] overflow-hidden bg-gradient-to-br ${
+        className={`relative aspect-[4/3.1] overflow-hidden bg-gradient-to-br ${
           CATEGORY_BACKDROPS[product.category] || 'from-[#F1F5F9] to-[#E2E8F0]'
         }`}
       >
@@ -127,8 +127,8 @@ export function ProductCard({
       </div>
 
       {/* Content Area */}
-      <div className="flex flex-1 flex-col p-4.5 sm:p-5">
-        <div className="flex items-center justify-between gap-2 text-xs font-extrabold">
+      <div className="flex flex-1 flex-col p-4">
+        <div className="flex items-center justify-between gap-2 text-[11px] font-extrabold">
           <span className="uppercase tracking-wider text-[#2563EB]">
             {product.category}
           </span>
@@ -153,16 +153,16 @@ export function ProductCard({
           onClick={() => onQuickView(product)}
           className="mt-1.5 text-left"
         >
-          <h3 className="line-clamp-1 font-display text-lg font-extrabold text-[#0B1220] transition group-hover:text-[#2563EB]">
+          <h3 className="line-clamp-1 font-display text-[17px] font-extrabold text-[#0B1220] transition group-hover:text-[#2563EB]">
             {product.name}
           </h3>
         </button>
-        <p className="mt-1 line-clamp-1 text-sm text-slate-500">
+        <p className="mt-0.5 line-clamp-1 text-[13px] text-slate-500">
           {product.subtitle}
         </p>
 
         {/* Full 5-Star Rating Strip */}
-        <div className="mt-3 flex items-center gap-2 text-sm">
+        <div className="mt-2 flex items-center gap-1.5 text-xs">
           <div
             className="flex items-center gap-0.5"
             aria-label={`Rated ${product.rating} out of 5`}
@@ -170,7 +170,7 @@ export function ProductCard({
             {[1, 2, 3, 4, 5].map((star) => (
               <Star
                 key={star}
-                className={`h-4 w-4 ${
+                className={`h-3.5 w-3.5 ${
                   star <= Math.round(product.rating)
                     ? 'fill-[#F59E0B] text-[#F59E0B]'
                     : 'fill-slate-200 text-slate-200'
@@ -183,21 +183,21 @@ export function ProductCard({
         </div>
 
         {/* Price, Delivery Cue & Vibrant Primary Blue CTA */}
-        <div className="mt-auto pt-4">
-          <div className="flex flex-wrap items-baseline gap-2.5">
-            <span className="font-display text-2xl font-extrabold leading-none text-[#0B1220]">
+        <div className="mt-auto pt-3">
+          <div className="flex flex-wrap items-baseline gap-2">
+            <span className="font-display text-xl font-extrabold leading-none text-[#0B1220]">
               {formatINR(product.price)}
             </span>
             {product.originalPrice > product.price && (
-              <span className="text-sm font-medium text-slate-400 line-through">
+              <span className="text-xs font-medium text-slate-400 line-through">
                 {formatINR(product.originalPrice)}
               </span>
             )}
           </div>
 
           {isFreeDelivery && (
-            <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600">
-              <Truck className="h-4 w-4" />
+            <p className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600">
+              <Truck className="h-3.5 w-3.5" />
               Free delivery
             </p>
           )}
@@ -205,7 +205,7 @@ export function ProductCard({
           <button
             type="button"
             onClick={handleAdd}
-            className={`mt-3.5 flex h-11 w-full items-center justify-center gap-2 rounded-full text-sm font-bold text-white shadow-sm transition duration-200 active:scale-[0.98] ${
+            className={`mt-3 flex h-10 w-full items-center justify-center gap-1.5 rounded-full text-sm font-bold text-white shadow-sm transition duration-200 active:scale-[0.98] ${
               added
                 ? 'bg-emerald-600 shadow-emerald-600/20'
                 : 'bg-[#2563EB] shadow-[#2563EB]/25 hover:bg-[#1D4ED8]'

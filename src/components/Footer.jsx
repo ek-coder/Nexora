@@ -9,7 +9,7 @@ import { NexoraLogo } from './NexoraLogo';
 export function Footer({ onSelectCategory, onOpenInfo, onScrollToSection }) {
   return (
     <footer className="mt-20 bg-[#0B1220] pb-24 text-slate-300 md:pb-0">
-      <div className="mx-auto max-w-[1680px] px-5 py-16 sm:px-8 lg:px-10">
+      <div className="mx-auto max-w-[1520px] px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-1">

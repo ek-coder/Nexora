@@ -64,7 +64,7 @@ export function TrendingCarousel({
     <section
       id="trending"
       aria-label="Trending Products"
-      className="mx-auto max-w-[1680px] scroll-mt-36 px-5 pt-18 sm:px-8 lg:px-10"
+      className="mx-auto max-w-[1520px] scroll-mt-28 px-4 pt-12 sm:px-6 lg:px-8"
     >
       {/* Header + Manual Left / Right Controls */}
       <div className="mb-7 flex items-end justify-between gap-4">
@@ -76,7 +76,7 @@ export function TrendingCarousel({
             <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#F59E0B]">
               Hot Right Now
             </p>
-            <h2 className="mt-0.5 font-display text-3xl font-extrabold text-[#0B1220] sm:text-4xl">
+            <h2 className="mt-0.5 font-display text-2xl font-extrabold text-[#0B1220] sm:text-3xl">
               Trending Products
             </h2>
           </div>
@@ -112,12 +112,12 @@ export function TrendingCarousel({
         onMouseMove={handleMouseMove}
         onMouseUp={endDrag}
         onMouseLeave={endDrag}
-        className="no-scrollbar -mx-5 flex cursor-grab snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 active:cursor-grabbing sm:-mx-8 sm:gap-5 sm:px-8 lg:mx-0 lg:px-0"
+        className="no-scrollbar -mx-4 flex cursor-grab snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 active:cursor-grabbing sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0"
       >
         {products.map((product) => (
           <div
             key={`trend-${product.id}`}
-            className="w-[74%] shrink-0 snap-start sm:w-[40%] md:w-[32%] lg:w-[calc((100%-5rem)/4.5)]"
+            className="w-[74%] shrink-0 snap-start sm:w-[40%] md:w-[32%] lg:w-[calc((100%-4rem)/4.5)]"
           >
             <ProductCard
               product={product}
