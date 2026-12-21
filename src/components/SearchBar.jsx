@@ -95,7 +95,7 @@ export function SearchBar({
       {/* Live Suggestions Dropdown */}
       {showDropdown && (
         <div
-          className="animate-fade-in absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-2xl shadow-slate-900/15 md:bg-white/95 md:backdrop-blur-xl"
+          className="animate-fade-in absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-2xl shadow-slate-900/15"
         >
             {suggestions.length > 0 ? (
               <>
@@ -110,6 +110,10 @@ export function SearchBar({
                         <img
                           src={product.image}
                           alt={product.name}
+                          width="48"
+                          height="48"
+                          loading="lazy"
+                          decoding="async"
                           className="h-12 w-12 shrink-0 rounded-xl bg-[#F4F6FA] object-cover"
                         />
                         <div className="min-w-0 flex-1">

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 import {
   ChevronDown,
   Heart,
@@ -24,6 +24,68 @@ const NAV_LINKS = [
   { label: 'Deals', type: 'scroll', value: 'featured-deals', accent: true },
 ];
 
+/* Isolated ticker component so 4.5s rotations never re-render Header/SearchBar */
+const AnnouncementBar = memo(function AnnouncementBar({
+  onSelectCategory,
+  onScrollToSection,
+}) {
+  const [tickerIdx, setTickerIdx] = useState(0);
+  const [tickerPaused, setTickerPaused] = useState(false);
+
+  useEffect(() => {
+    if (tickerPaused) return;
+    const timer = setInterval(() => {
+      if (document.hidden) return;
+      setTickerIdx((prev) => (prev + 1) % ANNOUNCEMENTS.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [tickerPaused]);
+
+  const currentAnnouncement = ANNOUNCEMENTS[tickerIdx];
+
+  const handleAnnouncementClick = () => {
+    if (currentAnnouncement.action.type === 'category') {
+      onSelectCategory(currentAnnouncement.action.value);
+    } else {
+      onScrollToSection(currentAnnouncement.action.target);
+    }
+  };
+
+  return (
+    <div className="bg-[#0B1220] text-white">
+      <div className="mx-auto flex h-9 max-w-[1520px] items-center justify-center gap-3 px-4 sm:px-6 lg:px-8">
+        <button
+          key={currentAnnouncement.id}
+          type="button"
+          onClick={handleAnnouncementClick}
+          className="animate-fade-in flex items-center gap-2 truncate text-[13px] font-medium text-slate-200 transition hover:text-white"
+        >
+          <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#F59E0B]" />
+          <span className="truncate">{currentAnnouncement.text}</span>
+          <span className="hidden shrink-0 font-semibold text-[#F59E0B] sm:inline">
+            · {currentAnnouncement.cta}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setTickerPaused((prev) => !prev)}
+          aria-label={
+            tickerPaused ? 'Resume announcements' : 'Pause announcements'
+          }
+          className="grid h-5.5 w-5.5 shrink-0 place-items-center rounded-full text-slate-400 transition hover:bg-white/10 hover:text-white"
+        >
+          {tickerPaused ? (
+            <Play className="h-3 w-3" />
+          ) : (
+            <Pause className="h-3 w-3" />
+          )}
+        </button>
+      </div>
+    </div>
+  );
+});
+
 /* ==========================================================================
    Header
    Section 1 (Pausable Slim Announcement Bar) + Section 2 (Sleek Single-Row
@@ -44,20 +106,10 @@ export function Header({
   const { itemCount } = useCart();
   const { wishlistCount } = useWishlist();
 
-  const [tickerIdx, setTickerIdx] = useState(0);
-  const [tickerPaused, setTickerPaused] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    if (tickerPaused) return;
-    const timer = setInterval(() => {
-      setTickerIdx((prev) => (prev + 1) % ANNOUNCEMENTS.length);
-    }, 4500);
-    return () => clearInterval(timer);
-  }, [tickerPaused]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -65,57 +117,20 @@ export function Header({
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const currentAnnouncement = ANNOUNCEMENTS[tickerIdx];
-
-  const handleAnnouncementClick = () => {
-    if (currentAnnouncement.action.type === 'category') {
-      onSelectCategory(currentAnnouncement.action.value);
-    } else {
-      onScrollToSection(currentAnnouncement.action.target);
-    }
-  };
-
   return (
     <div className="sticky top-0 z-40">
       {/* Section 1: Slim Midnight Announcement Bar */}
-      <div className="bg-[#0B1220] text-white">
-        <div className="mx-auto flex h-9 max-w-[1520px] items-center justify-center gap-3 px-4 sm:px-6 lg:px-8">
-          <button
-            key={currentAnnouncement.id}
-            type="button"
-            onClick={handleAnnouncementClick}
-            className="animate-fade-in flex items-center gap-2 truncate text-[13px] font-medium text-slate-200 transition hover:text-white"
-          >
-            <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#F59E0B]" />
-            <span className="truncate">{currentAnnouncement.text}</span>
-            <span className="hidden shrink-0 font-semibold text-[#F59E0B] sm:inline">
-              · {currentAnnouncement.cta}
-            </span>
-          </button>
+      <AnnouncementBar
+        onSelectCategory={onSelectCategory}
+        onScrollToSection={onScrollToSection}
+      />
 
-          <button
-            type="button"
-            onClick={() => setTickerPaused((prev) => !prev)}
-            aria-label={
-              tickerPaused ? 'Resume announcements' : 'Pause announcements'
-            }
-            className="grid h-5.5 w-5.5 shrink-0 place-items-center rounded-full text-slate-400 transition hover:bg-white/10 hover:text-white"
-          >
-            {tickerPaused ? (
-              <Play className="h-3 w-3" />
-            ) : (
-              <Pause className="h-3 w-3" />
-            )}
-          </button>
-        </div>
-      </div>
-
-      {/* Section 2: Sleek Single-Row Frosted Glass Sticky Navbar */}
+      {/* Section 2: Sleek Single-Row Sticky Navbar */}
       <header
-        className={`border-b transition-all duration-300 ${
+        className={`border-b transition-colors duration-200 ${
           scrolled
-            ? 'border-slate-200/80 bg-white/98 shadow-[0_8px_28px_rgba(11,18,32,0.07)] md:bg-white/80 md:backdrop-blur-xl md:backdrop-saturate-150'
-            : 'border-slate-200/80 bg-white md:bg-white/92 md:backdrop-blur-md'
+            ? 'border-slate-200/80 bg-white/98 shadow-[0_8px_28px_rgba(11,18,32,0.07)] lg:bg-white/92 lg:backdrop-blur-md'
+            : 'border-slate-200/80 bg-white'
         }`}
       >
         <div className="mx-auto flex h-15.5 max-w-[1520px] items-center gap-2 px-3 sm:h-17 sm:gap-5 sm:px-6 lg:gap-7 lg:px-8">
@@ -213,6 +228,10 @@ export function Header({
                           <img
                             src={cat.image}
                             alt={cat.name}
+                            width="52"
+                            height="52"
+                            loading="lazy"
+                            decoding="async"
                             className="h-13 w-13 rounded-xl bg-white object-cover transition-transform duration-300 group-hover:scale-105"
                           />
                           <div className="min-w-0">
@@ -379,6 +398,10 @@ export function Header({
                     <img
                       src={cat.image}
                       alt={cat.name}
+                      width="40"
+                      height="40"
+                      loading="lazy"
+                      decoding="async"
                       className="h-10 w-10 rounded-xl bg-[#F4F6FA] object-cover"
                     />
                     <span>{cat.name}</span>

@@ -110,6 +110,9 @@ export function WishlistDrawer({
                     <img
                       src={product.image}
                       alt={product.name}
+                      width="80"
+                      height="80"
+                      decoding="async"
                       className="h-20 w-20 object-cover transition hover:scale-105"
                     />
                   </button>

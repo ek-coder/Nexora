@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { ArrowRight, Check, Sparkles, Tag } from 'lucide-react';
 import { ProductCard } from './ProductCard';
 import { formatINR, getDiscountPercent } from '../utils/format';
@@ -5,10 +6,12 @@ import { formatINR, getDiscountPercent } from '../utils/format';
 /* ==========================================================================
    DealBanner
    Section 5: Full-width dark Midnight showcase with a grand horizontal Deal
-   of the Day spotlight banner sitting above 3 full-size, plush deal cards.
+   of the Day spotlight banner sitting above 4 secondary deal cards.
+   Uses lightweight CSS radial gradients instead of GPU-heavy blur-3xl layers.
    ========================================================================== */
-export function DealBanner({
+export const DealBanner = memo(function DealBanner({
   deals,
+  wishlistSet,
   onQuickView,
   onAddToCart,
   onToggleWishlist,
@@ -28,16 +31,11 @@ export function DealBanner({
       id="featured-deals"
       aria-label="Featured Deals"
       className="relative mt-12 scroll-mt-28 overflow-hidden bg-[#0B1220] py-12 lg:py-14"
+      style={{
+        backgroundImage:
+          'radial-gradient(circle at 8% 12%, rgba(37,99,235,0.22) 0%, transparent 42%), radial-gradient(circle at 92% 90%, rgba(245,158,11,0.12) 0%, transparent 38%)',
+      }}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 top-0 h-[420px] w-[420px] rounded-full bg-[#2563EB]/25 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 bottom-0 h-[360px] w-[360px] rounded-full bg-[#F59E0B]/12 blur-3xl"
-      />
-
       <div className="relative mx-auto max-w-[1520px] px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
@@ -53,7 +51,7 @@ export function DealBanner({
           <button
             type="button"
             onClick={onViewAllDeals}
-            className="group inline-flex items-center gap-2 rounded-full bg-white/15 px-5 py-2.5 text-sm font-bold text-white ring-1 ring-white/20 transition hover:bg-white hover:text-[#0B1220] md:bg-white/10 md:backdrop-blur-sm"
+            className="group inline-flex items-center gap-2 rounded-full bg-white/15 px-5 py-2.5 text-sm font-bold text-white ring-1 ring-white/20 transition hover:bg-white hover:text-[#0B1220]"
           >
             View all discounted items
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -125,7 +123,7 @@ export function DealBanner({
               <button
                 type="button"
                 onClick={() => onQuickView(spotlight)}
-                className="rounded-full bg-white/18 px-5 py-3 text-sm font-bold text-white ring-1 ring-white/25 transition hover:bg-white/25 md:bg-white/15 md:backdrop-blur-sm"
+                className="rounded-full bg-white/18 px-5 py-3 text-sm font-bold text-white ring-1 ring-white/25 transition hover:bg-white/25"
               >
                 View Full Specs
               </button>
@@ -142,7 +140,9 @@ export function DealBanner({
               <img
                 src={spotlight.image}
                 alt={spotlight.name}
-                loading="eager"
+                width="480"
+                height="480"
+                loading="lazy"
                 decoding="async"
                 className="h-52 w-52 rounded-2xl object-cover sm:h-60 sm:w-60 lg:h-64 lg:w-64"
               />
@@ -156,7 +156,7 @@ export function DealBanner({
             <ProductCard
               key={`deal-${product.id}`}
               product={product}
-              eager
+              wishlisted={wishlistSet.has(product.id)}
               onAddToCart={onAddToCart}
               onQuickView={onQuickView}
               onToggleWishlist={onToggleWishlist}
@@ -166,4 +166,4 @@ export function DealBanner({
       </div>
     </section>
   );
-}
+});

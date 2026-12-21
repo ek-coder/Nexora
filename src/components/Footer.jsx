@@ -10,7 +10,7 @@ export function Footer({ onSelectCategory, onOpenInfo, onScrollToSection }) {
   return (
     <footer
       style={{ backgroundColor: '#0B1220', color: '#E2E8F0' }}
-      className="mt-16 pb-24 md:pb-0"
+      className="cv-auto mt-16 pb-24 md:pb-0"
     >
       <div className="mx-auto max-w-[1520px] px-5 py-12 sm:px-6 sm:py-14 lg:px-8">
         <div className="grid grid-cols-2 gap-8 sm:gap-10 lg:grid-cols-4">

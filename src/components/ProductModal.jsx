@@ -90,6 +90,9 @@ export function ProductModal({ product, onClose, onAddToCart, onToggleWishlist }
           <img
             src={product.image}
             alt={product.name}
+            width="480"
+            height="480"
+            decoding="async"
             className={`h-full w-full object-cover transition-transform duration-300 ease-out ${
               zoomed ? 'scale-125 cursor-zoom-out' : 'scale-100'
             }`}

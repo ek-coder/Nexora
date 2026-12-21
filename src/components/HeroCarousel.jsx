@@ -4,40 +4,85 @@ import { HERO_SLIDES } from '../data/catalog';
 
 /* ==========================================================================
    HeroCarousel
-   Zero-dependency CSS crossfade hero carousel. The smoky looping <video>
-   stays mounted ONCE (never destroyed/recreated on slide change) to prevent
-   hardware decoder crashes in Chromium and mobile webviews.
+   Lightweight hero carousel. Only mounts the single active slide image to
+   keep decoded bitmap memory minimal. Skips the <video> decoder entirely on
+   mobile, touch, Save-Data, and reduced-motion devices; on desktop it stays
+   mounted once and pauses whenever offscreen or the tab is hidden.
    ========================================================================== */
 export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
+  const [allowVideo, setAllowVideo] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const [tabVisible, setTabVisible] = useState(true);
 
+  const sectionRef = useRef(null);
   const videoRef = useRef(null);
   const touchStartX = useRef(null);
 
   const slide = HERO_SLIDES[index];
   const videoSlide = HERO_SLIDES[0];
 
-  // Auto-advance slides cleanly
+  // Enable hero video strictly on wide, fine-pointer desktop devices
   useEffect(() => {
-    if (paused) return;
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mqDesktop = window.matchMedia('(min-width: 768px) and (pointer: fine)');
+    const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const saveData = Boolean(navigator.connection?.saveData);
+
+    const evaluate = () => {
+      setAllowVideo(mqDesktop.matches && !mqReduced.matches && !saveData);
+    };
+    evaluate();
+
+    mqDesktop.addEventListener?.('change', evaluate);
+    mqReduced.addEventListener?.('change', evaluate);
+    return () => {
+      mqDesktop.removeEventListener?.('change', evaluate);
+      mqReduced.removeEventListener?.('change', evaluate);
+    };
+  }, []);
+
+  // Track tab visibility to pause timers and desktop video in background
+  useEffect(() => {
+    const onVisibility = () => setTabVisible(!document.hidden);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
+  }, []);
+
+  // Pause desktop video when hero scrolls out of view
+  useEffect(() => {
+    if (!allowVideo || !sectionRef.current || typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { threshold: 0.1 }
+    );
+    observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, [allowVideo]);
+
+  // Auto-advance slides cleanly (paused on hover or hidden tab)
+  useEffect(() => {
+    if (paused || !tabVisible) return;
     const interval = setInterval(() => {
       setIndex((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 6500);
     return () => clearInterval(interval);
-  }, [paused]);
+  }, [paused, tabVisible]);
 
-  // Pause/resume persistent <video> without ever unmounting it
+  // Pause/resume persistent desktop <video> without ever unmounting it
   useEffect(() => {
     const el = videoRef.current;
     if (!el) return;
-    if (index === 0) {
+    if (index === 0 && isVisible && tabVisible) {
       el.play().catch(() => {});
     } else {
       el.pause();
     }
-  }, [index]);
+  }, [index, isVisible, tabVisible, allowVideo]);
 
   const goNext = () => setIndex((prev) => (prev + 1) % HERO_SLIDES.length);
   const goPrev = () =>
@@ -57,6 +102,7 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
 
   return (
     <section
+      ref={sectionRef}
       aria-label="Featured Collections"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -69,22 +115,21 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
         <div className="flex flex-col sm:relative sm:block sm:h-[490px] lg:h-[min(calc(100svh-140px),560px)] xl:h-[min(calc(100svh-140px),600px)]">
           {/* Media Stage */}
           <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B1220] sm:absolute sm:inset-0 sm:aspect-auto sm:h-full">
-            {/* Render slide images with pure CSS opacity crossfade */}
-            {HERO_SLIDES.map((s, i) => (
-              <img
-                key={s.id}
-                src={s.image}
-                alt={s.imageAlt}
-                loading={i === 0 ? 'eager' : 'lazy'}
-                decoding="async"
-                className={`absolute inset-0 h-full w-full object-cover object-right transition-opacity duration-500 ease-out sm:object-center ${
-                  i === index ? 'opacity-100' : 'opacity-0'
-                }`}
-              />
-            ))}
+            {/* Render ONLY the active slide image (no 4x stacked GPU textures) */}
+            <img
+              key={slide.id}
+              src={slide.image}
+              alt={slide.imageAlt}
+              width="960"
+              height="540"
+              loading="eager"
+              decoding="async"
+              fetchPriority={index === 0 ? 'high' : 'auto'}
+              className="animate-fade-in absolute inset-0 h-full w-full object-cover object-right sm:object-center"
+            />
 
-            {/* Persistent looping <video> mounted ONCE (hidden via opacity on slides 2-4) */}
-            {videoSlide.videoSrc && (
+            {/* Persistent looping <video> mounted ONLY on desktop fine-pointer devices */}
+            {allowVideo && videoSlide.videoSrc && (
               <video
                 ref={videoRef}
                 src={videoSlide.videoSrc}
@@ -112,7 +157,7 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
           <div className="relative z-10 flex flex-col justify-center px-5 pb-14 pt-4 sm:h-full sm:px-12 sm:pb-12 sm:pt-10 lg:px-16 xl:px-20">
             <div key={slide.id} className="animate-fade-in max-w-2xl">
               <div className="mb-3 flex flex-wrap items-center gap-2 sm:mb-4 sm:gap-2.5">
-                <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white ring-1 ring-white/20 sm:bg-white/10 sm:px-3.5 sm:text-xs sm:backdrop-blur-sm">
+                <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white ring-1 ring-white/20 sm:px-3.5 sm:text-xs">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" />
                   {slide.eyebrow}
                 </span>
@@ -145,7 +190,7 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
                   <button
                     type="button"
                     onClick={() => onQuickViewById(slide.featuredProductId)}
-                    className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4.5 py-2.5 text-sm font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/20 sm:bg-white/10 sm:px-6 sm:py-3.5 sm:text-[15px] sm:backdrop-blur-sm"
+                    className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4.5 py-2.5 text-sm font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/20 sm:px-6 sm:py-3.5 sm:text-[15px]"
                   >
                     Quick View
                   </button>
@@ -160,7 +205,7 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
               type="button"
               onClick={goPrev}
               aria-label="Previous slide"
-              className="grid h-10 w-10 place-items-center rounded-full bg-white/15 text-white ring-1 ring-white/20 transition hover:bg-white hover:text-[#0B1220] md:bg-white/10 md:backdrop-blur-md"
+              className="grid h-10 w-10 place-items-center rounded-full bg-white/15 text-white ring-1 ring-white/20 transition hover:bg-white hover:text-[#0B1220]"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -168,7 +213,7 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
               type="button"
               onClick={goNext}
               aria-label="Next slide"
-              className="grid h-10 w-10 place-items-center rounded-full bg-white/15 text-white ring-1 ring-white/20 transition hover:bg-white hover:text-[#0B1220] md:bg-white/10 md:backdrop-blur-md"
+              className="grid h-10 w-10 place-items-center rounded-full bg-white/15 text-white ring-1 ring-white/20 transition hover:bg-white hover:text-[#0B1220]"
             >
               <ChevronRight className="h-5 w-5" />
             </button>

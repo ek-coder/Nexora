@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo } from 'react';
+import { createContext, useCallback, useContext, useMemo } from 'react';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 
 /* ==========================================================================
@@ -11,7 +11,7 @@ export function CartProvider({ children }) {
   const [items, setItems] = useLocalStorage('nexora_cart_v1', []);
 
   // Add product or increment quantity without creating duplicate entries
-  const addToCart = (product, quantity = 1) => {
+  const addToCart = useCallback((product, quantity = 1) => {
     setItems((prev) => {
       const existing = prev.find((item) => item.id === product.id);
       if (existing) {
@@ -35,10 +35,10 @@ export function CartProvider({ children }) {
         },
       ];
     });
-  };
+  }, [setItems]);
 
   // Update item quantity; removes item when quantity drops to 0 or below
-  const updateQuantity = (id, quantity) => {
+  const updateQuantity = useCallback((id, quantity) => {
     if (quantity <= 0) {
       setItems((prev) => prev.filter((item) => item.id !== id));
       return;
@@ -46,13 +46,13 @@ export function CartProvider({ children }) {
     setItems((prev) =>
       prev.map((item) => (item.id === id ? { ...item, quantity } : item))
     );
-  };
+  }, [setItems]);
 
-  const removeFromCart = (id) => {
+  const removeFromCart = useCallback((id) => {
     setItems((prev) => prev.filter((item) => item.id !== id));
-  };
+  }, [setItems]);
 
-  const clearCart = () => setItems([]);
+  const clearCart = useCallback(() => setItems([]), [setItems]);
 
   // Derived totals memoized for performance
   const summary = useMemo(() => {
@@ -72,14 +72,17 @@ export function CartProvider({ children }) {
     };
   }, [items]);
 
-  const value = {
-    items,
-    ...summary,
-    addToCart,
-    updateQuantity,
-    removeFromCart,
-    clearCart,
-  };
+  const value = useMemo(
+    () => ({
+      items,
+      ...summary,
+      addToCart,
+      updateQuantity,
+      removeFromCart,
+      clearCart,
+    }),
+    [items, summary, addToCart, updateQuantity, removeFromCart, clearCart]
+  );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

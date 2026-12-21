@@ -106,7 +106,9 @@ export function CategoryGrid({ activeCategory, onSelectCategory, products }) {
               <img
                 src={category.image}
                 alt={category.name}
-                loading="eager"
+                width="960"
+                height="540"
+                loading={category.name === 'Audio' || category.name === 'Mobiles' ? 'eager' : 'lazy'}
                 decoding="async"
                 className="absolute inset-0 h-full w-full object-cover object-right transition-transform duration-700 ease-out group-hover:scale-112"
               />
@@ -114,7 +116,7 @@ export function CategoryGrid({ activeCategory, onSelectCategory, products }) {
                 className={`absolute inset-0 bg-gradient-to-tr ${category.tint} transition-opacity duration-300 group-hover:opacity-85`}
               />
 
-              <span className="absolute right-4 top-4 rounded-full bg-[#0B1220]/70 px-2.5 py-0.5 text-[11px] font-bold text-white ring-1 ring-white/25 md:bg-white/15 md:backdrop-blur-sm">
+              <span className="absolute right-4 top-4 rounded-full bg-[#0B1220]/75 px-2.5 py-0.5 text-[11px] font-bold text-white ring-1 ring-white/25">
                 {countFor(category.name)}
               </span>
 
@@ -127,7 +129,7 @@ export function CategoryGrid({ activeCategory, onSelectCategory, products }) {
                     {category.tagline}
                   </span>
                 </div>
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/20 text-white ring-1 ring-white/25 transition group-hover:bg-[#F59E0B] group-hover:text-[#0B1220] group-hover:ring-[#F59E0B] md:bg-white/15 md:backdrop-blur-sm">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/20 text-white ring-1 ring-white/25 transition group-hover:bg-[#F59E0B] group-hover:text-[#0B1220] group-hover:ring-[#F59E0B]">
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </span>
               </div>

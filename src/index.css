@@ -87,7 +87,13 @@
   animation: ambientGlow 10s ease-in-out infinite;
 }
 
-/* Lightweight GPU-friendly overlay animations (instant unmount on close) */
+/* Skip layout/paint/raster work for offscreen sections on mobile browsers */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 480px;
+}
+
+/* Lightweight GPU-friendly overlay animations (release layer on settle) */
 @keyframes nexoraFadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -95,33 +101,33 @@
 
 @keyframes nexoraModalIn {
   from { opacity: 0; transform: translate3d(0, 18px, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
+  to { opacity: 1; transform: none; }
 }
 
 @keyframes nexoraDrawerIn {
   from { transform: translate3d(100%, 0, 0); }
-  to { transform: translate3d(0, 0, 0); }
+  to { transform: none; }
 }
 
 @keyframes nexoraDrawerLeftIn {
   from { transform: translate3d(-100%, 0, 0); }
-  to { transform: translate3d(0, 0, 0); }
+  to { transform: none; }
 }
 
 .animate-fade-in {
-  animation: nexoraFadeIn 0.16s ease-out both;
+  animation: nexoraFadeIn 0.16s ease-out;
 }
 
 .animate-modal-in {
-  animation: nexoraModalIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: nexoraModalIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .animate-drawer-in {
-  animation: nexoraDrawerIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: nexoraDrawerIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .animate-drawer-left-in {
-  animation: nexoraDrawerLeftIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: nexoraDrawerLeftIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Disable heavy continuous hero image zoom on mobile to save GPU/battery */

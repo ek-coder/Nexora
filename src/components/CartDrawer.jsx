@@ -149,6 +149,9 @@ export function CartDrawer({ isOpen, onClose, onCheckout }) {
                   <img
                     src={item.image}
                     alt={item.name}
+                    width="80"
+                    height="80"
+                    decoding="async"
                     className="h-20 w-20 shrink-0 rounded-xl bg-white object-cover"
                   />
                   <div className="flex min-w-0 flex-1 flex-col">

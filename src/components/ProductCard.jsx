@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 import { Check, Eye, Heart, Plus, Star, Truck } from 'lucide-react';
-import { useWishlist } from '../context/WishlistContext';
 import {
   FREE_DELIVERY_THRESHOLD,
   formatINR,
@@ -18,20 +17,19 @@ const CATEGORY_BACKDROPS = {
 
 /* ==========================================================================
    ProductCard
-   Vibrant card using explicit universal hex colors for buttons/badges so
-   every mobile browser renders "Added ✓" cleanly with zero white-out bug.
+   Memoized, lightweight product card using minimal inline SVGs, explicit
+   image dimensions, universal hex button colors, and zero backdrop blurs.
    ========================================================================== */
-export function ProductCard({
+export const ProductCard = memo(function ProductCard({
   product,
+  wishlisted = false,
   onAddToCart,
   onQuickView,
   onToggleWishlist,
   eager = false,
 }) {
-  const { isWishlisted } = useWishlist();
   const [added, setAdded] = useState(false);
 
-  const wishlisted = isWishlisted(product.id);
   const discount = getDiscountPercent(product.price, product.originalPrice);
   const isFreeDelivery = product.price >= FREE_DELIVERY_THRESHOLD;
 
@@ -67,6 +65,8 @@ export function ProductCard({
           <img
             src={product.image}
             alt={product.name}
+            width="480"
+            height="480"
             loading={eager ? 'eager' : 'lazy'}
             decoding="async"
             className="h-full w-full rounded-[16px] bg-[#E8EDF5] object-cover shadow-xs transition-transform duration-500 ease-out group-hover:scale-106"
@@ -105,7 +105,7 @@ export function ProductCard({
               ? `Remove ${product.name} from wishlist`
               : `Save ${product.name} to wishlist`
           }
-          className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/95 text-[#0B1220] shadow-sm ring-1 ring-slate-200/70 transition hover:scale-105 hover:bg-white active:scale-90 md:bg-white/85 md:ring-white md:backdrop-blur-md"
+          className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/95 text-[#0B1220] shadow-sm ring-1 ring-slate-200/70 transition hover:scale-105 hover:bg-white active:scale-90"
         >
           <Heart
             style={
@@ -121,7 +121,7 @@ export function ProductCard({
         <button
           type="button"
           onClick={() => onQuickView(product)}
-          className="absolute bottom-3 left-1/2 hidden -translate-x-1/2 translate-y-2 items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-[#0B1220] opacity-0 shadow-md ring-1 ring-white transition-all duration-200 hover:bg-[#0B1220] hover:text-white group-hover:translate-y-0 group-hover:opacity-100 sm:flex md:backdrop-blur-md"
+          className="absolute bottom-3 left-1/2 hidden -translate-x-1/2 translate-y-2 items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-[#0B1220] opacity-0 shadow-md ring-1 ring-slate-200/70 transition-all duration-200 hover:bg-[#0B1220] hover:text-white group-hover:translate-y-0 group-hover:opacity-100 sm:flex"
         >
           <Eye className="h-3.5 w-3.5" />
           Quick View
@@ -164,25 +164,19 @@ export function ProductCard({
           {product.subtitle}
         </p>
 
-        {/* Full 5-Star Rating Strip */}
+        {/* Compact Single-SVG Rating Strip (reduces inline SVG DOM nodes by 5x) */}
         <div className="mt-2 flex items-center gap-1.5 text-xs">
-          <div
-            className="flex items-center gap-0.5"
+          <span
+            style={{ backgroundColor: '#FFFBEB', color: '#92400E' }}
+            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-bold"
             aria-label={`Rated ${product.rating} out of 5`}
           >
-            {[1, 2, 3, 4, 5].map((star) => (
-              <Star
-                key={star}
-                style={
-                  star <= Math.round(product.rating)
-                    ? { fill: '#F59E0B', color: '#F59E0B' }
-                    : { fill: '#E2E8F0', color: '#E2E8F0' }
-                }
-                className="h-3.5 w-3.5"
-              />
-            ))}
-          </div>
-          <span className="font-bold text-[#0B1220]">{product.rating}</span>
+            <Star
+              style={{ fill: '#F59E0B', color: '#F59E0B' }}
+              className="h-3 w-3"
+            />
+            {product.rating}
+          </span>
           <span className="text-[#94A3B8]">({product.reviews})</span>
         </div>
 
@@ -234,4 +228,4 @@ export function ProductCard({
       </div>
     </article>
   );
-}
+});

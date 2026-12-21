@@ -1,35 +1,48 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, TrendingUp } from 'lucide-react';
 import { ProductCard } from './ProductCard';
 
 /* ==========================================================================
    TrendingCarousel
-   Smooth 60fps horizontal slider showing 4.5 products on desktop and effortless
-   touch-momentum swiping on mobile (snap-proximity + zero layout thrash).
+   Lightweight horizontal slider showing 4.5 products on desktop and smooth
+   native momentum swiping on mobile with rAF-throttled scroll checks.
    ========================================================================== */
-export function TrendingCarousel({
+export const TrendingCarousel = memo(function TrendingCarousel({
   products,
+  wishlistSet,
   onAddToCart,
   onQuickView,
   onToggleWishlist,
 }) {
   const railRef = useRef(null);
+  const rafRef = useRef(0);
   const dragState = useRef({ active: false, startX: 0, scrollLeft: 0 });
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
 
-  const updateArrows = () => {
+  const updateArrows = useCallback(() => {
     const el = railRef.current;
     if (!el) return;
     setCanPrev(el.scrollLeft > 8);
     setCanNext(el.scrollLeft < el.scrollWidth - el.clientWidth - 8);
-  };
+  }, []);
+
+  const handleScroll = useCallback(() => {
+    if (rafRef.current) return;
+    rafRef.current = window.requestAnimationFrame(() => {
+      rafRef.current = 0;
+      updateArrows();
+    });
+  }, [updateArrows]);
 
   useEffect(() => {
     updateArrows();
-    window.addEventListener('resize', updateArrows);
-    return () => window.removeEventListener('resize', updateArrows);
-  }, [products.length]);
+    window.addEventListener('resize', updateArrows, { passive: true });
+    return () => {
+      window.removeEventListener('resize', updateArrows);
+      if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
+    };
+  }, [products.length, updateArrows]);
 
   const scrollByCards = (direction) => {
     const el = railRef.current;
@@ -64,7 +77,7 @@ export function TrendingCarousel({
     <section
       id="trending"
       aria-label="Trending Products"
-      className="mx-auto max-w-[1520px] scroll-mt-28 px-4 pt-12 sm:px-6 lg:px-8"
+      className="cv-auto mx-auto max-w-[1520px] scroll-mt-28 px-4 pt-12 sm:px-6 lg:px-8"
     >
       {/* Header + Left / Right Controls (visible on both mobile and desktop) */}
       <div className="mb-5 flex items-end justify-between gap-3 sm:mb-7">
@@ -107,22 +120,21 @@ export function TrendingCarousel({
       {/* Smooth Touch-Momentum Horizontal Rail (4.5 visible on desktop) */}
       <div
         ref={railRef}
-        onScroll={updateArrows}
+        onScroll={handleScroll}
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={endDrag}
         onMouseLeave={endDrag}
-        style={{ WebkitOverflowScrolling: 'touch', touchAction: 'pan-x pan-y' }}
         className="no-scrollbar -mx-4 flex cursor-grab snap-x snap-proximity gap-3.5 overflow-x-auto overscroll-x-contain px-4 pb-3 active:cursor-grabbing sm:-mx-6 sm:gap-4 sm:px-6 lg:mx-0 lg:px-0"
       >
-        {products.map((product, idx) => (
+        {products.map((product) => (
           <div
             key={`trend-${product.id}`}
             className="w-[72%] shrink-0 snap-start sm:w-[40%] md:w-[31%] lg:w-[calc((100%-4rem)/4.5)]"
           >
             <ProductCard
               product={product}
-              eager={idx < 5}
+              wishlisted={wishlistSet.has(product.id)}
               onAddToCart={onAddToCart}
               onQuickView={onQuickView}
               onToggleWishlist={onToggleWishlist}
@@ -136,4 +148,4 @@ export function TrendingCarousel({
       </p>
     </section>
   );
-}
+});

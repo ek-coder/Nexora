@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   Clock,
@@ -30,6 +30,9 @@ import { MobileNav } from './components/MobileNav';
 import { InfoModal } from './components/InfoModal';
 import { Footer } from './components/Footer';
 import { Toast } from './components/Toast';
+
+const INITIAL_VISIBLE_PRODUCTS = 8;
+const TRENDING_LIMIT = 8;
 
 /* ==========================================================================
    Trust Guarantees (Section 7)
@@ -64,7 +67,9 @@ const TRUST_ITEMS = [
    ========================================================================== */
 export default function App() {
   const { addToCart, clearCart } = useCart();
-  const { isWishlisted, toggleWishlist, removeFromWishlist } = useWishlist();
+  const { wishlistSet, toggleWishlist, removeFromWishlist } = useWishlist();
+  const wishlistSetRef = useRef(wishlistSet);
+  wishlistSetRef.current = wishlistSet;
 
   // Persistent browsing memory for Recently Viewed & Recommended sections
   const [recentIds, setRecentIds] = useLocalStorage('nexora_recent_v1', []);
@@ -80,6 +85,7 @@ export default function App() {
   const [sortBy, setSortBy] = useState('popular');
   const [priceTierId, setPriceTierId] = useState('all');
   const [minRating, setMinRating] = useState(0);
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_PRODUCTS);
 
   // Overlay state
   const [quickViewProduct, setQuickViewProduct] = useState(null);
@@ -89,66 +95,71 @@ export default function App() {
   const [toast, setToast] = useState(null);
   const toastTimer = useRef(null);
 
+  // Reset rendered product slice whenever active filters/search/sort change
+  useEffect(() => {
+    setVisibleCount(INITIAL_VISIBLE_PRODUCTS);
+  }, [activeCategory, activeCollection, searchQuery, priceTierId, minRating, sortBy]);
+
   // Show slim non-blocking toast notification
-  const showToast = (message, type = 'success') => {
+  const showToast = useCallback((message, type = 'success') => {
     clearTimeout(toastTimer.current);
     setToast({ id: Date.now(), message, type });
     toastTimer.current = setTimeout(() => setToast(null), 2800);
-  };
+  }, []);
 
   useEffect(() => () => clearTimeout(toastTimer.current), []);
 
   // Scroll cleanly to any section by id
-  const scrollToSection = (id) => {
+  const scrollToSection = useCallback((id) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+  }, []);
 
   // Remember explored category for personalised recommendations
-  const trackCategory = (category) => {
+  const trackCategory = useCallback((category) => {
     if (!category || category === 'All') return;
     setExploredCategories((prev) =>
       [category, ...prev.filter((c) => c !== category)].slice(0, 3)
     );
-  };
+  }, [setExploredCategories]);
 
   // Handlers
-  const handleSelectCategory = (category, shouldScroll = true) => {
+  const handleSelectCategory = useCallback((category, shouldScroll = true) => {
     setActiveCategory(category);
     setActiveCollection(null);
     trackCategory(category);
     if (shouldScroll) scrollToSection('catalogue');
-  };
+  }, [trackCategory, scrollToSection]);
 
-  const handleSelectCollection = (collectionName) => {
+  const handleSelectCollection = useCallback((collectionName) => {
     setActiveCollection(collectionName);
     setActiveCategory('All');
     setSearchQuery('');
     scrollToSection('catalogue');
-  };
+  }, [scrollToSection]);
 
-  const handleSubmitSearch = (query) => {
+  const handleSubmitSearch = useCallback((query) => {
     setSearchQuery(query);
     if (query) {
       setActiveCollection(null);
       scrollToSection('catalogue');
     }
-  };
+  }, [scrollToSection]);
 
-  const handleQuickView = (product) => {
+  const handleQuickView = useCallback((product) => {
     setQuickViewProduct(product);
     trackCategory(product.category);
     setRecentIds((prev) =>
       [product.id, ...prev.filter((id) => id !== product.id)].slice(0, 4)
     );
-  };
+  }, [trackCategory, setRecentIds]);
 
-  const handleQuickViewById = (id) => {
+  const handleQuickViewById = useCallback((id) => {
     const found = productsData.find((p) => p.id === id);
     if (found) handleQuickView(found);
-  };
+  }, [handleQuickView]);
 
-  const handleExploreSlide = (slide) => {
+  const handleExploreSlide = useCallback((slide) => {
     if (slide.collection) {
       handleSelectCollection(slide.collection);
     } else if (slide.category) {
@@ -156,15 +167,15 @@ export default function App() {
     } else {
       scrollToSection('catalogue');
     }
-  };
+  }, [handleSelectCollection, handleSelectCategory, scrollToSection]);
 
-  const handleAddToCart = (product, quantity = 1) => {
+  const handleAddToCart = useCallback((product, quantity = 1) => {
     addToCart(product, quantity);
     showToast(`Added ${product.name} to cart`);
-  };
+  }, [addToCart, showToast]);
 
-  const handleToggleWishlist = (product) => {
-    const saved = isWishlisted(product.id);
+  const handleToggleWishlist = useCallback((product) => {
+    const saved = wishlistSetRef.current.has(product.id);
     toggleWishlist(product.id);
     showToast(
       saved
@@ -172,28 +183,35 @@ export default function App() {
         : `Saved ${product.name} to wishlist`,
       'wishlist'
     );
-  };
+  }, [toggleWishlist, showToast]);
 
-  const handleMoveToCart = (product) => {
+  const handleMoveToCart = useCallback((product) => {
     addToCart(product, 1);
     removeFromWishlist(product.id);
     showToast(`Moved ${product.name} to cart`);
-  };
+  }, [addToCart, removeFromWishlist, showToast]);
 
-  const handleCheckout = () => {
+  const handleCheckout = useCallback(() => {
     clearCart();
     setCartOpen(false);
     showToast('Order placed successfully! Thank you for shopping with Nexora.', 'info');
-  };
+  }, [clearCart, showToast]);
 
-  const resetFilters = () => {
+  const resetFilters = useCallback(() => {
     setActiveCategory('All');
     setActiveCollection(null);
     setSearchQuery('');
     setPriceTierId('all');
     setMinRating(0);
     setSortBy('popular');
-  };
+  }, []);
+
+  const handleViewAllDeals = useCallback(() => {
+    setSortBy('discount');
+    setActiveCategory('All');
+    setActiveCollection(null);
+    scrollToSection('catalogue');
+  }, [scrollToSection]);
 
   // Filtered & sorted catalogue
   const filteredProducts = useMemo(() => {
@@ -253,14 +271,21 @@ export default function App() {
     () => productsData.filter((p) => p.isDeal).slice(0, 5),
     []
   );
-  // Order trending slider with featured/popular items first (full 9-item rail for smooth 4.5-card sliding)
+  // Order trending slider with featured/popular items first (capped at 8 to keep DOM lightweight)
   const trendingProducts = useMemo(
     () =>
-      [...productsData].sort(
-        (a, b) => Number(b.isTrending) - Number(a.isTrending) || b.reviews - a.reviews
-      ),
+      [...productsData]
+        .sort(
+          (a, b) => Number(b.isTrending) - Number(a.isTrending) || b.reviews - a.reviews
+        )
+        .slice(0, TRENDING_LIMIT),
     []
   );
+  const visibleProducts = useMemo(
+    () => filteredProducts.slice(0, visibleCount),
+    [filteredProducts, visibleCount]
+  );
+  const remainingCount = Math.max(0, filteredProducts.length - visibleProducts.length);
   const recommendedProducts = useMemo(() => {
     const matched = productsData.filter((p) =>
       exploredCategories.includes(p.category)
@@ -308,15 +333,11 @@ export default function App() {
         {/* Section 5: Featured Deals (Dark Midnight Band) */}
         <DealBanner
           deals={deals}
+          wishlistSet={wishlistSet}
           onQuickView={handleQuickView}
           onAddToCart={handleAddToCart}
           onToggleWishlist={handleToggleWishlist}
-          onViewAllDeals={() => {
-            setSortBy('discount');
-            setActiveCategory('All');
-            setActiveCollection(null);
-            scrollToSection('catalogue');
-          }}
+          onViewAllDeals={handleViewAllDeals}
         />
 
         {/* Section 6: Filterable Product Catalogue */}
@@ -363,18 +384,40 @@ export default function App() {
           />
 
           {filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-1 gap-4 min-[460px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-              {filteredProducts.map((product, idx) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  eager={idx < 8}
-                  onAddToCart={handleAddToCart}
-                  onQuickView={handleQuickView}
-                  onToggleWishlist={handleToggleWishlist}
-                />
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-1 gap-4 min-[460px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                {visibleProducts.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    wishlisted={wishlistSet.has(product.id)}
+                    onAddToCart={handleAddToCart}
+                    onQuickView={handleQuickView}
+                    onToggleWishlist={handleToggleWishlist}
+                  />
+                ))}
+              </div>
+              {remainingCount > 0 && (
+                <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setVisibleCount((prev) => prev + INITIAL_VISIBLE_PRODUCTS)
+                    }
+                    className="rounded-full bg-[#0B1220] px-7 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#2563EB]"
+                  >
+                    Load More Products ({remainingCount} left)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount(filteredProducts.length)}
+                    className="rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-[#2563EB] hover:text-[#2563EB]"
+                  >
+                    Show All ({filteredProducts.length})
+                  </button>
+                </div>
+              )}
+            </>
           ) : (
             <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
               <span className="mb-4 grid h-14 w-14 place-items-center rounded-full bg-[#F4F6FA] text-slate-400">
@@ -402,7 +445,7 @@ export default function App() {
         <section
           id="collections"
           aria-label="Shop by Collection"
-          className="mx-auto max-w-[1520px] scroll-mt-28 px-4 pt-12 sm:px-6 lg:px-8"
+          className="cv-auto mx-auto max-w-[1520px] scroll-mt-28 px-4 pt-12 sm:px-6 lg:px-8"
         >
           <div className="mb-5">
             <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#2563EB]">
@@ -424,7 +467,10 @@ export default function App() {
                 <img
                   src={col.banner || col.image}
                   alt={col.name}
+                  width="960"
+                  height="540"
                   loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-108"
                 />
                 <div
@@ -447,6 +493,7 @@ export default function App() {
         {/* Trending Products — Manual Horizontal Slider (4.5 visible on desktop) */}
         <TrendingCarousel
           products={trendingProducts}
+          wishlistSet={wishlistSet}
           onAddToCart={handleAddToCart}
           onQuickView={handleQuickView}
           onToggleWishlist={handleToggleWishlist}
@@ -455,7 +502,7 @@ export default function App() {
         {/* Recommended for You */}
         <section
           aria-label="Recommended for You"
-          className="mx-auto max-w-[1520px] px-4 pt-12 sm:px-6 lg:px-8"
+          className="cv-auto mx-auto max-w-[1520px] px-4 pt-12 sm:px-6 lg:px-8"
         >
           <div className="mb-5 flex items-center gap-3">
             <span className="grid h-10 w-10 place-items-center rounded-2xl bg-blue-50 text-[#2563EB]">
@@ -477,6 +524,7 @@ export default function App() {
               <ProductCard
                 key={`rec-${product.id}`}
                 product={product}
+                wishlisted={wishlistSet.has(product.id)}
                 onAddToCart={handleAddToCart}
                 onQuickView={handleQuickView}
                 onToggleWishlist={handleToggleWishlist}
@@ -489,7 +537,7 @@ export default function App() {
         {recentlyViewed.length > 0 && (
           <section
             aria-label="Recently Viewed"
-            className="mx-auto max-w-[1520px] px-4 pt-12 sm:px-6 lg:px-8"
+            className="cv-auto mx-auto max-w-[1520px] px-4 pt-12 sm:px-6 lg:px-8"
           >
             <div className="mb-5 flex items-center gap-3">
               <span className="grid h-10 w-10 place-items-center rounded-2xl bg-slate-200/70 text-[#0B1220]">
@@ -510,6 +558,7 @@ export default function App() {
                 <ProductCard
                   key={`recent-${product.id}`}
                   product={product}
+                  wishlisted={wishlistSet.has(product.id)}
                   onAddToCart={handleAddToCart}
                   onQuickView={handleQuickView}
                   onToggleWishlist={handleToggleWishlist}
@@ -522,7 +571,7 @@ export default function App() {
         {/* Section 7: Customer Trust Strip */}
         <section
           aria-label="Customer Trust Guarantees"
-          className="mx-auto max-w-[1520px] px-4 pt-12 sm:px-6 lg:px-8"
+          className="cv-auto mx-auto max-w-[1520px] px-4 pt-12 sm:px-6 lg:px-8"
         >
           <div className="grid gap-5 rounded-[26px] border border-slate-200/80 bg-white p-6 shadow-sm sm:grid-cols-2 lg:grid-cols-4 lg:p-8">
             {TRUST_ITEMS.map(({ icon: Icon, title, subtitle }) => (
