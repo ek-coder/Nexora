@@ -44,7 +44,7 @@ export function MobileNav({
   return (
     <nav
       aria-label="Mobile bottom navigation"
-      className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/70 bg-white/80 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_30px_rgba(11,18,32,0.06)] backdrop-blur-xl backdrop-saturate-150 md:hidden"
+      className="fixed bottom-0 left-0 right-0 z-40 border-t border-[#E2E8F0] bg-white/98 pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_24px_rgba(11,18,32,0.06)] md:hidden"
     >
       <div className="grid h-16 grid-cols-4">
         {items.map(({ key, label, icon: Icon, badge, badgeColor, action }) => (

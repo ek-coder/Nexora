@@ -118,7 +118,7 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
                 className="max-w-2xl"
               >
                 <div className="mb-3 flex flex-wrap items-center gap-2 sm:mb-4 sm:gap-2.5">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white ring-1 ring-white/20 backdrop-blur-sm sm:px-3.5 sm:text-xs">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white ring-1 ring-white/20 sm:bg-white/10 sm:px-3.5 sm:text-xs sm:backdrop-blur-sm">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" />
                     {slide.eyebrow}
                   </span>
@@ -148,7 +148,7 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
                     <button
                       type="button"
                       onClick={() => onQuickViewById(slide.featuredProductId)}
-                      className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4.5 py-2.5 text-sm font-semibold text-white ring-1 ring-white/25 backdrop-blur-sm transition hover:bg-white/20 sm:px-6 sm:py-3.5 sm:text-[15px]"
+                      className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4.5 py-2.5 text-sm font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/20 sm:bg-white/10 sm:px-6 sm:py-3.5 sm:text-[15px] sm:backdrop-blur-sm"
                     >
                       Quick View
                     </button>
@@ -164,7 +164,7 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
               type="button"
               onClick={goPrev}
               aria-label="Previous slide"
-              className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/20 backdrop-blur-md transition hover:bg-white hover:text-[#0B1220]"
+              className="grid h-10 w-10 place-items-center rounded-full bg-white/15 text-white ring-1 ring-white/20 transition hover:bg-white hover:text-[#0B1220] md:bg-white/10 md:backdrop-blur-md"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -172,7 +172,7 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
               type="button"
               onClick={goNext}
               aria-label="Next slide"
-              className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/20 backdrop-blur-md transition hover:bg-white hover:text-[#0B1220]"
+              className="grid h-10 w-10 place-items-center rounded-full bg-white/15 text-white ring-1 ring-white/20 transition hover:bg-white hover:text-[#0B1220] md:bg-white/10 md:backdrop-blur-md"
             >
               <ChevronRight className="h-5 w-5" />
             </button>

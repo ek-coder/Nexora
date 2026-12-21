@@ -53,7 +53,7 @@ export function DealBanner({
           <button
             type="button"
             onClick={onViewAllDeals}
-            className="group inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2.5 text-sm font-bold text-white ring-1 ring-white/20 backdrop-blur-sm transition hover:bg-white hover:text-[#0B1220]"
+            className="group inline-flex items-center gap-2 rounded-full bg-white/15 px-5 py-2.5 text-sm font-bold text-white ring-1 ring-white/20 transition hover:bg-white hover:text-[#0B1220] md:bg-white/10 md:backdrop-blur-sm"
           >
             View all discounted items
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -125,7 +125,7 @@ export function DealBanner({
               <button
                 type="button"
                 onClick={() => onQuickView(spotlight)}
-                className="rounded-full bg-white/15 px-5 py-3 text-sm font-bold text-white ring-1 ring-white/25 backdrop-blur-sm transition hover:bg-white/25"
+                className="rounded-full bg-white/18 px-5 py-3 text-sm font-bold text-white ring-1 ring-white/25 transition hover:bg-white/25 md:bg-white/15 md:backdrop-blur-sm"
               >
                 View Full Specs
               </button>

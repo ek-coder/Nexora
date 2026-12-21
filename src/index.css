@@ -87,10 +87,59 @@
   animation: ambientGlow 10s ease-in-out infinite;
 }
 
+/* Lightweight GPU-friendly overlay animations (instant unmount on close) */
+@keyframes nexoraFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes nexoraModalIn {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes nexoraDrawerIn {
+  from { transform: translate3d(100%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes nexoraDrawerLeftIn {
+  from { transform: translate3d(-100%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+.animate-fade-in {
+  animation: nexoraFadeIn 0.16s ease-out both;
+}
+
+.animate-modal-in {
+  animation: nexoraModalIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-drawer-in {
+  animation: nexoraDrawerIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-drawer-left-in {
+  animation: nexoraDrawerLeftIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Disable heavy continuous hero image zoom on mobile to save GPU/battery */
+@media (max-width: 639px) {
+  .animate-ken-burns,
+  .animate-ambient-glow {
+    animation: none !important;
+  }
+}
+
 /* Respect user reduced-motion preference globally */
 @media (prefers-reduced-motion: reduce) {
   .animate-ken-burns,
-  .animate-ambient-glow {
+  .animate-ambient-glow,
+  .animate-fade-in,
+  .animate-modal-in,
+  .animate-drawer-in,
+  .animate-drawer-left-in {
     animation: none !important;
   }
 }

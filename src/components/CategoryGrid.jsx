@@ -114,7 +114,7 @@ export function CategoryGrid({ activeCategory, onSelectCategory, products }) {
                 className={`absolute inset-0 bg-gradient-to-tr ${category.tint} transition-opacity duration-300 group-hover:opacity-85`}
               />
 
-              <span className="absolute right-4 top-4 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-white ring-1 ring-white/25 backdrop-blur-sm">
+              <span className="absolute right-4 top-4 rounded-full bg-[#0B1220]/70 px-2.5 py-0.5 text-[11px] font-bold text-white ring-1 ring-white/25 md:bg-white/15 md:backdrop-blur-sm">
                 {countFor(category.name)}
               </span>
 
@@ -127,7 +127,7 @@ export function CategoryGrid({ activeCategory, onSelectCategory, products }) {
                     {category.tagline}
                   </span>
                 </div>
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-sm transition group-hover:bg-[#F59E0B] group-hover:text-[#0B1220] group-hover:ring-[#F59E0B]">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/20 text-white ring-1 ring-white/25 transition group-hover:bg-[#F59E0B] group-hover:text-[#0B1220] group-hover:ring-[#F59E0B] md:bg-white/15 md:backdrop-blur-sm">
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </span>
               </div>

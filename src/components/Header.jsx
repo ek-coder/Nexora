@@ -121,8 +121,8 @@ export function Header({
       <header
         className={`border-b transition-all duration-300 ${
           scrolled
-            ? 'border-slate-200/70 bg-white/78 shadow-[0_8px_32px_rgba(11,18,32,0.07)] backdrop-blur-2xl backdrop-saturate-150'
-            : 'border-slate-200/80 bg-white/90 backdrop-blur-xl backdrop-saturate-150'
+            ? 'border-slate-200/80 bg-white/98 shadow-[0_8px_28px_rgba(11,18,32,0.07)] md:bg-white/80 md:backdrop-blur-xl md:backdrop-saturate-150'
+            : 'border-slate-200/80 bg-white md:bg-white/92 md:backdrop-blur-md'
         }`}
       >
         <div className="mx-auto flex h-15.5 max-w-[1520px] items-center gap-2 px-3 sm:h-17 sm:gap-5 sm:px-6 lg:gap-7 lg:px-8">
@@ -347,109 +347,97 @@ export function Header({
         </AnimatePresence>
       </header>
 
-      {/* Mobile Navigation Drawer */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 z-50 bg-[#0B1220]/50 backdrop-blur-xs lg:hidden"
-            />
-            <motion.aside
-              initial={{ x: '-100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '-100%' }}
-              transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-              aria-label="Mobile menu"
-              className="fixed bottom-0 left-0 top-0 z-50 flex w-[82vw] max-w-xs flex-col bg-white shadow-2xl lg:hidden"
-            >
-              <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
-                <NexoraLogo />
+      {/* Mobile Navigation Drawer (lightweight CSS transition, zero AnimatePresence hold) */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Mobile menu">
+          <div
+            onClick={() => setMobileMenuOpen(false)}
+            className="animate-fade-in fixed inset-0 bg-[#0B1220]/60"
+          />
+          <aside className="animate-drawer-left-in fixed bottom-0 left-0 top-0 z-10 flex w-[82vw] max-w-xs flex-col bg-white shadow-2xl">
+            <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+              <NexoraLogo />
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Close navigation menu"
+                className="grid h-9 w-9 place-items-center rounded-full bg-[#F4F6FA] text-[#0B1220]"
+              >
+                <X className="h-4.5 w-4.5" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-5">
+              <p className="mb-3 px-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+                Shop by Category
+              </p>
+              <div className="space-y-1">
                 <button
                   type="button"
-                  onClick={() => setMobileMenuOpen(false)}
-                  aria-label="Close navigation menu"
-                  className="grid h-9 w-9 place-items-center rounded-full bg-[#F4F6FA] text-[#0B1220]"
+                  onClick={() => {
+                    onSelectCategory('All');
+                    setMobileMenuOpen(false);
+                  }}
+                  className={`flex w-full items-center justify-between rounded-2xl px-3.5 py-2.5 text-sm font-semibold ${
+                    activeCategory === 'All'
+                      ? 'bg-blue-50 text-[#2563EB]'
+                      : 'text-[#0B1220] hover:bg-[#F4F6FA]'
+                  }`}
                 >
-                  <X className="h-4.5 w-4.5" />
+                  All Categories
                 </button>
-              </div>
-              <div className="flex-1 overflow-y-auto px-4 py-5">
-                <p className="mb-3 px-2 text-xs font-bold uppercase tracking-wider text-slate-400">
-                  Shop by Category
-                </p>
-                <div className="space-y-1">
+                {CATEGORIES.map((cat) => (
                   <button
+                    key={cat.name}
                     type="button"
                     onClick={() => {
-                      onSelectCategory('All');
+                      onSelectCategory(cat.name);
                       setMobileMenuOpen(false);
                     }}
-                    className={`flex w-full items-center justify-between rounded-2xl px-3.5 py-2.5 text-sm font-semibold ${
-                      activeCategory === 'All'
+                    className={`flex w-full items-center gap-3 rounded-2xl px-3 py-2 text-left text-sm font-semibold ${
+                      activeCategory === cat.name
                         ? 'bg-blue-50 text-[#2563EB]'
                         : 'text-[#0B1220] hover:bg-[#F4F6FA]'
                     }`}
                   >
-                    All Categories
+                    <img
+                      src={cat.image}
+                      alt={cat.name}
+                      className="h-10 w-10 rounded-xl bg-[#F4F6FA] object-cover"
+                    />
+                    <span>{cat.name}</span>
                   </button>
-                  {CATEGORIES.map((cat) => (
-                    <button
-                      key={cat.name}
-                      type="button"
-                      onClick={() => {
-                        onSelectCategory(cat.name);
-                        setMobileMenuOpen(false);
-                      }}
-                      className={`flex w-full items-center gap-3 rounded-2xl px-3 py-2 text-left text-sm font-semibold ${
-                        activeCategory === cat.name
-                          ? 'bg-blue-50 text-[#2563EB]'
-                          : 'text-[#0B1220] hover:bg-[#F4F6FA]'
-                      }`}
-                    >
-                      <img
-                        src={cat.image}
-                        alt={cat.name}
-                        className="h-10 w-10 rounded-xl bg-[#F4F6FA] object-cover"
-                      />
-                      <span>{cat.name}</span>
-                    </button>
-                  ))}
-                </div>
+                ))}
+              </div>
 
-                <p className="mb-3 mt-6 px-2 text-xs font-bold uppercase tracking-wider text-slate-400">
-                  Explore
-                </p>
-                <div className="space-y-1">
-                  {[
-                    { label: 'Featured Deals', target: 'featured-deals' },
-                    { label: 'Trending Now', target: 'trending' },
-                    { label: 'Collections', target: 'collections' },
-                  ].map((item) => (
-                    <button
-                      key={item.target}
-                      type="button"
-                      onClick={() => {
-                        onScrollToSection(item.target);
-                        setMobileMenuOpen(false);
-                      }}
-                      className="block w-full rounded-2xl px-3.5 py-2.5 text-left text-sm font-semibold text-slate-700 hover:bg-[#F4F6FA]"
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-                </div>
+              <p className="mb-3 mt-6 px-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+                Explore
+              </p>
+              <div className="space-y-1">
+                {[
+                  { label: 'Featured Deals', target: 'featured-deals' },
+                  { label: 'Trending Now', target: 'trending' },
+                  { label: 'Collections', target: 'collections' },
+                ].map((item) => (
+                  <button
+                    key={item.target}
+                    type="button"
+                    onClick={() => {
+                      onScrollToSection(item.target);
+                      setMobileMenuOpen(false);
+                    }}
+                    className="block w-full rounded-2xl px-3.5 py-2.5 text-left text-sm font-semibold text-slate-700 hover:bg-[#F4F6FA]"
+                  >
+                    {item.label}
+                  </button>
+                ))}
               </div>
-              <div className="border-t border-slate-100 p-4 text-xs text-slate-500">
-                Upgrade Your Everyday · Nexora
-              </div>
-            </motion.aside>
-          </>
-        )}
-      </AnimatePresence>
+            </div>
+            <div className="border-t border-slate-100 p-4 text-xs text-slate-500">
+              Upgrade Your Everyday · Nexora
+            </div>
+          </aside>
+        </div>
+      )}
     </div>
   );
 }

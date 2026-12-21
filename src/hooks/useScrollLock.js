@@ -2,8 +2,9 @@ import { useEffect } from 'react';
 
 /* ==========================================================================
    useScrollLock Hook
-   Crash-safe background scroll lock for desktop and mobile (avoids Chromium
-   "Aw, Snap!" bug caused by toggling position:fixed on <body> during exit).
+   Ultra-light, crash-safe scroll lock using standard overflow:hidden only.
+   Avoids position:fixed and non-passive global touchmove listeners that can
+   crash or stall mobile Chromium compositors after repeated modal toggles.
    ========================================================================== */
 export function useScrollLock(isLocked) {
   useEffect(() => {
@@ -23,21 +24,7 @@ export function useScrollLock(isLocked) {
       body.style.paddingRight = `${scrollbarWidth}px`;
     }
 
-    // Prevent wheel/touch scrolling on the dimmed backdrop behind overlays
-    const preventOutsideScroll = (e) => {
-      if (!e.target.closest?.('[data-scroll-lock-allow]')) {
-        e.preventDefault();
-      }
-    };
-
-    document.addEventListener('touchmove', preventOutsideScroll, {
-      passive: false,
-    });
-    document.addEventListener('wheel', preventOutsideScroll, { passive: false });
-
     return () => {
-      document.removeEventListener('touchmove', preventOutsideScroll);
-      document.removeEventListener('wheel', preventOutsideScroll);
       html.style.overflow = prevHtmlOverflow;
       body.style.overflow = prevBodyOverflow;
       body.style.paddingRight = prevPaddingRight;
