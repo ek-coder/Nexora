@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { HERO_SLIDES } from '../data/catalog';
 
 /* ==========================================================================
    HeroCarousel
-   Section 3: Responsive hero showcase with uncropped 16:9 stacked layout on
-   mobile (full headphones + smoke video always visible) and cinematic overlay
-   on tablet/desktop.
+   Zero-dependency CSS crossfade hero carousel. The smoky looping <video>
+   stays mounted ONCE (never destroyed/recreated on slide change) to prevent
+   hardware decoder crashes in Chromium and mobile webviews.
    ========================================================================== */
 export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
   const [index, setIndex] = useState(0);
@@ -18,8 +17,9 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
   const touchStartX = useRef(null);
 
   const slide = HERO_SLIDES[index];
-  const hasVideo = Boolean(slide.videoSrc);
+  const videoSlide = HERO_SLIDES[0];
 
+  // Auto-advance slides cleanly
   useEffect(() => {
     if (paused) return;
     const interval = setInterval(() => {
@@ -27,6 +27,17 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
     }, 6500);
     return () => clearInterval(interval);
   }, [paused]);
+
+  // Pause/resume persistent <video> without ever unmounting it
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+    if (index === 0) {
+      el.play().catch(() => {});
+    } else {
+      el.pause();
+    }
+  }, [index]);
 
   const goNext = () => setIndex((prev) => (prev + 1) % HERO_SLIDES.length);
   const goPrev = () =>
@@ -58,104 +69,89 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
         <div className="flex flex-col sm:relative sm:block sm:h-[490px] lg:h-[min(calc(100svh-140px),560px)] xl:h-[min(calc(100svh-140px),600px)]">
           {/* Media Stage */}
           <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B1220] sm:absolute sm:inset-0 sm:aspect-auto sm:h-full">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={slide.id}
-                initial={{ opacity: 0.35 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0.2 }}
-                transition={{ duration: 0.45, ease: 'easeOut' }}
-                className="absolute inset-0"
-              >
-                <img
-                  src={slide.image}
-                  alt={slide.imageAlt}
-                  loading="eager"
-                  fetchPriority="high"
-                  decoding="async"
-                  className="animate-ken-burns h-full w-full object-cover object-right sm:object-center"
-                />
+            {/* Render slide images with pure CSS opacity crossfade */}
+            {HERO_SLIDES.map((s, i) => (
+              <img
+                key={s.id}
+                src={s.image}
+                alt={s.imageAlt}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+                className={`absolute inset-0 h-full w-full object-cover object-right transition-opacity duration-500 ease-out sm:object-center ${
+                  i === index ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            ))}
 
-                {hasVideo && (
-                  <video
-                    ref={videoRef}
-                    src={slide.videoSrc}
-                    poster={slide.image}
-                    preload="auto"
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    onCanPlay={() => setVideoReady(true)}
-                    onError={() => setVideoReady(false)}
-                    aria-hidden="true"
-                    className={`absolute inset-0 h-full w-full object-cover object-right transition-opacity duration-500 sm:object-center ${
-                      videoReady ? 'opacity-100' : 'opacity-0'
-                    }`}
-                  />
-                )}
+            {/* Persistent looping <video> mounted ONCE (hidden via opacity on slides 2-4) */}
+            {videoSlide.videoSrc && (
+              <video
+                ref={videoRef}
+                src={videoSlide.videoSrc}
+                poster={videoSlide.image}
+                preload="metadata"
+                autoPlay
+                loop
+                muted
+                playsInline
+                onCanPlay={() => setVideoReady(true)}
+                onError={() => setVideoReady(false)}
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-right transition-opacity duration-500 sm:object-center ${
+                  index === 0 && videoReady ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            )}
 
-                {/* Desktop gradient overlays for crisp text contrast */}
-                <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#0B1220] via-[#0B1220]/70 to-[#0B1220]/10 sm:block" />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1220] via-transparent to-transparent sm:from-[#0B1220]/75" />
-                <div
-                  aria-hidden="true"
-                  className="animate-ambient-glow pointer-events-none absolute -right-16 top-0 hidden h-72 w-72 rounded-full bg-[#2563EB]/30 blur-3xl sm:block"
-                />
-              </motion.div>
-            </AnimatePresence>
+            {/* Contrast Gradient Overlays */}
+            <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#0B1220] via-[#0B1220]/70 to-[#0B1220]/10 sm:block" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1220] via-transparent to-transparent sm:from-[#0B1220]/75" />
           </div>
 
           {/* Foreground Copy & CTA */}
           <div className="relative z-10 flex flex-col justify-center px-5 pb-14 pt-4 sm:h-full sm:px-12 sm:pb-12 sm:pt-10 lg:px-16 xl:px-20">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={slide.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.35, ease: 'easeOut' }}
-                className="max-w-2xl"
-              >
-                <div className="mb-3 flex flex-wrap items-center gap-2 sm:mb-4 sm:gap-2.5">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white ring-1 ring-white/20 sm:bg-white/10 sm:px-3.5 sm:text-xs sm:backdrop-blur-sm">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" />
-                    {slide.eyebrow}
-                  </span>
-                  <span className="rounded-full bg-[#F59E0B] px-3 py-1 text-[11px] font-bold text-[#0B1220] sm:text-xs">
-                    {slide.accentTag}
-                  </span>
-                </div>
+            <div key={slide.id} className="animate-fade-in max-w-2xl">
+              <div className="mb-3 flex flex-wrap items-center gap-2 sm:mb-4 sm:gap-2.5">
+                <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white ring-1 ring-white/20 sm:bg-white/10 sm:px-3.5 sm:text-xs sm:backdrop-blur-sm">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" />
+                  {slide.eyebrow}
+                </span>
+                <span
+                  style={{ backgroundColor: '#F59E0B', color: '#0B1220' }}
+                  className="rounded-full px-3 py-1 text-[11px] font-bold sm:text-xs"
+                >
+                  {slide.accentTag}
+                </span>
+              </div>
 
-                <h1 className="font-display text-[28px] font-extrabold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[3.5rem] xl:text-6xl">
-                  {slide.title}
-                </h1>
-                <p className="mt-2.5 max-w-lg text-sm leading-relaxed text-[#CBD5E1] sm:mt-4 sm:text-base lg:text-[17px]">
-                  {slide.subtitle}
-                </p>
+              <h1 className="font-display text-[28px] font-extrabold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[3.5rem] xl:text-6xl">
+                {slide.title}
+              </h1>
+              <p className="mt-2.5 max-w-lg text-sm leading-relaxed text-[#CBD5E1] sm:mt-4 sm:text-base lg:text-[17px]">
+                {slide.subtitle}
+              </p>
 
-                <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-6 sm:gap-3">
+              <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-6 sm:gap-3">
+                <button
+                  type="button"
+                  onClick={() => onExploreSlide(slide)}
+                  style={{ backgroundColor: '#2563EB', color: '#FFFFFF' }}
+                  className="group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold shadow-lg transition hover:brightness-110 sm:px-7 sm:py-3.5 sm:text-[15px]"
+                >
+                  {slide.ctaLabel}
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </button>
+                {slide.featuredProductId && (
                   <button
                     type="button"
-                    onClick={() => onExploreSlide(slide)}
-                    style={{ backgroundColor: '#2563EB', color: '#FFFFFF' }}
-                    className="group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold shadow-lg transition hover:brightness-110 sm:px-7 sm:py-3.5 sm:text-[15px]"
+                    onClick={() => onQuickViewById(slide.featuredProductId)}
+                    className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4.5 py-2.5 text-sm font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/20 sm:bg-white/10 sm:px-6 sm:py-3.5 sm:text-[15px] sm:backdrop-blur-sm"
                   >
-                    {slide.ctaLabel}
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                    Quick View
                   </button>
-                  {slide.featuredProductId && (
-                    <button
-                      type="button"
-                      onClick={() => onQuickViewById(slide.featuredProductId)}
-                      className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4.5 py-2.5 text-sm font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/20 sm:bg-white/10 sm:px-6 sm:py-3.5 sm:text-[15px] sm:backdrop-blur-sm"
-                    >
-                      Quick View
-                    </button>
-                  )}
-                </div>
-              </motion.div>
-            </AnimatePresence>
+                )}
+              </div>
+            </div>
           </div>
 
           {/* Desktop Bottom-Right Slide Arrows */}
@@ -193,7 +189,8 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
                 aria-label={`Go to slide ${i + 1}: ${s.title}`}
                 onClick={() => setIndex(i)}
                 style={{
-                  backgroundColor: i === index ? '#F59E0B' : 'rgba(255,255,255,0.4)',
+                  backgroundColor:
+                    i === index ? '#F59E0B' : 'rgba(255,255,255,0.4)',
                 }}
                 className={`h-2 rounded-full transition-all duration-300 ${
                   i === index ? 'w-7' : 'w-2'

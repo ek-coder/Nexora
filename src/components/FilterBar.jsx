@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
 import {
   Check,
   ChevronDown,
@@ -65,45 +64,39 @@ function CustomSelect({ label, icon: Icon, value, options, onChange, align = 'le
         />
       </button>
 
-      <AnimatePresence>
-        {open && (
-          <motion.ul
-            role="listbox"
-            initial={{ opacity: 0, y: 8, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 6, scale: 0.97 }}
-            transition={{ duration: 0.16, ease: 'easeOut' }}
-            className={`absolute top-[calc(100%+0.5rem)] z-30 min-w-[225px] overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-2xl shadow-slate-900/14 ${
-              align === 'right' ? 'right-0' : 'left-0'
-            }`}
-          >
-            {options.map((opt) => {
-              const isSelected = opt.value === value;
-              return (
-                <li key={opt.value}>
-                  <button
-                    type="button"
-                    role="option"
-                    aria-selected={isSelected}
-                    onClick={() => {
-                      onChange(opt.value);
-                      setOpen(false);
-                    }}
-                    className={`flex w-full items-center justify-between gap-3 rounded-xl px-4 py-2.5 text-left text-sm transition ${
-                      isSelected
-                        ? 'bg-blue-50 font-bold text-[#2563EB]'
-                        : 'font-medium text-[#0B1220] hover:bg-[#F4F6FA]'
-                    }`}
-                  >
-                    <span>{opt.label}</span>
-                    {isSelected && <Check className="h-4 w-4 shrink-0 text-[#2563EB]" />}
-                  </button>
-                </li>
-              );
-            })}
-          </motion.ul>
-        )}
-      </AnimatePresence>
+      {open && (
+        <ul
+          role="listbox"
+          className={`animate-fade-in absolute top-[calc(100%+0.5rem)] z-30 min-w-[225px] overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-2xl shadow-slate-900/14 ${
+            align === 'right' ? 'right-0' : 'left-0'
+          }`}
+        >
+          {options.map((opt) => {
+            const isSelected = opt.value === value;
+            return (
+              <li key={opt.value}>
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={isSelected}
+                  onClick={() => {
+                    onChange(opt.value);
+                    setOpen(false);
+                  }}
+                  className={`flex w-full items-center justify-between gap-3 rounded-xl px-4 py-2.5 text-left text-sm transition ${
+                    isSelected
+                      ? 'bg-blue-50 font-bold text-[#2563EB]'
+                      : 'font-medium text-[#0B1220] hover:bg-[#F4F6FA]'
+                  }`}
+                >
+                  <span>{opt.label}</span>
+                  {isSelected && <Check className="h-4 w-4 shrink-0 text-[#2563EB]" />}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </div>
   );
 }

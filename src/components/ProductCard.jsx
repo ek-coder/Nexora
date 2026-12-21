@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'motion/react';
 import { Check, Eye, Heart, Plus, Star, Truck } from 'lucide-react';
 import { useWishlist } from '../context/WishlistContext';
 import {
@@ -95,9 +94,8 @@ export function ProductCard({
         </div>
 
         {/* Wishlist Heart */}
-        <motion.button
+        <button
           type="button"
-          whileTap={{ scale: 0.8 }}
           onClick={(e) => {
             e.stopPropagation();
             onToggleWishlist(product);
@@ -107,7 +105,7 @@ export function ProductCard({
               ? `Remove ${product.name} from wishlist`
               : `Save ${product.name} to wishlist`
           }
-          className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/95 text-[#0B1220] shadow-sm ring-1 ring-slate-200/70 transition hover:scale-105 hover:bg-white md:bg-white/85 md:ring-white md:backdrop-blur-md"
+          className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/95 text-[#0B1220] shadow-sm ring-1 ring-slate-200/70 transition hover:scale-105 hover:bg-white active:scale-90 md:bg-white/85 md:ring-white md:backdrop-blur-md"
         >
           <Heart
             style={
@@ -117,7 +115,7 @@ export function ProductCard({
             }
             className="h-4.5 w-4.5 transition-colors"
           />
-        </motion.button>
+        </button>
 
         {/* Floating Quick View Pill (revealed on hover on desktop) */}
         <button

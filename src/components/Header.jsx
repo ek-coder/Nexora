@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
 import {
   ChevronDown,
   Heart,
@@ -81,24 +80,18 @@ export function Header({
       {/* Section 1: Slim Midnight Announcement Bar */}
       <div className="bg-[#0B1220] text-white">
         <div className="mx-auto flex h-9 max-w-[1520px] items-center justify-center gap-3 px-4 sm:px-6 lg:px-8">
-          <AnimatePresence mode="wait">
-            <motion.button
-              key={currentAnnouncement.id}
-              type="button"
-              onClick={handleAnnouncementClick}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.25 }}
-              className="flex items-center gap-2 truncate text-[13px] font-medium text-slate-200 transition hover:text-white"
-            >
-              <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#F59E0B]" />
-              <span className="truncate">{currentAnnouncement.text}</span>
-              <span className="hidden shrink-0 font-semibold text-[#F59E0B] sm:inline">
-                · {currentAnnouncement.cta}
-              </span>
-            </motion.button>
-          </AnimatePresence>
+          <button
+            key={currentAnnouncement.id}
+            type="button"
+            onClick={handleAnnouncementClick}
+            className="animate-fade-in flex items-center gap-2 truncate text-[13px] font-medium text-slate-200 transition hover:text-white"
+          >
+            <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#F59E0B]" />
+            <span className="truncate">{currentAnnouncement.text}</span>
+            <span className="hidden shrink-0 font-semibold text-[#F59E0B] sm:inline">
+              · {currentAnnouncement.cta}
+            </span>
+          </button>
 
           <button
             type="button"
@@ -185,15 +178,8 @@ export function Header({
                 />
               </button>
 
-              <AnimatePresence>
-                {megaOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 6 }}
-                    transition={{ duration: 0.18 }}
-                    className="absolute right-0 top-[calc(100%+0.4rem)] w-[520px] rounded-3xl border border-slate-200/80 bg-white p-5 shadow-2xl shadow-slate-900/12"
-                  >
+              {megaOpen && (
+                <div className="animate-fade-in absolute right-0 top-[calc(100%+0.4rem)] w-[520px] rounded-3xl border border-slate-200/80 bg-white p-5 shadow-2xl shadow-slate-900/12">
                     <div className="mb-3 flex items-center justify-between">
                       <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
                         Explore Categories
@@ -240,9 +226,8 @@ export function Header({
                         </button>
                       ))}
                     </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                </div>
+              )}
             </div>
 
             {NAV_LINKS.map((link) => {
@@ -319,32 +304,24 @@ export function Header({
         </div>
 
         {/* Mobile Expandable Search */}
-        <AnimatePresence>
-          {mobileSearchOpen && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="overflow-visible border-t border-slate-100 bg-white px-4 pb-3.5 pt-3 md:hidden"
-            >
-              <SearchBar
-                products={products}
-                query={searchQuery}
-                onQueryChange={onSearchQueryChange}
-                onSelectProduct={(p) => {
-                  setMobileSearchOpen(false);
-                  onSelectProduct(p);
-                }}
-                onSubmitSearch={(q) => {
-                  setMobileSearchOpen(false);
-                  onSubmitSearch(q);
-                }}
-                autoFocus
-              />
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {mobileSearchOpen && (
+          <div className="animate-fade-in overflow-visible border-t border-slate-100 bg-white px-4 pb-3.5 pt-3 md:hidden">
+            <SearchBar
+              products={products}
+              query={searchQuery}
+              onQueryChange={onSearchQueryChange}
+              onSelectProduct={(p) => {
+                setMobileSearchOpen(false);
+                onSelectProduct(p);
+              }}
+              onSubmitSearch={(q) => {
+                setMobileSearchOpen(false);
+                onSubmitSearch(q);
+              }}
+              autoFocus
+            />
+          </div>
+        )}
       </header>
 
       {/* Mobile Navigation Drawer (lightweight CSS transition, zero AnimatePresence hold) */}

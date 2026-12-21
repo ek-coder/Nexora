@@ -2,32 +2,26 @@ import { useEffect } from 'react';
 
 /* ==========================================================================
    useScrollLock Hook
-   Ultra-light, crash-safe scroll lock using standard overflow:hidden only.
-   Avoids position:fixed and non-passive global touchmove listeners that can
-   crash or stall mobile Chromium compositors after repeated modal toggles.
+   Minimal, crash-safe scroll lock toggling a class on <body> only.
+   Never mutates <html> overflow or position:fixed, eliminating Chromium
+   compositor crashes across desktop, mobile, and embedded webviews.
    ========================================================================== */
+let openOverlayCount = 0;
+
 export function useScrollLock(isLocked) {
   useEffect(() => {
     if (!isLocked) return;
 
-    const html = document.documentElement;
-    const body = document.body;
-    const scrollbarWidth = window.innerWidth - html.clientWidth;
-
-    const prevHtmlOverflow = html.style.overflow;
-    const prevBodyOverflow = body.style.overflow;
-    const prevPaddingRight = body.style.paddingRight;
-
-    html.style.overflow = 'hidden';
-    body.style.overflow = 'hidden';
-    if (scrollbarWidth > 0) {
-      body.style.paddingRight = `${scrollbarWidth}px`;
+    openOverlayCount += 1;
+    if (openOverlayCount === 1) {
+      document.body.style.overflow = 'hidden';
     }
 
     return () => {
-      html.style.overflow = prevHtmlOverflow;
-      body.style.overflow = prevBodyOverflow;
-      body.style.paddingRight = prevPaddingRight;
+      openOverlayCount = Math.max(0, openOverlayCount - 1);
+      if (openOverlayCount === 0) {
+        document.body.style.overflow = '';
+      }
     };
   }, [isLocked]);
 }

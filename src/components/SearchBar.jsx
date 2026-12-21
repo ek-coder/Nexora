@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, Search, SearchX, X } from 'lucide-react';
 import { formatINR } from '../utils/format';
 
@@ -94,15 +93,10 @@ export function SearchBar({
       </form>
 
       {/* Live Suggestions Dropdown */}
-      <AnimatePresence>
-        {showDropdown && (
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 6 }}
-            transition={{ duration: 0.16 }}
-            className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-2xl shadow-slate-900/15 md:bg-white/95 md:backdrop-blur-xl"
-          >
+      {showDropdown && (
+        <div
+          className="animate-fade-in absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-2xl shadow-slate-900/15 md:bg-white/95 md:backdrop-blur-xl"
+        >
             {suggestions.length > 0 ? (
               <>
                 <ul className="divide-y divide-slate-100" role="listbox">
@@ -155,9 +149,8 @@ export function SearchBar({
                 </p>
               </div>
             )}
-          </motion.div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
     </div>
   );
 }
