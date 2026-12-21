@@ -16,7 +16,7 @@ export function CategoryGrid({ activeCategory, onSelectCategory, products }) {
     <section
       id="categories"
       aria-label="Shop by Category"
-      className="mx-auto max-w-[1680px] scroll-mt-32 px-5 pt-14 sm:px-8 lg:px-10"
+      className="mx-auto max-w-[1680px] scroll-mt-36 px-5 pt-14 sm:px-8 lg:px-10"
     >
       <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
         <div>

@@ -63,7 +63,7 @@ export function SearchBar({
     <div ref={containerRef} className={`relative w-full ${className}`}>
       <form onSubmit={handleSubmit} role="search" aria-label="Search products">
         <div className="relative flex items-center">
-          <Search className="pointer-events-none absolute left-4 h-4.5 w-4.5 text-slate-400" />
+          <Search className="pointer-events-none absolute left-4 h-4.5 w-4.5 text-slate-600" />
           <input
             type="text"
             value={query}
@@ -75,7 +75,7 @@ export function SearchBar({
             }}
             placeholder={placeholder}
             aria-label="Search products"
-            className="h-11 w-full rounded-full border border-slate-200/90 bg-[#F4F6FA] pl-11 pr-10 text-sm text-[#0B1220] placeholder-slate-400 outline-none transition focus:border-[#2563EB] focus:bg-white focus:ring-4 focus:ring-[#2563EB]/10"
+            className="h-12 w-full rounded-full border border-slate-300/90 bg-slate-100/95 pl-11.5 pr-11 text-sm font-medium text-[#0B1220] placeholder-slate-500 shadow-xs outline-none transition duration-200 hover:border-slate-400/90 hover:bg-white focus:border-[#2563EB] focus:bg-white focus:shadow-sm focus:ring-4 focus:ring-[#2563EB]/15"
           />
           {query && (
             <button
@@ -101,7 +101,7 @@ export function SearchBar({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 6 }}
             transition={{ duration: 0.16 }}
-            className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-2xl shadow-slate-900/12"
+            className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 shadow-2xl shadow-slate-900/15 backdrop-blur-xl"
           >
             {suggestions.length > 0 ? (
               <>

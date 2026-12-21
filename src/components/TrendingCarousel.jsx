@@ -64,7 +64,7 @@ export function TrendingCarousel({
     <section
       id="trending"
       aria-label="Trending Products"
-      className="mx-auto max-w-[1680px] scroll-mt-32 px-5 pt-18 sm:px-8 lg:px-10"
+      className="mx-auto max-w-[1680px] scroll-mt-36 px-5 pt-18 sm:px-8 lg:px-10"
     >
       {/* Header + Manual Left / Right Controls */}
       <div className="mb-7 flex items-end justify-between gap-4">

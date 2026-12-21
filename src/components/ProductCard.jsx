@@ -106,7 +106,7 @@ export function ProductCard({
               ? `Remove ${product.name} from wishlist`
               : `Save ${product.name} to wishlist`
           }
-          className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/95 text-[#0B1220] shadow-sm ring-1 ring-slate-200/70 backdrop-blur-xs transition hover:scale-105 hover:bg-white"
+          className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/75 text-[#0B1220] shadow-sm ring-1 ring-white/80 backdrop-blur-md transition hover:scale-105 hover:bg-white"
         >
           <Heart
             className={`h-4.5 w-4.5 transition-colors ${
@@ -119,7 +119,7 @@ export function ProductCard({
         <button
           type="button"
           onClick={() => onQuickView(product)}
-          className="absolute bottom-3 left-1/2 flex -translate-x-1/2 translate-y-2 items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-[#0B1220] opacity-0 shadow-md backdrop-blur-sm transition-all duration-200 hover:bg-[#0B1220] hover:text-white group-hover:translate-y-0 group-hover:opacity-100"
+          className="absolute bottom-3 left-1/2 flex -translate-x-1/2 translate-y-2 items-center gap-1.5 rounded-full bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-[#0B1220] opacity-0 shadow-md ring-1 ring-white/70 backdrop-blur-md transition-all duration-200 hover:bg-[#0B1220] hover:text-white hover:ring-[#0B1220] group-hover:translate-y-0 group-hover:opacity-100"
         >
           <Eye className="h-3.5 w-3.5" />
           Quick View

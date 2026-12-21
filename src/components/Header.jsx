@@ -117,15 +117,15 @@ export function Header({
         </div>
       </div>
 
-      {/* Section 2: Sleek Single-Row Glass Sticky Navbar */}
+      {/* Section 2: Sleek Single-Row Frosted Glass Sticky Navbar */}
       <header
-        className={`border-b transition-all duration-200 ${
+        className={`border-b transition-all duration-300 ${
           scrolled
-            ? 'border-slate-200/90 bg-white/92 shadow-md shadow-slate-900/5 backdrop-blur-xl'
-            : 'border-slate-200/70 bg-white/95 backdrop-blur-md'
+            ? 'border-slate-200/70 bg-white/78 shadow-[0_8px_32px_rgba(11,18,32,0.07)] backdrop-blur-2xl backdrop-saturate-150'
+            : 'border-slate-200/80 bg-white/90 backdrop-blur-xl backdrop-saturate-150'
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-[1680px] items-center gap-2 px-3 sm:h-18 sm:gap-5 sm:px-8 lg:gap-7 lg:px-10">
+        <div className="mx-auto flex h-17 max-w-[1680px] items-center gap-2 px-3 sm:h-20 sm:gap-5 sm:px-8 lg:gap-8 lg:px-10">
           {/* Mobile Trigger + Brand Logo */}
           <div className="flex items-center gap-2 sm:gap-3">
             <button
@@ -150,7 +150,7 @@ export function Header({
             </a>
           </div>
 
-          {/* Search Bar — Generous & Centered */}
+          {/* Search Bar — Prominent, High-Contrast & Centered */}
           <div className="hidden flex-1 md:block md:max-w-lg lg:max-w-md xl:max-w-xl">
             <SearchBar
               products={products}

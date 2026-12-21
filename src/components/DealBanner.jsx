@@ -27,7 +27,7 @@ export function DealBanner({
     <section
       id="featured-deals"
       aria-label="Featured Deals"
-      className="relative mt-18 scroll-mt-32 overflow-hidden bg-[#0B1220] py-18 lg:py-22"
+      className="relative mt-18 scroll-mt-36 overflow-hidden bg-[#0B1220] py-18 lg:py-22"
     >
       <div
         aria-hidden="true"

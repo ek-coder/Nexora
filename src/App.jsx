@@ -323,7 +323,7 @@ export default function App() {
         <section
           id="catalogue"
           aria-label="Product Catalogue"
-          className="mx-auto max-w-[1680px] scroll-mt-32 px-5 pt-18 sm:px-8 lg:px-10"
+          className="mx-auto max-w-[1680px] scroll-mt-36 px-5 pt-18 sm:px-8 lg:px-10"
         >
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -401,7 +401,7 @@ export default function App() {
         <section
           id="collections"
           aria-label="Shop by Collection"
-          className="mx-auto max-w-[1680px] scroll-mt-32 px-5 pt-18 sm:px-8 lg:px-10"
+          className="mx-auto max-w-[1680px] scroll-mt-36 px-5 pt-18 sm:px-8 lg:px-10"
         >
           <div className="mb-7">
             <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#2563EB]">
