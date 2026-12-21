@@ -10,31 +10,7 @@ A modern electronics and lifestyle marketplace built with **React**, **Vite**, *
 
 ## Preview
 
-### Smoky Looping Hero Banner & Frosted Glass Header
 ![Nexora Hero Banner with looping smoky headphones video and frosted glass navbar](docs/screenshots/hero.png)
-
-### Shop by Category
-![Nexora dark studio photographic category tiles](docs/screenshots/categories.png)
-
-### Deal of the Day
-![Nexora Deal of the Day spotlight banner and featured deals grid](docs/screenshots/deals.png)
-
-### All Products & Custom Filter Toolbar
-![Nexora All Products 4-column grid with budget pills, rating and sort dropdowns](docs/screenshots/catalogue.png)
-
-### Trending Products — 4.5-Card Horizontal Slider
-![Nexora Trending Products horizontal slider showing 4.5 cards](docs/screenshots/trending.png)
-
-### Shop by Collection — Editorial Bento Grid
-![Nexora Shop by Collection bento grid](docs/screenshots/collections.png)
-
-### Product Quick View & Persistent Shopping Cart
-| Quick View Modal | Cart Drawer |
-| :---: | :---: |
-| ![Nexora Product Quick View modal](docs/screenshots/quick-view.png) | ![Nexora Shopping Cart drawer with free delivery bar](docs/screenshots/cart-drawer.png) |
-
-### Trust Guarantees & Footer
-![Nexora Trust Guarantees and Footer](docs/screenshots/footer.png)
 
 ---
 
