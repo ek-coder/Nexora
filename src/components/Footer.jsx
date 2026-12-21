@@ -3,18 +3,24 @@ import { NexoraLogo } from './NexoraLogo';
 
 /* ==========================================================================
    Footer
-   Section 8: Premium dark Midnight footer where every link works — either
-   filtering the catalogue or opening an informational modal.
+   Section 8: High-contrast dark Midnight footer using explicit universal hex
+   text colors so every link is crisp on all mobile & desktop browsers.
    ========================================================================== */
 export function Footer({ onSelectCategory, onOpenInfo, onScrollToSection }) {
   return (
-    <footer className="mt-20 bg-[#0B1220] pb-24 text-slate-300 md:pb-0">
-      <div className="mx-auto max-w-[1520px] px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+    <footer
+      style={{ backgroundColor: '#0B1220', color: '#E2E8F0' }}
+      className="mt-16 pb-24 md:pb-0"
+    >
+      <div className="mx-auto max-w-[1520px] px-5 py-12 sm:px-6 sm:py-14 lg:px-8">
+        <div className="grid grid-cols-2 gap-8 sm:gap-10 lg:grid-cols-4">
           {/* Brand */}
-          <div className="sm:col-span-2 lg:col-span-1">
+          <div className="col-span-2 lg:col-span-1">
             <NexoraLogo inverted />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
+            <p
+              style={{ color: '#CBD5E1' }}
+              className="mt-3.5 max-w-xs text-sm leading-relaxed"
+            >
               Upgrade your everyday with a smarter, calmer electronics and
               lifestyle shopping experience.
             </p>
@@ -22,17 +28,21 @@ export function Footer({ onSelectCategory, onOpenInfo, onScrollToSection }) {
 
           {/* Shop */}
           <div>
-            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white">
+            <h3
+              style={{ color: '#FFFFFF' }}
+              className="font-display text-sm font-bold uppercase tracking-wider"
+            >
               Shop
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-3.5 space-y-2.5 text-sm">
               {['Mobiles', 'Laptops', 'Audio', 'Wearables', 'Accessories'].map(
                 (cat) => (
                   <li key={cat}>
                     <button
                       type="button"
                       onClick={() => onSelectCategory(cat)}
-                      className="text-slate-400 transition hover:text-white"
+                      style={{ color: '#CBD5E1' }}
+                      className="transition hover:text-white"
                     >
                       {cat}
                     </button>
@@ -44,10 +54,13 @@ export function Footer({ onSelectCategory, onOpenInfo, onScrollToSection }) {
 
           {/* Customer Care */}
           <div>
-            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white">
+            <h3
+              style={{ color: '#FFFFFF' }}
+              className="font-display text-sm font-bold uppercase tracking-wider"
+            >
               Customer Care
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-3.5 space-y-2.5 text-sm">
               {[
                 { label: 'FAQs', key: 'faqs' },
                 { label: 'Easy Returns', key: 'returns' },
@@ -62,7 +75,8 @@ export function Footer({ onSelectCategory, onOpenInfo, onScrollToSection }) {
                         ? onScrollToSection(link.scroll)
                         : onOpenInfo(link.key)
                     }
-                    className="text-slate-400 transition hover:text-white"
+                    style={{ color: '#CBD5E1' }}
+                    className="transition hover:text-white"
                   >
                     {link.label}
                   </button>
@@ -72,11 +86,14 @@ export function Footer({ onSelectCategory, onOpenInfo, onScrollToSection }) {
           </div>
 
           {/* Company & Legal */}
-          <div>
-            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white">
+          <div className="col-span-2 lg:col-span-1">
+            <h3
+              style={{ color: '#FFFFFF' }}
+              className="font-display text-sm font-bold uppercase tracking-wider"
+            >
               Company
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-3.5 flex flex-wrap gap-x-6 gap-y-2.5 text-sm lg:flex-col lg:gap-y-2.5">
               {[
                 { label: 'About Nexora', key: 'about' },
                 { label: 'Privacy Policy', key: 'privacy' },
@@ -86,7 +103,8 @@ export function Footer({ onSelectCategory, onOpenInfo, onScrollToSection }) {
                   <button
                     type="button"
                     onClick={() => onOpenInfo(link.key)}
-                    className="text-slate-400 transition hover:text-white"
+                    style={{ color: '#CBD5E1' }}
+                    className="transition hover:text-white"
                   >
                     {link.label}
                   </button>
@@ -97,7 +115,8 @@ export function Footer({ onSelectCategory, onOpenInfo, onScrollToSection }) {
                   href="https://github.com/ek-coder/Nexora"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-slate-400 transition hover:text-white"
+                  style={{ color: '#CBD5E1' }}
+                  className="inline-flex items-center gap-1 transition hover:text-white"
                 >
                   GitHub Repository
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -107,7 +126,10 @@ export function Footer({ onSelectCategory, onOpenInfo, onScrollToSection }) {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
+        <div
+          style={{ borderColor: 'rgba(255,255,255,0.14)', color: '#94A3B8' }}
+          className="mt-10 flex flex-col items-start justify-between gap-2 border-t pt-5 text-xs sm:flex-row sm:items-center"
+        >
           <p>© 2026 Nexora. All rights reserved.</p>
           <p>Built with React, Vite, Tailwind CSS & Motion.</p>
         </div>

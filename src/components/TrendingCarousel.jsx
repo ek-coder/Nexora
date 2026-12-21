@@ -4,8 +4,8 @@ import { ProductCard } from './ProductCard';
 
 /* ==========================================================================
    TrendingCarousel
-   Manual horizontal product rail displaying 4.5 products at once on desktop
-   so shoppers can smoothly slide, swipe, or drag left/right to discover more.
+   Smooth 60fps horizontal slider showing 4.5 products on desktop and effortless
+   touch-momentum swiping on mobile (snap-proximity + zero layout thrash).
    ========================================================================== */
 export function TrendingCarousel({
   products,
@@ -18,7 +18,6 @@ export function TrendingCarousel({
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
 
-  // Sync arrow button availability with current scroll position
   const updateArrows = () => {
     const el = railRef.current;
     if (!el) return;
@@ -35,14 +34,15 @@ export function TrendingCarousel({
   const scrollByCards = (direction) => {
     const el = railRef.current;
     if (!el) return;
-    const step = Math.max(300, el.clientWidth * 0.65);
+    const step = Math.max(260, el.clientWidth * 0.65);
     el.scrollBy({ left: direction * step, behavior: 'smooth' });
   };
 
-  // Smooth desktop mouse click-and-drag scrolling
+  // Smooth desktop mouse click-and-drag scrolling (touch uses native momentum)
   const handleMouseDown = (e) => {
+    if (e.button !== 0 || e.target.closest('button, a')) return;
     const el = railRef.current;
-    if (!el || e.target.closest('button, a')) return;
+    if (!el) return;
     dragState.current = {
       active: true,
       startX: e.pageX - el.offsetLeft,
@@ -53,7 +53,7 @@ export function TrendingCarousel({
     if (!dragState.current.active || !railRef.current) return;
     e.preventDefault();
     const x = e.pageX - railRef.current.offsetLeft;
-    const walk = (x - dragState.current.startX) * 1.15;
+    const walk = (x - dragState.current.startX) * 1.1;
     railRef.current.scrollLeft = dragState.current.scrollLeft - walk;
   };
   const endDrag = () => {
@@ -66,14 +66,14 @@ export function TrendingCarousel({
       aria-label="Trending Products"
       className="mx-auto max-w-[1520px] scroll-mt-28 px-4 pt-12 sm:px-6 lg:px-8"
     >
-      {/* Header + Manual Left / Right Controls */}
-      <div className="mb-7 flex items-end justify-between gap-4">
-        <div className="flex items-center gap-3.5">
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-amber-50 text-[#F59E0B] ring-1 ring-amber-200/70">
-            <TrendingUp className="h-6 w-6" />
+      {/* Header + Left / Right Controls (visible on both mobile and desktop) */}
+      <div className="mb-5 flex items-end justify-between gap-3 sm:mb-7">
+        <div className="flex items-center gap-3">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-[#FFFBEB] text-[#F59E0B] ring-1 ring-[#FDE68A] sm:h-12 sm:w-12">
+            <TrendingUp className="h-5 w-5 sm:h-6 sm:w-6" />
           </span>
           <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#F59E0B]">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#F59E0B]">
               Hot Right Now
             </p>
             <h2 className="mt-0.5 font-display text-2xl font-extrabold text-[#0B1220] sm:text-3xl">
@@ -82,29 +82,29 @@ export function TrendingCarousel({
           </div>
         </div>
 
-        <div className="hidden items-center gap-2 sm:flex">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => scrollByCards(-1)}
             disabled={!canPrev}
             aria-label="Slide trending products left"
-            className="grid h-11 w-11 place-items-center rounded-full border border-slate-200 bg-white text-[#0B1220] shadow-xs transition hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-slate-200 disabled:hover:bg-white disabled:hover:text-[#0B1220]"
+            className="grid h-9 w-9 place-items-center rounded-full border border-[#E2E8F0] bg-white text-[#0B1220] shadow-xs transition hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white disabled:cursor-not-allowed disabled:opacity-35 sm:h-11 sm:w-11"
           >
-            <ChevronLeft className="h-5 w-5" />
+            <ChevronLeft className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
           </button>
           <button
             type="button"
             onClick={() => scrollByCards(1)}
             disabled={!canNext}
             aria-label="Slide trending products right"
-            className="grid h-11 w-11 place-items-center rounded-full border border-slate-200 bg-white text-[#0B1220] shadow-xs transition hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-slate-200 disabled:hover:bg-white disabled:hover:text-[#0B1220]"
+            className="grid h-9 w-9 place-items-center rounded-full border border-[#E2E8F0] bg-white text-[#0B1220] shadow-xs transition hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white disabled:cursor-not-allowed disabled:opacity-35 sm:h-11 sm:w-11"
           >
-            <ChevronRight className="h-5 w-5" />
+            <ChevronRight className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
           </button>
         </div>
       </div>
 
-      {/* Horizontal Rail — 4.5 cards visible on desktop */}
+      {/* Smooth Touch-Momentum Horizontal Rail (4.5 visible on desktop) */}
       <div
         ref={railRef}
         onScroll={updateArrows}
@@ -112,15 +112,17 @@ export function TrendingCarousel({
         onMouseMove={handleMouseMove}
         onMouseUp={endDrag}
         onMouseLeave={endDrag}
-        className="no-scrollbar -mx-4 flex cursor-grab snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 active:cursor-grabbing sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0"
+        style={{ WebkitOverflowScrolling: 'touch' }}
+        className="no-scrollbar -mx-4 flex cursor-grab touch-pan-x snap-x snap-proximity gap-3.5 overflow-x-auto overscroll-x-contain px-4 pb-3 active:cursor-grabbing sm:-mx-6 sm:gap-4 sm:px-6 lg:mx-0 lg:px-0"
       >
-        {products.map((product) => (
+        {products.map((product, idx) => (
           <div
             key={`trend-${product.id}`}
-            className="w-[74%] shrink-0 snap-start sm:w-[40%] md:w-[32%] lg:w-[calc((100%-4rem)/4.5)]"
+            className="w-[72%] shrink-0 snap-start sm:w-[40%] md:w-[31%] lg:w-[calc((100%-4rem)/4.5)]"
           >
             <ProductCard
               product={product}
+              eager={idx < 5}
               onAddToCart={onAddToCart}
               onQuickView={onQuickView}
               onToggleWishlist={onToggleWishlist}
@@ -129,7 +131,7 @@ export function TrendingCarousel({
         ))}
       </div>
 
-      <p className="mt-1 text-right text-xs font-medium text-slate-400">
+      <p className="mt-1 text-right text-xs font-medium text-[#64748B]">
         Swipe or use arrows to browse more trending picks →
       </p>
     </section>

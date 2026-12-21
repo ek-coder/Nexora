@@ -14,7 +14,7 @@ export function Toast({ toast, onClose }) {
         : CheckCircle2;
 
   return (
-    <div className="pointer-events-none fixed bottom-20 left-1/2 z-50 w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 md:bottom-6 md:left-6 md:translate-x-0">
+    <div className="pointer-events-none fixed bottom-[76px] left-1/2 z-50 w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 md:bottom-6 md:left-6 md:translate-x-0">
       <AnimatePresence>
         {toast && (
           <motion.div

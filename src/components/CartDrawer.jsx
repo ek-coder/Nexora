@@ -116,10 +116,11 @@ export function CartDrawer({ isOpen, onClose, onCheckout }) {
                 </div>
                 <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
                   <div
-                    style={{ width: `${progress}%` }}
-                    className={`h-full rounded-full transition-all duration-300 ${
-                      remaining === 0 ? 'bg-emerald-500' : 'bg-[#2563EB]'
-                    }`}
+                    style={{
+                      width: `${progress}%`,
+                      backgroundColor: remaining === 0 ? '#10B981' : '#2563EB',
+                    }}
+                    className="h-full rounded-full transition-all duration-300"
                   />
                 </div>
               </div>

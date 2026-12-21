@@ -10,23 +10,24 @@ import {
 
 /* Category-specific studio spotlight tints to make every card thumbnail pop */
 const CATEGORY_BACKDROPS = {
-  Mobiles: 'from-[#EFF6FF] via-[#F4F6FA] to-[#DBEAFE]/70',
-  Laptops: 'from-[#EEF2FF] via-[#F4F6FA] to-[#E0E7FF]/70',
-  Audio: 'from-[#F1F5F9] via-[#E8EDF5] to-[#DBEAFE]/65',
-  Wearables: 'from-[#FFFBEB] via-[#F4F6FA] to-[#FEF3C7]/75',
-  Accessories: 'from-[#F1F5F9] via-[#E2E8F0]/70 to-[#DBEAFE]/55',
+  Mobiles: 'from-[#EFF6FF] via-[#F4F6FA] to-[#DBEAFE]',
+  Laptops: 'from-[#EEF2FF] via-[#F4F6FA] to-[#E0E7FF]',
+  Audio: 'from-[#F1F5F9] via-[#E8EDF5] to-[#DBEAFE]',
+  Wearables: 'from-[#FFFBEB] via-[#F4F6FA] to-[#FEF3C7]',
+  Accessories: 'from-[#F1F5F9] via-[#E2E8F0] to-[#DBEAFE]',
 };
 
 /* ==========================================================================
    ProductCard
-   Vibrant, high-conversion card with rich studio-lit thumbnail backdrop,
-   amber discount pill, curated label, 5-star strip, and Primary Blue CTA.
+   Vibrant card using explicit universal hex colors for buttons/badges so
+   every mobile browser renders "Added ✓" cleanly with zero white-out bug.
    ========================================================================== */
 export function ProductCard({
   product,
   onAddToCart,
   onQuickView,
   onToggleWishlist,
+  eager = false,
 }) {
   const { isWishlisted } = useWishlist();
   const [added, setAdded] = useState(false);
@@ -35,7 +36,6 @@ export function ProductCard({
   const discount = getDiscountPercent(product.price, product.originalPrice);
   const isFreeDelivery = product.price >= FREE_DELIVERY_THRESHOLD;
 
-  // Derive a single smart highlight badge (never duplicates discount text)
   const highlightTag =
     product.dealTag || (product.isTrending ? 'Best Seller' : null);
 
@@ -52,13 +52,7 @@ export function ProductCard({
   };
 
   return (
-    <motion.article
-      layout
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.26 }}
-      className="group flex h-full flex-col overflow-hidden rounded-[26px] border border-slate-200/75 bg-white shadow-xs transition duration-300 hover:-translate-y-1 hover:border-slate-300/90 hover:shadow-xl hover:shadow-slate-900/8"
-    >
+    <article className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-[#E2E8F0] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#CBD5E1] hover:shadow-xl">
       {/* Image Area with Subtle Category-Tinted Studio Spotlight */}
       <div
         className={`relative aspect-[4/3.1] overflow-hidden bg-gradient-to-br ${
@@ -74,20 +68,27 @@ export function ProductCard({
           <img
             src={product.image}
             alt={product.name}
-            loading="lazy"
-            className="h-full w-full rounded-[18px] object-cover shadow-xs transition-transform duration-500 ease-out group-hover:scale-106"
+            loading={eager ? 'eager' : 'lazy'}
+            decoding="async"
+            className="h-full w-full rounded-[16px] bg-[#E8EDF5] object-cover shadow-xs transition-transform duration-500 ease-out group-hover:scale-106"
           />
         </button>
 
-        {/* Top-Left Badges: Amber Discount + Optional Curated Label */}
+        {/* Top-Left Badges */}
         <div className="pointer-events-none absolute left-3 top-3 flex flex-col items-start gap-1.5">
           {discount > 0 && (
-            <span className="rounded-full bg-[#F59E0B] px-2.5 py-1 text-[11px] font-extrabold tracking-wide text-[#0B1220] shadow-sm">
+            <span
+              style={{ backgroundColor: '#F59E0B', color: '#0B1220' }}
+              className="rounded-full px-2.5 py-1 text-[11px] font-extrabold tracking-wide shadow-sm"
+            >
               {discount}% OFF
             </span>
           )}
           {highlightTag && (
-            <span className="rounded-full bg-[#0B1220]/90 px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-white backdrop-blur-xs">
+            <span
+              style={{ backgroundColor: 'rgba(11,18,32,0.9)', color: '#FFFFFF' }}
+              className="rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-wide backdrop-blur-xs"
+            >
               {highlightTag}
             </span>
           )}
@@ -106,20 +107,23 @@ export function ProductCard({
               ? `Remove ${product.name} from wishlist`
               : `Save ${product.name} to wishlist`
           }
-          className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/75 text-[#0B1220] shadow-sm ring-1 ring-white/80 backdrop-blur-md transition hover:scale-105 hover:bg-white"
+          className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/85 text-[#0B1220] shadow-sm ring-1 ring-white backdrop-blur-md transition hover:scale-105 hover:bg-white"
         >
           <Heart
-            className={`h-4.5 w-4.5 transition-colors ${
-              wishlisted ? 'fill-[#F59E0B] text-[#F59E0B]' : 'text-slate-600'
-            }`}
+            style={
+              wishlisted
+                ? { fill: '#F59E0B', color: '#F59E0B' }
+                : { color: '#475569' }
+            }
+            className="h-4.5 w-4.5 transition-colors"
           />
         </motion.button>
 
-        {/* Floating Quick View Pill (revealed on hover) */}
+        {/* Floating Quick View Pill (revealed on hover on desktop) */}
         <button
           type="button"
           onClick={() => onQuickView(product)}
-          className="absolute bottom-3 left-1/2 flex -translate-x-1/2 translate-y-2 items-center gap-1.5 rounded-full bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-[#0B1220] opacity-0 shadow-md ring-1 ring-white/70 backdrop-blur-md transition-all duration-200 hover:bg-[#0B1220] hover:text-white hover:ring-[#0B1220] group-hover:translate-y-0 group-hover:opacity-100"
+          className="absolute bottom-3 left-1/2 hidden -translate-x-1/2 translate-y-2 items-center gap-1.5 rounded-full bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-[#0B1220] opacity-0 shadow-md ring-1 ring-white backdrop-blur-md transition-all duration-200 hover:bg-[#0B1220] hover:text-white group-hover:translate-y-0 group-hover:opacity-100 sm:flex"
         >
           <Eye className="h-3.5 w-3.5" />
           Quick View
@@ -127,22 +131,23 @@ export function ProductCard({
       </div>
 
       {/* Content Area */}
-      <div className="flex flex-1 flex-col p-4">
+      <div className="flex flex-1 flex-col p-3.5 sm:p-4">
         <div className="flex items-center justify-between gap-2 text-[11px] font-extrabold">
           <span className="uppercase tracking-wider text-[#2563EB]">
             {product.category}
           </span>
           <span
-            className={`inline-flex items-center gap-1 ${
-              product.stock === 'In Stock'
-                ? 'text-emerald-600'
-                : 'text-[#B45309]'
-            }`}
+            style={{
+              color: product.stock === 'In Stock' ? '#059669' : '#B45309',
+            }}
+            className="inline-flex items-center gap-1"
           >
             <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                product.stock === 'In Stock' ? 'bg-emerald-500' : 'bg-[#F59E0B]'
-              }`}
+              style={{
+                backgroundColor:
+                  product.stock === 'In Stock' ? '#10B981' : '#F59E0B',
+              }}
+              className="h-1.5 w-1.5 rounded-full"
             />
             {product.stock}
           </span>
@@ -153,11 +158,11 @@ export function ProductCard({
           onClick={() => onQuickView(product)}
           className="mt-1.5 text-left"
         >
-          <h3 className="line-clamp-1 font-display text-[17px] font-extrabold text-[#0B1220] transition group-hover:text-[#2563EB]">
+          <h3 className="line-clamp-1 font-display text-[15px] font-extrabold text-[#0B1220] transition group-hover:text-[#2563EB] sm:text-[17px]">
             {product.name}
           </h3>
         </button>
-        <p className="mt-0.5 line-clamp-1 text-[13px] text-slate-500">
+        <p className="mt-0.5 line-clamp-1 text-xs text-[#64748B] sm:text-[13px]">
           {product.subtitle}
         </p>
 
@@ -170,33 +175,37 @@ export function ProductCard({
             {[1, 2, 3, 4, 5].map((star) => (
               <Star
                 key={star}
-                className={`h-3.5 w-3.5 ${
+                style={
                   star <= Math.round(product.rating)
-                    ? 'fill-[#F59E0B] text-[#F59E0B]'
-                    : 'fill-slate-200 text-slate-200'
-                }`}
+                    ? { fill: '#F59E0B', color: '#F59E0B' }
+                    : { fill: '#E2E8F0', color: '#E2E8F0' }
+                }
+                className="h-3.5 w-3.5"
               />
             ))}
           </div>
           <span className="font-bold text-[#0B1220]">{product.rating}</span>
-          <span className="text-slate-400">({product.reviews})</span>
+          <span className="text-[#94A3B8]">({product.reviews})</span>
         </div>
 
-        {/* Price, Delivery Cue & Vibrant Primary Blue CTA */}
+        {/* Price, Delivery Cue & Universal-Hex Add to Cart Button */}
         <div className="mt-auto pt-3">
           <div className="flex flex-wrap items-baseline gap-2">
-            <span className="font-display text-xl font-extrabold leading-none text-[#0B1220]">
+            <span className="font-display text-lg font-extrabold leading-none text-[#0B1220] sm:text-xl">
               {formatINR(product.price)}
             </span>
             {product.originalPrice > product.price && (
-              <span className="text-xs font-medium text-slate-400 line-through">
+              <span className="text-xs font-medium text-[#94A3B8] line-through">
                 {formatINR(product.originalPrice)}
               </span>
             )}
           </div>
 
           {isFreeDelivery && (
-            <p className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600">
+            <p
+              style={{ color: '#059669' }}
+              className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold"
+            >
               <Truck className="h-3.5 w-3.5" />
               Free delivery
             </p>
@@ -205,11 +214,11 @@ export function ProductCard({
           <button
             type="button"
             onClick={handleAdd}
-            className={`mt-3 flex h-10 w-full items-center justify-center gap-1.5 rounded-full text-sm font-bold text-white shadow-sm transition duration-200 active:scale-[0.98] ${
-              added
-                ? 'bg-emerald-600 shadow-emerald-600/20'
-                : 'bg-[#2563EB] shadow-[#2563EB]/25 hover:bg-[#1D4ED8]'
-            }`}
+            style={{
+              backgroundColor: added ? '#059669' : '#2563EB',
+              color: '#FFFFFF',
+            }}
+            className="mt-3 flex h-10 w-full items-center justify-center gap-1.5 rounded-full text-sm font-bold shadow-sm transition duration-200 hover:brightness-95 active:scale-[0.98]"
           >
             {added ? (
               <>
@@ -225,6 +234,6 @@ export function ProductCard({
           </button>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }

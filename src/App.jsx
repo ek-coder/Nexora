@@ -364,10 +364,11 @@ export default function App() {
 
           {filteredProducts.length > 0 ? (
             <div className="grid grid-cols-1 gap-4 min-[460px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-              {filteredProducts.map((product) => (
+              {filteredProducts.map((product, idx) => (
                 <ProductCard
                   key={product.id}
                   product={product}
+                  eager={idx < 8}
                   onAddToCart={handleAddToCart}
                   onQuickView={handleQuickView}
                   onToggleWishlist={handleToggleWishlist}

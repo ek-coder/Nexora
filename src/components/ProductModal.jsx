@@ -199,11 +199,11 @@ export function ProductModal({ product, onClose, onAddToCart, onToggleWishlist }
                 <button
                   type="button"
                   onClick={handleAdd}
-                  className={`flex h-11 flex-1 items-center justify-center gap-2 rounded-full px-5 text-sm font-bold text-white transition ${
-                    added
-                      ? 'bg-emerald-600'
-                      : 'bg-[#2563EB] hover:bg-[#1D4ED8]'
-                  }`}
+                  style={{
+                    backgroundColor: added ? '#059669' : '#2563EB',
+                    color: '#FFFFFF',
+                  }}
+                  className="flex h-11 flex-1 items-center justify-center gap-2 rounded-full px-5 text-sm font-bold shadow-sm transition hover:brightness-95"
                 >
                   {added ? (
                     <>

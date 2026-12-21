@@ -135,7 +135,8 @@ export function DealBanner({
               <img
                 src={spotlight.image}
                 alt={spotlight.name}
-                loading="lazy"
+                loading="eager"
+                decoding="async"
                 className="h-52 w-52 rounded-2xl object-cover sm:h-60 sm:w-60 lg:h-64 lg:w-64"
               />
             </button>
@@ -148,6 +149,7 @@ export function DealBanner({
             <ProductCard
               key={`deal-${product.id}`}
               product={product}
+              eager
               onAddToCart={onAddToCart}
               onQuickView={onQuickView}
               onToggleWishlist={onToggleWishlist}

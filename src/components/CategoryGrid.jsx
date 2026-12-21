@@ -92,7 +92,8 @@ export function CategoryGrid({ activeCategory, onSelectCategory, products }) {
               <img
                 src={category.image}
                 alt={category.name}
-                loading="lazy"
+                loading="eager"
+                decoding="async"
                 className="absolute inset-0 h-full w-full object-cover object-right transition-transform duration-700 ease-out group-hover:scale-112"
               />
               <div
