@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Check, Heart, Minus, Plus, ShoppingBag, Star, X } from 'lucide-react';
 import { useWishlist } from '../context/WishlistContext';
+import { useScrollLock } from '../hooks/useScrollLock';
 import { formatINR, getDiscountPercent } from '../utils/format';
 
 /* ==========================================================================
@@ -22,19 +23,17 @@ export function ProductModal({ product, onClose, onAddToCart, onToggleWishlist }
     setAdded(false);
   }, [product?.id]);
 
-  // Close with Escape key & lock background scroll while open
+  // Lock background page scroll reliably on laptop & mobile while modal is open
+  useScrollLock(Boolean(product));
+
+  // Close with Escape key
   useEffect(() => {
     if (!product) return;
     const onKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
     };
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.body.style.overflow = originalOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-    };
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, [product, onClose]);
 
   const handleAdd = () => {
@@ -58,7 +57,7 @@ export function ProductModal({ product, onClose, onAddToCart, onToggleWishlist }
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-[#0B1220]/60 backdrop-blur-xs"
+            className="absolute inset-0 touch-none bg-[#0B1220]/60 backdrop-blur-xs"
           />
 
           {/* Modal Sheet (full-screen sheet on mobile, centered card on desktop) */}
@@ -67,7 +66,7 @@ export function ProductModal({ product, onClose, onAddToCart, onToggleWishlist }
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 18, scale: 0.96 }}
             transition={{ duration: 0.24, ease: 'easeOut' }}
-            className="relative z-10 grid max-h-[92vh] w-full max-w-4xl grid-cols-1 overflow-y-auto rounded-t-[28px] bg-white shadow-2xl sm:grid-cols-2 sm:rounded-[28px]"
+            className="relative z-10 grid max-h-[92vh] w-full max-w-4xl grid-cols-1 overflow-y-auto overscroll-contain rounded-t-[28px] bg-white shadow-2xl sm:grid-cols-2 sm:rounded-[28px]"
           >
             {/* Close Button */}
             <button

@@ -9,6 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { useScrollLock } from '../hooks/useScrollLock';
 import { FREE_DELIVERY_THRESHOLD, formatINR } from '../utils/format';
 
 /* ==========================================================================
@@ -27,19 +28,16 @@ export function CartDrawer({ isOpen, onClose, onCheckout }) {
     clearCart,
   } = useCart();
 
-  // Close with Escape key & prevent background scroll
+  useScrollLock(isOpen);
+
+  // Close with Escape key
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
     };
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.body.style.overflow = originalOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-    };
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen, onClose]);
 
   const progress = Math.min(100, (subtotal / FREE_DELIVERY_THRESHOLD) * 100);
@@ -59,7 +57,7 @@ export function CartDrawer({ isOpen, onClose, onCheckout }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-[#0B1220]/55 backdrop-blur-xs"
+            className="absolute inset-0 touch-none bg-[#0B1220]/55 backdrop-blur-xs"
           />
 
           <motion.aside
@@ -127,7 +125,7 @@ export function CartDrawer({ isOpen, onClose, onCheckout }) {
             )}
 
             {/* Cart Item List */}
-            <div className="flex-1 overflow-y-auto px-5 py-4">
+            <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4">
               {items.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center text-center">
                   <span className="mb-4 grid h-16 w-16 place-items-center rounded-full bg-[#F4F6FA] text-slate-400">

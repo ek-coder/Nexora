@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Heart, ShoppingBag, Trash2, X } from 'lucide-react';
 import { useWishlist } from '../context/WishlistContext';
+import { useScrollLock } from '../hooks/useScrollLock';
 import { formatINR } from '../utils/format';
 
 /* ==========================================================================
@@ -18,18 +19,15 @@ export function WishlistDrawer({
   const { wishlistIds, removeFromWishlist } = useWishlist();
   const savedProducts = products.filter((p) => wishlistIds.includes(p.id));
 
+  useScrollLock(isOpen);
+
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
     };
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.body.style.overflow = originalOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-    };
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen, onClose]);
 
   return (
@@ -46,7 +44,7 @@ export function WishlistDrawer({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-[#0B1220]/55 backdrop-blur-xs"
+            className="absolute inset-0 touch-none bg-[#0B1220]/55 backdrop-blur-xs"
           />
 
           <motion.aside
@@ -73,7 +71,7 @@ export function WishlistDrawer({
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-5 py-4">
+            <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4">
               {savedProducts.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center text-center">
                   <span className="mb-4 grid h-16 w-16 place-items-center rounded-full bg-amber-50 text-[#F59E0B]">

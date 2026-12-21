@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { X } from 'lucide-react';
 import { INFO_MODALS } from '../data/catalog';
+import { useScrollLock } from '../hooks/useScrollLock';
 
 /* ==========================================================================
    InfoModal
@@ -9,6 +10,7 @@ import { INFO_MODALS } from '../data/catalog';
    ========================================================================== */
 export function InfoModal({ modalKey, onClose }) {
   const content = modalKey ? INFO_MODALS[modalKey] : null;
+  useScrollLock(Boolean(content));
 
   useEffect(() => {
     if (!content) return;
