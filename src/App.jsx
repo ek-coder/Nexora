@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   Clock,
@@ -29,7 +29,7 @@ import { WishlistDrawer } from './components/WishlistDrawer';
 import { MobileNav } from './components/MobileNav';
 import { InfoModal } from './components/InfoModal';
 import { Footer } from './components/Footer';
-import { Toast } from './components/Toast';
+import { ToastHost, notifyToast } from './components/Toast';
 
 const INITIAL_VISIBLE_PRODUCTS = 8;
 const TRENDING_LIMIT = 8;
@@ -92,27 +92,35 @@ export default function App() {
   const [cartOpen, setCartOpen] = useState(false);
   const [wishlistOpen, setWishlistOpen] = useState(false);
   const [infoModalKey, setInfoModalKey] = useState(null);
-  const [toast, setToast] = useState(null);
-  const toastTimer = useRef(null);
+  const lastScrollAt = useRef(0);
+
+  // Defer search filtering so rapid typing stays instant without blocking UI
+  const deferredSearchQuery = useDeferredValue(searchQuery);
 
   // Reset rendered product slice whenever active filters/search/sort change
   useEffect(() => {
     setVisibleCount(INITIAL_VISIBLE_PRODUCTS);
-  }, [activeCategory, activeCollection, searchQuery, priceTierId, minRating, sortBy]);
+  }, [activeCategory, activeCollection, deferredSearchQuery, priceTierId, minRating, sortBy]);
 
-  // Show slim non-blocking toast notification
+  // Show slim non-blocking toast notification without re-rendering App
   const showToast = useCallback((message, type = 'success') => {
-    clearTimeout(toastTimer.current);
-    setToast({ id: Date.now(), message, type });
-    toastTimer.current = setTimeout(() => setToast(null), 2800);
+    notifyToast(message, type);
   }, []);
 
-  useEffect(() => () => clearTimeout(toastTimer.current), []);
-
-  // Scroll cleanly to any section by id
+  // Scroll safely to any section (switches to instant jump on rapid clicks or reduced motion)
   const scrollToSection = useCallback((id) => {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!el) return;
+    const now = Date.now();
+    const rapid = now - lastScrollAt.current < 500;
+    const reduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    lastScrollAt.current = now;
+    el.scrollIntoView({
+      behavior: rapid || reduced ? 'auto' : 'smooth',
+      block: 'start',
+    });
   }, []);
 
   // Remember explored category for personalised recommendations
@@ -213,10 +221,19 @@ export default function App() {
     scrollToSection('catalogue');
   }, [scrollToSection]);
 
-  // Filtered & sorted catalogue
+  const openCart = useCallback(() => setCartOpen(true), []);
+  const closeCart = useCallback(() => setCartOpen(false), []);
+  const openWishlist = useCallback(() => setWishlistOpen(true), []);
+  const closeWishlist = useCallback(() => setWishlistOpen(false), []);
+  const closeQuickView = useCallback(() => setQuickViewProduct(null), []);
+  const closeInfoModal = useCallback(() => setInfoModalKey(null), []);
+  const clearCollection = useCallback(() => setActiveCollection(null), []);
+  const clearSearch = useCallback(() => setSearchQuery(''), []);
+
+  // Filtered & sorted catalogue (uses deferred query for smooth rapid typing)
   const filteredProducts = useMemo(() => {
     const tier = PRICE_TIERS.find((t) => t.id === priceTierId) || PRICE_TIERS[0];
-    const query = searchQuery.trim().toLowerCase();
+    const query = deferredSearchQuery.trim().toLowerCase();
 
     const list = productsData.filter((product) => {
       if (activeCategory !== 'All' && product.category !== activeCategory) {
@@ -264,7 +281,7 @@ export default function App() {
         sorted.sort((a, b) => b.reviews - a.reviews);
     }
     return sorted;
-  }, [activeCategory, activeCollection, searchQuery, priceTierId, minRating, sortBy]);
+  }, [activeCategory, activeCollection, deferredSearchQuery, priceTierId, minRating, sortBy]);
 
   // Curated homepage sections
   const deals = useMemo(
@@ -312,8 +329,8 @@ export default function App() {
         onSelectCategory={handleSelectCategory}
         onSelectProduct={handleQuickView}
         onScrollToSection={scrollToSection}
-        onOpenCart={() => setCartOpen(true)}
-        onOpenWishlist={() => setWishlistOpen(true)}
+        onOpenCart={openCart}
+        onOpenWishlist={openWishlist}
       />
 
       <main>
@@ -375,8 +392,8 @@ export default function App() {
             sortBy={sortBy}
             resultCount={filteredProducts.length}
             onSelectCategory={handleSelectCategory}
-            onClearCollection={() => setActiveCollection(null)}
-            onClearSearch={() => setSearchQuery('')}
+            onClearCollection={clearCollection}
+            onClearSearch={clearSearch}
             onPriceTierChange={setPriceTierId}
             onMinRatingChange={setMinRating}
             onSortChange={setSortBy}
@@ -445,7 +462,7 @@ export default function App() {
         <section
           id="collections"
           aria-label="Shop by Collection"
-          className="cv-auto mx-auto max-w-[1520px] scroll-mt-28 px-4 pt-12 sm:px-6 lg:px-8"
+          className="mx-auto max-w-[1520px] scroll-mt-28 px-4 pt-12 sm:px-6 lg:px-8"
         >
           <div className="mb-5">
             <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#2563EB]">
@@ -537,7 +554,7 @@ export default function App() {
         {recentlyViewed.length > 0 && (
           <section
             aria-label="Recently Viewed"
-            className="cv-auto mx-auto max-w-[1520px] px-4 pt-12 sm:px-6 lg:px-8"
+            className="mx-auto max-w-[1520px] px-4 pt-12 sm:px-6 lg:px-8"
           >
             <div className="mb-5 flex items-center gap-3">
               <span className="grid h-10 w-10 place-items-center rounded-2xl bg-slate-200/70 text-[#0B1220]">
@@ -602,7 +619,7 @@ export default function App() {
       <MobileNav
         onGoHome={() => {
           resetFilters();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          window.scrollTo({ top: 0, behavior: 'auto' });
         }}
         onGoCategories={() => scrollToSection('categories')}
         onOpenWishlist={() => setWishlistOpen(true)}
@@ -612,28 +629,28 @@ export default function App() {
       {/* Overlays & Drawers */}
       <ProductModal
         product={quickViewProduct}
-        onClose={() => setQuickViewProduct(null)}
+        onClose={closeQuickView}
         onAddToCart={handleAddToCart}
         onToggleWishlist={handleToggleWishlist}
       />
 
       <CartDrawer
         isOpen={cartOpen}
-        onClose={() => setCartOpen(false)}
+        onClose={closeCart}
         onCheckout={handleCheckout}
       />
 
       <WishlistDrawer
         isOpen={wishlistOpen}
         products={productsData}
-        onClose={() => setWishlistOpen(false)}
+        onClose={closeWishlist}
         onMoveToCart={handleMoveToCart}
         onQuickView={handleQuickView}
       />
 
-      <InfoModal modalKey={infoModalKey} onClose={() => setInfoModalKey(null)} />
+      <InfoModal modalKey={infoModalKey} onClose={closeInfoModal} />
 
-      <Toast toast={toast} onClose={() => setToast(null)} />
+      <ToastHost />
     </div>
   );
 }

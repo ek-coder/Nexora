@@ -77,7 +77,7 @@ export const TrendingCarousel = memo(function TrendingCarousel({
     <section
       id="trending"
       aria-label="Trending Products"
-      className="cv-auto mx-auto max-w-[1520px] scroll-mt-28 px-4 pt-12 sm:px-6 lg:px-8"
+      className="mx-auto max-w-[1520px] scroll-mt-28 px-4 pt-12 sm:px-6 lg:px-8"
     >
       {/* Header + Left / Right Controls (visible on both mobile and desktop) */}
       <div className="mb-5 flex items-end justify-between gap-3 sm:mb-7">

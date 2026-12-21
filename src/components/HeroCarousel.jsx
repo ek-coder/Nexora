@@ -73,15 +73,20 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
     return () => clearInterval(interval);
   }, [paused, tabVisible]);
 
-  // Pause/resume persistent desktop <video> without ever unmounting it
+  // Pause/resume persistent desktop <video> with debounce so rapid slide taps
+  // never thrash the media decoder pipeline
   useEffect(() => {
     const el = videoRef.current;
     if (!el) return;
-    if (index === 0 && isVisible && tabVisible) {
-      el.play().catch(() => {});
-    } else {
-      el.pause();
-    }
+    const shouldPlay = index === 0 && isVisible && tabVisible;
+    const timer = setTimeout(() => {
+      if (shouldPlay) {
+        if (el.paused) el.play().catch(() => {});
+      } else if (!el.paused) {
+        el.pause();
+      }
+    }, 200);
+    return () => clearTimeout(timer);
   }, [index, isVisible, tabVisible, allowVideo]);
 
   const goNext = () => setIndex((prev) => (prev + 1) % HERO_SLIDES.length);
@@ -115,9 +120,8 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
         <div className="flex flex-col sm:relative sm:block sm:h-[490px] lg:h-[min(calc(100svh-140px),560px)] xl:h-[min(calc(100svh-140px),600px)]">
           {/* Media Stage */}
           <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B1220] sm:absolute sm:inset-0 sm:aspect-auto sm:h-full">
-            {/* Render ONLY the active slide image (no 4x stacked GPU textures) */}
+            {/* Reuse a SINGLE <img> element and swap src in-place (zero remount churn on rapid clicks) */}
             <img
-              key={slide.id}
               src={slide.image}
               alt={slide.imageAlt}
               width="960"
@@ -125,7 +129,7 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
               loading="eager"
               decoding="async"
               fetchPriority={index === 0 ? 'high' : 'auto'}
-              className="animate-fade-in absolute inset-0 h-full w-full object-cover object-right sm:object-center"
+              className="absolute inset-0 h-full w-full object-cover object-right sm:object-center"
             />
 
             {/* Persistent looping <video> mounted ONLY on desktop fine-pointer devices */}
@@ -142,7 +146,7 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
                 onCanPlay={() => setVideoReady(true)}
                 onError={() => setVideoReady(false)}
                 aria-hidden="true"
-                className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-right transition-opacity duration-500 sm:object-center ${
+                className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-right transition-opacity duration-300 sm:object-center ${
                   index === 0 && videoReady ? 'opacity-100' : 'opacity-0'
                 }`}
               />
@@ -153,9 +157,9 @@ export function HeroCarousel({ onExploreSlide, onQuickViewById }) {
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1220] via-transparent to-transparent sm:from-[#0B1220]/75" />
           </div>
 
-          {/* Foreground Copy & CTA */}
+          {/* Foreground Copy & CTA (updated in-place without remounting on rapid clicks) */}
           <div className="relative z-10 flex flex-col justify-center px-5 pb-14 pt-4 sm:h-full sm:px-12 sm:pb-12 sm:pt-10 lg:px-16 xl:px-20">
-            <div key={slide.id} className="animate-fade-in max-w-2xl">
+            <div className="max-w-2xl">
               <div className="mb-3 flex flex-wrap items-center gap-2 sm:mb-4 sm:gap-2.5">
                 <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white ring-1 ring-white/20 sm:px-3.5 sm:text-xs">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" />

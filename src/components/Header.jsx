@@ -55,10 +55,9 @@ const AnnouncementBar = memo(function AnnouncementBar({
     <div className="bg-[#0B1220] text-white">
       <div className="mx-auto flex h-9 max-w-[1520px] items-center justify-center gap-3 px-4 sm:px-6 lg:px-8">
         <button
-          key={currentAnnouncement.id}
           type="button"
           onClick={handleAnnouncementClick}
-          className="animate-fade-in flex items-center gap-2 truncate text-[13px] font-medium text-slate-200 transition hover:text-white"
+          className="flex items-center gap-2 truncate text-[13px] font-medium text-slate-200 transition hover:text-white"
         >
           <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#F59E0B]" />
           <span className="truncate">{currentAnnouncement.text}</span>
@@ -91,7 +90,7 @@ const AnnouncementBar = memo(function AnnouncementBar({
    Section 1 (Pausable Slim Announcement Bar) + Section 2 (Sleek Single-Row
    Sticky Navbar with Logo, Search, Mega Menu, Wishlist & Cart Pill).
    ========================================================================== */
-export function Header({
+export const Header = memo(function Header({
   products,
   activeCategory,
   searchQuery,
@@ -125,11 +124,11 @@ export function Header({
         onScrollToSection={onScrollToSection}
       />
 
-      {/* Section 2: Sleek Single-Row Sticky Navbar */}
+      {/* Section 2: Sleek Single-Row Sticky Navbar (zero backdrop-blur for crash-free scrolling) */}
       <header
         className={`border-b transition-colors duration-200 ${
           scrolled
-            ? 'border-slate-200/80 bg-white/98 shadow-[0_8px_28px_rgba(11,18,32,0.07)] lg:bg-white/92 lg:backdrop-blur-md'
+            ? 'border-slate-200/90 bg-white shadow-[0_8px_24px_rgba(11,18,32,0.07)]'
             : 'border-slate-200/80 bg-white'
         }`}
       >
@@ -149,7 +148,7 @@ export function Header({
               onClick={(e) => {
                 e.preventDefault();
                 onSelectCategory('All', false);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                window.scrollTo({ top: 0, behavior: 'auto' });
               }}
               className="group shrink-0"
               aria-label="Nexora Home"
@@ -440,4 +439,4 @@ export function Header({
       )}
     </div>
   );
-}
+});
