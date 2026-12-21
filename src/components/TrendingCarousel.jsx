@@ -112,8 +112,8 @@ export function TrendingCarousel({
         onMouseMove={handleMouseMove}
         onMouseUp={endDrag}
         onMouseLeave={endDrag}
-        style={{ WebkitOverflowScrolling: 'touch' }}
-        className="no-scrollbar -mx-4 flex cursor-grab touch-pan-x snap-x snap-proximity gap-3.5 overflow-x-auto overscroll-x-contain px-4 pb-3 active:cursor-grabbing sm:-mx-6 sm:gap-4 sm:px-6 lg:mx-0 lg:px-0"
+        style={{ WebkitOverflowScrolling: 'touch', touchAction: 'pan-x pan-y' }}
+        className="no-scrollbar -mx-4 flex cursor-grab snap-x snap-proximity gap-3.5 overflow-x-auto overscroll-x-contain px-4 pb-3 active:cursor-grabbing sm:-mx-6 sm:gap-4 sm:px-6 lg:mx-0 lg:px-0"
       >
         {products.map((product, idx) => (
           <div

@@ -45,18 +45,31 @@ export function CategoryGrid({ activeCategory, onSelectCategory, products }) {
         <button
           type="button"
           onClick={() => onSelectCategory('All', false)}
+          style={
+            activeCategory === 'All'
+              ? {
+                  background:
+                    'linear-gradient(135deg, #2563EB 0%, #1D4ED8 55%, #0B1220 100%)',
+                  color: '#FFFFFF',
+                }
+              : {
+                  backgroundColor: '#FFFFFF',
+                  color: '#0B1220',
+                }
+          }
           className={`group relative flex h-36 w-48 shrink-0 flex-col justify-between overflow-hidden rounded-[22px] p-4 text-left transition duration-300 sm:w-auto lg:h-40 ${
             activeCategory === 'All'
-              ? 'bg-gradient-to-br from-[#2563EB] via-[#1D4ED8] to-[#0B1220] text-white shadow-xl shadow-[#2563EB]/25 ring-2 ring-[#2563EB]/40'
-              : 'bg-white text-[#0B1220] shadow-xs ring-1 ring-slate-200/80 hover:-translate-y-1 hover:shadow-xl'
+              ? 'shadow-xl ring-2 ring-[#2563EB]/40'
+              : 'shadow-xs ring-1 ring-[#E2E8F0] hover:-translate-y-1 hover:shadow-xl'
           }`}
         >
           <span
-            className={`grid h-12 w-12 place-items-center rounded-2xl transition ${
+            style={
               activeCategory === 'All'
-                ? 'bg-white/20 text-white backdrop-blur-xs'
-                : 'bg-[#F4F6FA] text-[#2563EB] group-hover:bg-blue-50'
-            }`}
+                ? { backgroundColor: 'rgba(255,255,255,0.2)', color: '#FFFFFF' }
+                : { backgroundColor: '#F4F6FA', color: '#2563EB' }
+            }
+            className="grid h-12 w-12 place-items-center rounded-2xl transition"
           >
             <Grid2X2 className="h-6 w-6" />
           </span>
@@ -65,9 +78,10 @@ export function CategoryGrid({ activeCategory, onSelectCategory, products }) {
               All Gear
             </span>
             <span
-              className={`mt-1 inline-flex items-center gap-1 text-xs font-semibold ${
-                activeCategory === 'All' ? 'text-blue-100' : 'text-slate-500'
-              }`}
+              style={{
+                color: activeCategory === 'All' ? '#DBEAFE' : '#64748B',
+              }}
+              className="mt-1 inline-flex items-center gap-1 text-xs font-semibold"
             >
               {countFor('All')} flagship items
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />

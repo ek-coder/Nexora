@@ -61,7 +61,14 @@ export function DealBanner({
         </div>
 
         {/* Grand Horizontal Deal of the Day Spotlight Card */}
-        <div className="group grid items-center gap-6 overflow-hidden rounded-[26px] bg-gradient-to-br from-[#2563EB] via-[#1D4ED8] to-[#0F172A] p-6 text-white shadow-2xl ring-1 ring-white/15 sm:p-8 lg:grid-cols-12 lg:p-9">
+        <div
+          style={{
+            background:
+              'linear-gradient(135deg, #2563EB 0%, #1D4ED8 55%, #0F172A 100%)',
+            color: '#FFFFFF',
+          }}
+          className="group grid items-center gap-6 overflow-hidden rounded-[26px] p-6 shadow-2xl ring-1 ring-white/15 sm:p-8 lg:grid-cols-12 lg:p-9"
+        >
           <div className="lg:col-span-7">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F59E0B] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0B1220]">
