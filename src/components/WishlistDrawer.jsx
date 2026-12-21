@@ -71,7 +71,10 @@ export function WishlistDrawer({
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4">
+            <div
+              data-scroll-lock-allow
+              className="flex-1 overflow-y-auto overscroll-contain px-5 py-4"
+            >
               {savedProducts.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center text-center">
                   <span className="mb-4 grid h-16 w-16 place-items-center rounded-full bg-amber-50 text-[#F59E0B]">

@@ -66,6 +66,7 @@ export function ProductModal({ product, onClose, onAddToCart, onToggleWishlist }
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 18, scale: 0.96 }}
             transition={{ duration: 0.24, ease: 'easeOut' }}
+            data-scroll-lock-allow
             className="relative z-10 grid max-h-[92vh] w-full max-w-4xl grid-cols-1 overflow-y-auto overscroll-contain rounded-t-[28px] bg-white shadow-2xl sm:grid-cols-2 sm:rounded-[28px]"
           >
             {/* Close Button */}
