@@ -11,7 +11,7 @@ A modern electronics and lifestyle marketplace built with **React**, **Vite**, *
 
 ---
 
-## Previe
+## Preview
 
 ![Nexora Hero Banner with looping smoky headphones video and frosted glass navbar](docs/screenshots/hero.png)
 
